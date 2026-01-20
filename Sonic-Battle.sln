@@ -1,0 +1,32 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{827E0CD3-B72D-47B6-A68D-7590B98EB39B}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Game", "Game", "{A9362986-58FC-47BB-3F9E-76CB5C45F669}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SonicBattleGame", "src\Game\SonicBattleGame.csproj", "{0C2A43D0-1467-D5B6-3C53-08BD597B6189}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{0C2A43D0-1467-D5B6-3C53-08BD597B6189}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0C2A43D0-1467-D5B6-3C53-08BD597B6189}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0C2A43D0-1467-D5B6-3C53-08BD597B6189}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0C2A43D0-1467-D5B6-3C53-08BD597B6189}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{A9362986-58FC-47BB-3F9E-76CB5C45F669} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
+		{0C2A43D0-1467-D5B6-3C53-08BD597B6189} = {A9362986-58FC-47BB-3F9E-76CB5C45F669}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {6052DC83-0698-4FA9-8B17-50DECF7E0E0D}
+	EndGlobalSection
+EndGlobal

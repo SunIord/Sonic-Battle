@@ -1,0 +1,29 @@
+# .gitignore para MonoGame/C#
+bin/
+obj/
+*.user
+*.suo
+*.cache
+*.log
+*.dll
+*.pdb
+Thumbs.db
+
+# MonoGame Content
+Content/bin/
+Content/obj/
+
+# Assets (se for binário)
+assets/**/*.png
+assets/**/*.wav
+!assets/placeholder.*
+
+# VS Code
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+
+# Rider
+.idea/
+*.sln.iml

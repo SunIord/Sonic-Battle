@@ -1,2 +1,2 @@
-﻿using var game = new SonicBattleGame.Game1();
+﻿using var game = new SonicBattleGame.Main();
 game.Run();

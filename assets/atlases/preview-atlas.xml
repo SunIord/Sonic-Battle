@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with TexturePacker https://www.codeandweb.com/texturepacker -->
+<!-- $TexturePacker:SmartUpdate:ed1d8c37480a9056559fc91e2b9a60fd:8d2d5bb09620cea908051fd8b8af6f91:35a2b90136ac34ea2dfaff94c984d0f9$ -->
+<!--Format:
+n  => name of the sprite
+x  => sprite x pos in texture
+y  => sprite y pos in texture
+w  => sprite width (may be trimmed)
+h  => sprite height (may be trimmed)
+pX => x pos of the pivot point (relative to sprite width)
+pY => y pos of the pivot point (relative to sprite height)
+oX => sprite's x-corner offset (only available if trimmed)
+oY => sprite's y-corner offset (only available if trimmed)
+oW => sprite's original width (only available if trimmed)
+oH => sprite's original height (only available if trimmed)
+r => 'y' only set if sprite is rotated
+with polygon mode enabled:
+vertices   => points in sprite coordinate system (x0,y0,x1,y1,x2,y2, ...)
+verticesUV => points in sheet coordinate system (x0,y0,x1,y1,x2,y2, ...)
+triangles  => sprite triangulation, 3 vertex indices per triangle
+-->
+<TextureAtlas imagePath="preview-atlas.png" width="1165" height="1440">
+    <sprite n="knuckles.png" x="0" y="0" w="605" h="720"/>
+    <sprite n="shadow.png" x="605" y="0" w="560" h="720"/>
+    <sprite n="sonic.png" x="0" y="720" w="610" h="720"/>
+    <sprite n="tails.png" x="610" y="720" w="507" h="720"/>
+</TextureAtlas>

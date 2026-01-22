@@ -1,0 +1,75 @@
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using Microsoft.Xna.Framework.Input;
+using SonicBattleGame.Graphics;
+using SonicBattleGame.Utils;
+
+namespace SonicBattleGame.GameStates;
+
+public class MenuState : IGameState
+{
+    private BackgroundRenderer _backgroundRenderer;
+    private SpriteFont _menuFont;
+    private GraphicsDevice _graphicsDevice;
+    private GameStateManager _stateManager;
+    
+    private float _blinkTimer = 0f;
+    private bool _showPressStart = true;
+    private bool _spaceWasPressed = false;
+    
+    public MenuState(GraphicsDevice graphicsDevice, Texture2D backgroundTexture, SpriteFont menuFont, GameStateManager stateManager)
+    {
+        _graphicsDevice = graphicsDevice;
+        _backgroundRenderer = new BackgroundRenderer(graphicsDevice, backgroundTexture);
+        _menuFont = menuFont;
+        _stateManager = stateManager;
+    }
+    
+    public void Update(GameTime gameTime)
+    {
+        _blinkTimer += (float)gameTime.ElapsedGameTime.TotalSeconds;
+        if (_blinkTimer > Constants.BLINK_INTERVAL)
+        {
+            _blinkTimer = 0;
+            _showPressStart = !_showPressStart;
+        }
+        
+        bool spaceIsPressed = Keyboard.GetState().IsKeyDown(Keys.Space);
+        
+        if (spaceIsPressed && !_spaceWasPressed)
+        {
+            // Consome o input antes de trocar de estado
+            _spaceWasPressed = true;
+            _stateManager.ChangeState(new CharacterSelectState(_graphicsDevice, _stateManager));
+            return;
+        }
+        
+        _spaceWasPressed = spaceIsPressed;
+    }
+    
+    public void Draw(SpriteBatch spriteBatch)
+    {
+        _backgroundRenderer.Draw(spriteBatch);
+        
+        if (_showPressStart)
+        {
+            Vector2 textSize = _menuFont.MeasureString(Constants.PRESS_START_TEXT) * 1.5f;
+            Vector2 position = new Vector2(
+                _graphicsDevice.Viewport.Width / 2 - textSize.X / 2,
+                600
+            );
+            
+            spriteBatch.DrawString(
+                _menuFont,
+                Constants.PRESS_START_TEXT,
+                position,
+                Color.GhostWhite,
+                0f,
+                Vector2.Zero,
+                1.5f,
+                SpriteEffects.None,
+                0f
+            );
+        }
+    }
+}

@@ -123,18 +123,39 @@ public class PlayerSelector
     
     private void MoveLeft()
     {
+        int row = CurrentIndex / _columns;
         int col = CurrentIndex % _columns;
+        
+        int firstIndexInRow = row * _columns;
+        int charsInRow = Math.Min(_columns, _totalCharacters - firstIndexInRow);
+        
         if (col > 0)
+        {
             CurrentIndex--;
+        }
+        else
+        {
+            // Wrap: volta para o último da fileira
+            CurrentIndex = firstIndexInRow + charsInRow - 1;
+        }
     }
     
     private void MoveRight()
     {
-        int col = CurrentIndex % _columns;
         int row = CurrentIndex / _columns;
-        int charsInRow = Math.Min(_columns, _totalCharacters - (row * _columns));
+        int col = CurrentIndex % _columns;
+        
+        int firstIndexInRow = row * _columns;
+        int charsInRow = Math.Min(_columns, _totalCharacters - firstIndexInRow);
         
         if (col < charsInRow - 1)
+        {
             CurrentIndex++;
+        }
+        else
+        {
+            // Wrap: volta para o primeiro da fileira
+            CurrentIndex = firstIndexInRow;
+        }
     }
 }

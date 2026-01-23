@@ -12,7 +12,6 @@ public class MouseController
     private PlayerSelector _player2Selector;
     
     private bool _leftButtonWasPressed;
-    private int _lastHoveredIndex = -1;
     
     public MouseController(CharacterGrid characterGrid, PlayerSelector player1Selector, PlayerSelector player2Selector)
     {
@@ -39,12 +38,12 @@ public class MouseController
             {
                 hovering = true;
                 
-                // Só atualiza se o personagem estiver desbloqueado
+                // SEMPRE atualiza o índice (mesmo que bloqueado)
+                activeSelector.SetCurrentIndex(i);
+                
+                // MAS só permite confirmar se for desbloqueado
                 if (_characterGrid.IsCharacterUnlocked(i))
                 {
-                    activeSelector.SetCurrentIndex(i);
-                    _lastHoveredIndex = i;
-                    
                     bool leftButtonPressed = mouseState.LeftButton == ButtonState.Pressed;
                     
                     if (leftButtonPressed && !_leftButtonWasPressed)
@@ -54,17 +53,12 @@ public class MouseController
                     
                     _leftButtonWasPressed = leftButtonPressed;
                 }
-                else
-                {
-                    // Se passar por cima de um bloqueado, não faz nada
-                    // (não muda seleção)
-                }
                 
                 break;
             }
         }
         
-        // Se não está mais sobre nenhum quadrado, reseta o estado do botão
+        // Se não está sobre nenhum quadrado, reseta botão
         if (!hovering)
         {
             _leftButtonWasPressed = mouseState.LeftButton == ButtonState.Pressed;

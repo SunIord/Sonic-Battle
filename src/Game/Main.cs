@@ -3,7 +3,6 @@ using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using SonicBattleGame.GameStates;
 using SonicBattleGame.Utils;
-using System.IO;
 
 namespace SonicBattleGame;
 
@@ -40,14 +39,14 @@ public class Main : Game
     {
         _spriteBatch = new SpriteBatch(GraphicsDevice);
         
-        _stateManager = new GameStateManager();
+        // Carrega os texture atlases
+        TextureAtlasManager.Instance.LoadAtlases(GraphicsDevice);
         
-        Texture2D menuBackground = Texture2D.FromStream(GraphicsDevice, 
-            File.OpenRead(Constants.MENU_BACKGROUND_PATH));
+        _stateManager = new GameStateManager();
         
         SpriteFont menuFont = Content.Load<SpriteFont>(Constants.MENU_FONT_NAME);
         
-        MenuState menuState = new MenuState(GraphicsDevice, menuBackground, menuFont, _stateManager);
+        MenuState menuState = new MenuState(GraphicsDevice, menuFont, _stateManager);
         _stateManager.ChangeState(menuState);
     }
 
@@ -70,5 +69,11 @@ public class Main : Game
         _spriteBatch.End();
         
         base.Draw(gameTime);
+    }
+    
+    protected override void UnloadContent()
+    {
+        TextureAtlasManager.Instance.Unload();
+        base.UnloadContent();
     }
 }

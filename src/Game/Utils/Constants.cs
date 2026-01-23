@@ -1,4 +1,3 @@
-
 namespace SonicBattleGame.Utils;
 
 public static class Constants
@@ -8,9 +7,13 @@ public static class Constants
     public const int WINDOW_HEIGHT = 720;
     public const string GAME_TITLE = "Sonic Battle 1.0.0";
     
-    // Paths
-    public const string MENU_BACKGROUND_PATH = "../../assets/backgrounds/menu.png";
-    public const string SELECT_BACKGROUND_PATH = "../../assets/backgrounds/select.png";
+    // Paths - Atlas
+    public const string ATLAS_BASE_PATH = "../../assets/atlases";
+    public const string ICONS_ATLAS_PATH = "../../assets/atlases/icons-atlas";
+    public const string PREVIEWS_ATLAS_PATH = "../../assets/atlases/previews-atlas";
+    public const string BACKGROUNDS_ATLAS_PATH = "../../assets/atlases/backgrounds-atlas";
+    
+    // Content Pipeline
     public const string MENU_FONT_NAME = "MenuFont";
     
     // Textos
@@ -18,4 +21,13 @@ public static class Constants
     
     // Timing
     public const float BLINK_INTERVAL = 0.5f;
+    
+    // Atlas Names
+    public const string ATLAS_ICONS = "icons";
+    public const string ATLAS_PREVIEWS = "previews";
+    public const string ATLAS_BACKGROUNDS = "backgrounds";
+    
+    // Background Names
+    public const string BG_MENU = "menu";
+    public const string BG_SELECT = "select";
 }

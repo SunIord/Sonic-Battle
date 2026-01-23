@@ -1,53 +1,68 @@
-using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
+using SonicBattleGame.Utils;
 using System.Collections.Generic;
+using System.IO;
 
-namespace SonicBattle.Utils
+namespace SonicBattleGame.Utils;
+
+public class TextureAtlasManager
 {
-    public class TextureAtlasManager
+    private static TextureAtlasManager _instance;
+    public static TextureAtlasManager Instance => _instance ??= new TextureAtlasManager();
+
+    private Dictionary<string, TextureAtlas> _atlases;
+
+    private TextureAtlasManager()
     {
-        private static TextureAtlasManager _instance;
-        public static TextureAtlasManager Instance => _instance ??= new TextureAtlasManager();
+        _atlases = new Dictionary<string, TextureAtlas>();
+    }
 
-        private Dictionary<string, TextureAtlas> _atlases;
-
-        private TextureAtlasManager()
+    public void LoadAtlases(GraphicsDevice graphics)
+    {
+        LoadAtlas(Constants.ATLAS_ICONS, graphics);
+        LoadAtlas(Constants.ATLAS_PREVIEWS, graphics);
+        LoadAtlas(Constants.ATLAS_BACKGROUNDS, graphics);
+    }
+    
+    public void LoadAtlas(string atlasName, GraphicsDevice graphics)
+    {
+        try
         {
-            _atlases = new Dictionary<string, TextureAtlas>();
-        }
-
-        public void LoadAtlases(ContentManager content, GraphicsDevice graphics)
-        {
-            // Carrega os atlases
-            LoadAtlas("icons", content, graphics);
-            LoadAtlas("previews", content, graphics);
-            LoadAtlas("backgrounds", content, graphics);
-        }
-
-       private void LoadAtlas(string name, ContentManager content, GraphicsDevice graphics)
-        {
-            // Carregar a textura pelo Content Pipeline
-            string texturePath = $"atlases/{name}-atlas";
-            Texture2D texture = content.Load<Texture2D>(texturePath);
+            string texturePath = $"{Constants.ATLAS_BASE_PATH}/{atlasName}-atlas.png";
+            string xmlPath = $"{Constants.ATLAS_BASE_PATH}/{atlasName}-atlas.xml";
             
-            // ⚠️ Ajuste o caminho do XML conforme sua estrutura de pastas
-            // Se o XML está em Content/atlases/, use:
-            string xmlPath = $"Content/atlases/{name}-atlas.xml";
+            if (!File.Exists(texturePath))
+            {
+                System.Console.WriteLine($"⚠️ Atlas '{atlasName}' não encontrado: {texturePath}");
+                return;
+            }
             
-            // OU se está em assets/atlases/, use:
-            // string xmlPath = $"assets/atlases/{name}-atlas.xml";
+            if (!File.Exists(xmlPath))
+            {
+                System.Console.WriteLine($"⚠️ XML do atlas '{atlasName}' não encontrado: {xmlPath}");
+                return;
+            }
             
-            _atlases[name] = new TextureAtlas(texture, xmlPath);
+            using var stream = File.OpenRead(texturePath);
+            Texture2D texture = Texture2D.FromStream(graphics, stream);
+            
+            _atlases[atlasName] = new TextureAtlas(texture, xmlPath);
+            
+            System.Console.WriteLine($"✅ Atlas '{atlasName}' carregado com sucesso!");
         }
-
-        public TextureAtlas GetAtlas(string name)
+        catch (System.Exception ex)
         {
-            return _atlases.TryGetValue(name, out TextureAtlas atlas) ? atlas : null;
+            System.Console.WriteLine($"❌ Erro ao carregar atlas '{atlasName}': {ex.Message}");
         }
+    }
 
-        public void Unload()
-        {
-            _atlases.Clear();
-        }
+    public TextureAtlas GetAtlas(string name)
+    {
+        return _atlases.TryGetValue(name, out TextureAtlas atlas) ? atlas : null;
+    }
+
+    public void Unload()
+    {
+        _atlases.Clear();
     }
 }

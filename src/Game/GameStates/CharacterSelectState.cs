@@ -5,8 +5,6 @@ using SonicBattleGame.Characters;
 using SonicBattleGame.Utils;
 using SonicBattleGame.Input;
 using System.Collections.Generic;
-using System.IO;
-
 
 namespace SonicBattleGame.GameStates;
 
@@ -15,7 +13,7 @@ public class CharacterSelectState : IGameState
     private GraphicsDevice _graphicsDevice;
     private GameStateManager _stateManager;
     private Texture2D _pixel;
-    private Texture2D _backgroundTexture;
+    private TextureAtlas _backgroundAtlas; // Mudança: agora é TextureAtlas
     private SpriteFont _font;
     
     private CharacterGrid _characterGrid;
@@ -37,8 +35,16 @@ public class CharacterSelectState : IGameState
         _pixel = new Texture2D(graphicsDevice, 1, 1);
         _pixel.SetData(new[] { Color.White });
         
-        _backgroundTexture = Texture2D.FromStream(graphicsDevice, 
-            File.OpenRead(Constants.SELECT_BACKGROUND_PATH));
+        // CORREÇÃO 1: Em vez de Constants.SELECT_BACKGROUND_PATH, usa o atlas
+        // Obtém o atlas de backgrounds do TextureAtlasManager
+        _backgroundAtlas = TextureAtlasManager.Instance.GetAtlas(Constants.ATLAS_BACKGROUNDS);
+        
+        // Se o atlas não foi carregado ainda, carrega agora
+        if (_backgroundAtlas == null)
+        {
+            TextureAtlasManager.Instance.LoadAtlas(Constants.ATLAS_BACKGROUNDS, graphicsDevice);
+            _backgroundAtlas = TextureAtlasManager.Instance.GetAtlas(Constants.ATLAS_BACKGROUNDS);
+        }
         
         _characters = CharacterDatabase.GetAllCharacters();
         
@@ -57,11 +63,12 @@ public class CharacterSelectState : IGameState
         _player1Selector = new PlayerSelector(_characters.Count, _characterGrid, Keys.W, Keys.S, Keys.A, Keys.D, Keys.Space, Keys.Back);
         _player2Selector = new PlayerSelector(_characters.Count, _characterGrid, Keys.Up, Keys.Down, Keys.Left, Keys.Right, Keys.Enter, Keys.NumPad0);
         
-        // Carrega a fonte do Content
+        // CORREÇÃO 2: Remove a verificação inválida do ResourceCreated
+        // Carrega a fonte de forma simples
         try
         {
-            _font = Main.Instance.Content != null ? 
-                Main.Instance.Content.Load<SpriteFont>("MenuFont") : null;
+            // Mantém a mesma lógica original, mas sem o erro
+            _font = Main.Instance.Content.Load<SpriteFont>("MenuFont");
         }
         catch
         {
@@ -91,9 +98,13 @@ public class CharacterSelectState : IGameState
         CharacterData p1Character = _characterGrid.GetCharacter(_player1Selector.CurrentIndex);
         CharacterData p2Character = _characterGrid.GetCharacter(_player2Selector.CurrentIndex);
         
-        bool sameCharacter = p1Character != null && p2Character != null && 
-                            p1Character.Name == p2Character.Name && 
-                            p1Character.IsUnlocked;
+        // Verifica se é o MESMO personagem (desbloqueado)
+        bool sameCharacter = false;
+        if (p1Character != null && p2Character != null && 
+            p1Character.IsUnlocked && p2Character.IsUnlocked)
+        {
+            sameCharacter = (p1Character.Index == p2Character.Index);
+        }
         
         _player1Preview.Update(p1Character, false);
         _player2Preview.Update(p2Character, sameCharacter);
@@ -106,7 +117,24 @@ public class CharacterSelectState : IGameState
     
     public void Draw(SpriteBatch spriteBatch)
     {
-        spriteBatch.Draw(_backgroundTexture, Vector2.Zero, Color.White);
+        // CORREÇÃO 3: Em vez de _backgroundRenderer.Draw(), usa o atlas
+        if (_backgroundAtlas != null)
+        {
+            // Desenha o background "select.png" do atlas
+            Rectangle screenRect = _graphicsDevice.Viewport.Bounds;
+            
+            // Usa o método Draw do TextureAtlas ou desenha manualmente
+            if (_backgroundAtlas.HasRegion("select.png"))
+            {
+                Rectangle sourceRect = _backgroundAtlas.GetRegion("select.png");
+                spriteBatch.Draw(_backgroundAtlas.Texture, screenRect, sourceRect, Color.White);
+            }
+            else if (_backgroundAtlas.HasRegion("select"))
+            {
+                Rectangle sourceRect = _backgroundAtlas.GetRegion("select");
+                spriteBatch.Draw(_backgroundAtlas.Texture, screenRect, sourceRect, Color.White);
+            }
+        }
         
         _characterGrid.Draw(spriteBatch, _pixel, 
             _player1Selector.CurrentIndex, _player2Selector.CurrentIndex, 

@@ -2,7 +2,6 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using SonicBattleGame.Characters;
 using SonicBattleGame.Utils;
-using System.IO;
 using System.Collections.Generic;
 
 namespace SonicBattleGame.GameStates;
@@ -14,9 +13,10 @@ public class CharacterPreview
     private bool _isLeftSide;
     private SpriteFont _font;
     
-    private Dictionary<string, Texture2D> _characterPreviews;
-    private Dictionary<string, Texture2D> _characterPreviewsShifted;
+    private TextureAtlas _previewAtlas;
+    private Dictionary<string, Texture2D> _shiftedTextures;
     private CharacterData _currentCharacter;
+    private bool _shouldApplyColorShift = false;
     
     public CharacterPreview(Rectangle previewArea, GraphicsDevice graphicsDevice, bool isLeftSide, SpriteFont font = null)
     {
@@ -25,57 +25,53 @@ public class CharacterPreview
         _isLeftSide = isLeftSide;
         _font = font;
         
-        _characterPreviews = new Dictionary<string, Texture2D>();
-        _characterPreviewsShifted = new Dictionary<string, Texture2D>();
+        _previewAtlas = TextureAtlasManager.Instance.GetAtlas("previews");
+        _shiftedTextures = new Dictionary<string, Texture2D>();
     }
     
-    private void LoadCharacterPreview(CharacterData character)
+    private void CreateShiftedTexture(string characterName)
     {
-        if (character == null || !character.IsUnlocked)
+        if (_shiftedTextures.ContainsKey(characterName))
             return;
         
-        if (_characterPreviews.ContainsKey(character.Name))
+        if (_previewAtlas == null)
             return;
         
-        if (string.IsNullOrEmpty(character.PreviewImagePath) || !File.Exists(character.PreviewImagePath))
+        // Mapeia nome do personagem para nome no XML
+        string xmlName = GetXmlSpriteName(characterName);
+        
+        if (!_previewAtlas.HasRegion(xmlName))
             return;
         
-        using var stream = File.OpenRead(character.PreviewImagePath);
-        Texture2D original = Texture2D.FromStream(_graphicsDevice, stream);
-
-        float scale = 0.56f;
-        int newWidth = (int)(original.Width * scale);
-        int newHeight = (int)(original.Height * scale);
+        Rectangle sourceRegion = _previewAtlas.GetRegion(xmlName);
         
-        Texture2D resized = new Texture2D(_graphicsDevice, newWidth, newHeight);
+        Color[] originalData = new Color[sourceRegion.Width * sourceRegion.Height];
+        _previewAtlas.Texture.GetData(0, sourceRegion, originalData, 0, originalData.Length);
         
-        Color[] originalData = new Color[original.Width * original.Height];
-        Color[] resizedData = new Color[newWidth * newHeight];
-        
-        original.GetData(originalData);
-        
-        float xRatio = (float)original.Width / newWidth;
-        float yRatio = (float)original.Height / newHeight;
-        
-        for (int y = 0; y < newHeight; y++)
+        Color[] shiftedData = new Color[originalData.Length];
+        for (int i = 0; i < originalData.Length; i++)
         {
-            for (int x = 0; x < newWidth; x++)
+            if (originalData[i].A > 0)
             {
-                int srcX = (int)(x * xRatio);
-                int srcY = (int)(y * yRatio);
-                resizedData[y * newWidth + x] = originalData[srcY * original.Width + srcX];
+                shiftedData[i] = ColorHelper.ApplyPlayer2ColorShift(originalData[i]);
+            }
+            else
+            {
+                shiftedData[i] = originalData[i];
             }
         }
         
-        resized.SetData(resizedData);
-        original.Dispose();
+        Texture2D shiftedTexture = new Texture2D(_graphicsDevice, sourceRegion.Width, sourceRegion.Height);
+        shiftedTexture.SetData(shiftedData);
         
-        _characterPreviews[character.Name] = resized;
-        
-        _characterPreviewsShifted[character.Name] = ColorHelper.ApplyColorShiftToTexture(_graphicsDevice, resized);
+        _shiftedTextures[characterName] = shiftedTexture;
     }
     
-    private bool _shouldApplyColorShift = false;
+    private string GetXmlSpriteName(string characterName)
+    {
+        // Converte "Sonic" -> "sonic.png", "Tails" -> "tails.png", etc.
+        return $"{characterName.ToLower()}.png";
+    }
     
     public void Update(CharacterData character, bool applyColorShift)
     {
@@ -87,8 +83,12 @@ public class CharacterPreview
         
         if (_currentCharacter != character)
         {
-            LoadCharacterPreview(character);
             _currentCharacter = character;
+            
+            if (applyColorShift)
+            {
+                CreateShiftedTexture(character.Name);
+            }
         }
         
         _shouldApplyColorShift = applyColorShift;
@@ -99,46 +99,69 @@ public class CharacterPreview
         if (_currentCharacter == null || !_currentCharacter.IsUnlocked)
             return;
         
-        if (!_characterPreviews.ContainsKey(_currentCharacter.Name))
+        if (_previewAtlas == null)
             return;
         
-        Texture2D preview = _shouldApplyColorShift && _characterPreviewsShifted.ContainsKey(_currentCharacter.Name) 
-            ? _characterPreviewsShifted[_currentCharacter.Name] 
-            : _characterPreviews[_currentCharacter.Name];
+        string xmlName = GetXmlSpriteName(_currentCharacter.Name);
         
-        int x = _previewArea.X + (_previewArea.Width - preview.Width) / 2;
-        int y = _previewArea.Y + (_previewArea.Height - preview.Height) / 2;
+        if (!_previewAtlas.HasRegion(xmlName))
+            return;
+        
+        Rectangle sourceRegion = _previewAtlas.GetRegion(xmlName);
+        
+        float targetScale = 0.56f;
+        int scaledWidth = (int)(sourceRegion.Width * targetScale);
+        int scaledHeight = (int)(sourceRegion.Height * targetScale);
+        
+        int x = _previewArea.X + (_previewArea.Width - scaledWidth) / 2;
+        int y = _previewArea.Y + (_previewArea.Height - scaledHeight) / 2;
         
         SpriteEffects flipEffect = _isLeftSide ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
         
-        spriteBatch.Draw(
-            preview,
-            new Vector2(x, y),
-            null,
-            Color.White,
-            0f,
-            Vector2.Zero,
-            1f,
-            flipEffect,
-            0f
-        );
+        if (_shouldApplyColorShift && _shiftedTextures.ContainsKey(_currentCharacter.Name))
+        {
+            Texture2D shiftedTexture = _shiftedTextures[_currentCharacter.Name];
+            
+            Rectangle destRect = new Rectangle(x, y, scaledWidth, scaledHeight);
+            spriteBatch.Draw(shiftedTexture, destRect, null, Color.White, 0f, Vector2.Zero, flipEffect, 0f);
+        }
+        else
+        {
+            Rectangle destRect = new Rectangle(x, y, scaledWidth, scaledHeight);
+            spriteBatch.Draw(_previewAtlas.Texture, destRect, sourceRegion, Color.White, 0f, Vector2.Zero, flipEffect, 0f);
+        }
         
         if (_font != null && !string.IsNullOrEmpty(_currentCharacter.DisplayName))
         {
-            Vector2 textSize = _font.MeasureString(_currentCharacter.DisplayName);
+            float textScale = 1.2f;
+            Vector2 textSize = _font.MeasureString(_currentCharacter.DisplayName) * textScale;
+            
             Vector2 textPosition = new Vector2(
                 _previewArea.X + (_previewArea.Width - textSize.X) / 2,
-                y + preview.Height + 20
+                y + scaledHeight + 25
+            );
+            
+            Vector2 shadowOffset = new Vector2(2, 2);
+            spriteBatch.DrawString(
+                _font,
+                _currentCharacter.DisplayName,
+                textPosition + shadowOffset,
+                Color.Black,
+                0f,
+                Vector2.Zero,
+                textScale,
+                SpriteEffects.None,
+                0f
             );
             
             spriteBatch.DrawString(
                 _font,
                 _currentCharacter.DisplayName,
                 textPosition,
-                Color.Yellow,
+                new Color(255, 215, 0),
                 0f,
                 Vector2.Zero,
-                1f,
+                textScale,
                 SpriteEffects.None,
                 0f
             );

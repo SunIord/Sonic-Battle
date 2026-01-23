@@ -17,10 +17,10 @@ public class MenuState : IGameState
     private bool _showPressStart = true;
     private bool _spaceWasPressed = false;
     
-    public MenuState(GraphicsDevice graphicsDevice, Texture2D backgroundTexture, SpriteFont menuFont, GameStateManager stateManager)
+    public MenuState(GraphicsDevice graphicsDevice, SpriteFont menuFont, GameStateManager stateManager)
     {
         _graphicsDevice = graphicsDevice;
-        _backgroundRenderer = new BackgroundRenderer(graphicsDevice, backgroundTexture);
+        _backgroundRenderer = new BackgroundRenderer(graphicsDevice, Constants.BG_MENU);
         _menuFont = menuFont;
         _stateManager = stateManager;
     }

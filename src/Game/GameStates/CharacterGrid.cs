@@ -3,7 +3,6 @@ using Microsoft.Xna.Framework.Graphics;
 using SonicBattleGame.Characters;
 using SonicBattleGame.Utils;
 using System;
-using System.IO; 
 using System.Collections.Generic;
 
 namespace SonicBattleGame.GameStates;
@@ -17,7 +16,7 @@ public class CharacterGrid
     
     private Rectangle _centerArea;
     private List<Rectangle> _gridPositions;
-    private List<Texture2D> _characterIcons;
+    private TextureAtlas _iconsAtlas;
     
     public List<Rectangle> GridPositions => _gridPositions;
     
@@ -25,22 +24,10 @@ public class CharacterGrid
     {
         _characters = characters;
         _centerArea = centerArea;
-        _characterIcons = new List<Texture2D>();
+        
+        _iconsAtlas = TextureAtlasManager.Instance.GetAtlas("icons");
         
         CalculateGridPositions();
-        
-        foreach (var character in _characters)
-        {
-            if (character.IsUnlocked && !string.IsNullOrEmpty(character.IconPath))
-            {
-                using var stream = File.OpenRead(character.IconPath);
-                _characterIcons.Add(Texture2D.FromStream(graphicsDevice, stream));
-            }
-            else
-            {
-                _characterIcons.Add(null); 
-            }
-        }
     }
     
     private void CalculateGridPositions()
@@ -72,6 +59,11 @@ public class CharacterGrid
         }
     }
     
+    private string GetIconName(string characterName)
+    {
+        return $"{characterName.ToLower()}.png";
+    }
+    
     public void Draw(SpriteBatch spriteBatch, Texture2D pixel, int player1Index, int player2Index, bool player1Confirmed, bool player2Confirmed)
     {
         for (int i = 0; i < _characters.Count; i++)
@@ -79,9 +71,20 @@ public class CharacterGrid
             Rectangle box = _gridPositions[i];
             CharacterData character = _characters[i];
             
-            if (_characterIcons[i] != null && character.IsUnlocked)
+            if (character.IsUnlocked && _iconsAtlas != null)
             {
-                spriteBatch.Draw(_characterIcons[i], box, Color.White);
+                string iconName = GetIconName(character.Name);
+                
+                if (_iconsAtlas.HasRegion(iconName))
+                {
+                    Rectangle sourceRegion = _iconsAtlas.GetRegion(iconName);
+                    spriteBatch.Draw(_iconsAtlas.Texture, box, sourceRegion, Color.White);
+                }
+                else
+                {
+                    // Fallback: quadrado colorido
+                    spriteBatch.Draw(pixel, box, character.PreviewColor);
+                }
             }
             else
             {

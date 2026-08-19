@@ -2,11 +2,12 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using SonicBattleGame.Characters;
 using SonicBattleGame.Utils;
+using System;
 using System.Collections.Generic;
 
 namespace SonicBattleGame.GameStates;
 
-public class CharacterPreview
+public class CharacterPreview : IDisposable
 {
     private Rectangle _previewArea;
     private GraphicsDevice _graphicsDevice;
@@ -17,6 +18,7 @@ public class CharacterPreview
     private Dictionary<string, Texture2D> _shiftedTextures;
     private CharacterData _currentCharacter;
     private bool _shouldApplyColorShift = false;
+    private bool _disposed = false;
     
     public CharacterPreview(Rectangle previewArea, GraphicsDevice graphicsDevice, bool isLeftSide, SpriteFont font = null)
     {
@@ -25,19 +27,21 @@ public class CharacterPreview
         _isLeftSide = isLeftSide;
         _font = font;
         
-        _previewAtlas = TextureAtlasManager.Instance.GetAtlas("previews");
+        _previewAtlas = TextureAtlasManager.Instance.GetAtlas(Constants.ATLAS_PREVIEWS);
         _shiftedTextures = new Dictionary<string, Texture2D>();
     }
     
     private void CreateShiftedTexture(string characterName)
     {
+        if (_disposed)
+            throw new ObjectDisposedException(nameof(CharacterPreview));
+        
         if (_shiftedTextures.ContainsKey(characterName))
             return;
         
         if (_previewAtlas == null)
             return;
         
-        // Mapeia nome do personagem para nome no XML
         string xmlName = GetXmlSpriteName(characterName);
         
         if (!_previewAtlas.HasRegion(xmlName))
@@ -69,34 +73,78 @@ public class CharacterPreview
     
     private string GetXmlSpriteName(string characterName)
     {
-        // Converte "Sonic" -> "sonic.png", "Tails" -> "tails.png", etc.
         return $"{characterName.ToLower()}.png";
     }
     
     public void Update(CharacterData character, bool applyColorShift)
     {
+        if (_disposed)
+            return;
+        
         if (character == null || !character.IsUnlocked)
         {
-            _currentCharacter = null;
+            ClearCurrentPreview();
             return;
         }
         
-        if (_currentCharacter != character)
+        bool characterChanged = (_currentCharacter != character);
+        bool colorShiftChanged = (_shouldApplyColorShift != applyColorShift);
+        
+        if (characterChanged || colorShiftChanged)
         {
             _currentCharacter = character;
+            _shouldApplyColorShift = applyColorShift;
             
             if (applyColorShift)
             {
                 CreateShiftedTexture(character.Name);
+            }
+            else if (_currentCharacter != null && _shiftedTextures.ContainsKey(_currentCharacter.Name))
+            {
+                _shiftedTextures[_currentCharacter.Name]?.Dispose();
+                _shiftedTextures.Remove(_currentCharacter.Name);
             }
         }
         
         _shouldApplyColorShift = applyColorShift;
     }
     
+    private void ClearCurrentPreview()
+    {
+        _currentCharacter = null;
+        _shouldApplyColorShift = false;
+    }
+    
+    public void ClearAllShiftedTextures()
+    {
+        if (_disposed)
+            return;
+        
+        foreach (var kvp in _shiftedTextures)
+        {
+            if (kvp.Value != null && !kvp.Value.IsDisposed)
+            {
+                kvp.Value.Dispose();
+            }
+        }
+        _shiftedTextures.Clear();
+    }
+    
+    public void ClearShiftedTexture(string characterName)
+    {
+        if (_disposed)
+            return;
+        
+        if (_shiftedTextures.ContainsKey(characterName))
+        {
+            _shiftedTextures[characterName]?.Dispose();
+            _shiftedTextures.Remove(characterName);
+        }
+    }
+    
     public void Draw(SpriteBatch spriteBatch)
     {
-        if (_currentCharacter == null || !_currentCharacter.IsUnlocked)
+        if (_disposed || _currentCharacter == null || !_currentCharacter.IsUnlocked)
             return;
         
         if (_previewAtlas == null)
@@ -121,7 +169,6 @@ public class CharacterPreview
         if (_shouldApplyColorShift && _shiftedTextures.ContainsKey(_currentCharacter.Name))
         {
             Texture2D shiftedTexture = _shiftedTextures[_currentCharacter.Name];
-            
             Rectangle destRect = new Rectangle(x, y, scaledWidth, scaledHeight);
             spriteBatch.Draw(shiftedTexture, destRect, null, Color.White, 0f, Vector2.Zero, flipEffect, 0f);
         }
@@ -166,5 +213,29 @@ public class CharacterPreview
                 0f
             );
         }
+    }
+    
+    public void Dispose()
+    {
+        Dispose(true);
+        GC.SuppressFinalize(this);
+    }
+    
+    protected virtual void Dispose(bool disposing)
+    {
+        if (_disposed)
+            return;
+        
+        if (disposing)
+        {
+            ClearAllShiftedTextures();
+        }
+        
+        _disposed = true;
+    }
+    
+    ~CharacterPreview()
+    {
+        Dispose(false);
     }
 }

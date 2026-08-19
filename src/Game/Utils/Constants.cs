@@ -30,4 +30,9 @@ public static class Constants
     // Background Names
     public const string BG_MENU = "menu";
     public const string BG_SELECT = "select";
+    public const string BG_FIGHT = "angelIsland";
+    
+    // Physics
+    public const float GRAVITY = 1500f;
+    public const float GROUND_Y = 600f;
 }

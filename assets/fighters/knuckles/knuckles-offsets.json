@@ -1,0 +1,109 @@
+{
+  "metadata": {
+    "character": "Knuckles",
+    "version": "1.0",
+    "description": "Dados de animação e offsets para Knuckles"
+  },
+  
+  "animations": {
+    "idle": {
+      "frame_names": [
+        "idle_knuckles1",
+        "idle_knuckles2", 
+        "idle_knuckles3",
+        "idle_knuckles4",
+        "idle_knuckles5",
+        "idle_knuckles6",
+        "idle_knuckles7",
+        "idle_knuckles8"
+      ],
+      "frame_duration_ms": 100,
+      "loop": true
+    },
+    
+    "run": {
+      "frame_names": [
+        "running_knuckles1",
+        "running_knuckles2",
+        "running_knuckles3",
+        "running_knuckles4",
+        "running_knuckles5",
+        "running_knuckles6",
+        "running_knuckles7",
+        "running_knuckles8",
+        "running_knuckles9"
+      ],
+      "frame_duration_ms": 80,
+      "loop": true
+    },
+    
+    "jump": {
+      "frame_names": [
+        "jumping-knuckles1",
+        "jumping-knuckles2",
+        "jumping-knuckles3",
+        "jumping-knuckles4",
+        "jumping-knuckles5"
+      ],
+      "frame_duration_ms": 120,
+      "loop": false
+    },
+    
+    "fall": {
+      "frame_names": [
+        "falling-knuckles1",
+        "falling-knuckles2",
+        "falling-knuckles3",
+        "falling-knuckles4"
+      ],
+      "frame_duration_ms": 150,
+      "loop": false
+    },
+    
+    "land": {
+      "frame_names": [
+        "landing-knuckles1",
+        "landing-knuckles2",
+        "landing-knuckles3"
+      ],
+      "frame_duration_ms": 100,
+      "loop": false
+    }
+  },
+  
+  "frame_offsets": {
+    "idle_knuckles1": { "x": 25, "y": 34 },
+    "idle_knuckles2": { "x": 27, "y": 36 },
+    "idle_knuckles3": { "x": 31, "y": 36 },
+    "idle_knuckles4": { "x": 33, "y": 32 },
+    "idle_knuckles5": { "x": 31, "y": 34 },
+    "idle_knuckles6": { "x": 27, "y": 36 },
+    "idle_knuckles7": { "x": 25, "y": 36 },
+    "idle_knuckles8": { "x": 25, "y": 32 },
+    
+    "running_knuckles1": { "x": 28, "y": 29 },
+    "running_knuckles2": { "x": 34, "y": 29 },
+    "running_knuckles3": { "x": 34, "y": 29 },
+    "running_knuckles4": { "x": 32, "y": 29 },
+    "running_knuckles5": { "x": 32, "y": 29 },
+    "running_knuckles6": { "x": 34, "y": 29 },
+    "running_knuckles7": { "x": 32, "y": 29 },
+    "running_knuckles8": { "x": 32, "y": 29 },
+    "running_knuckles9": { "x": 32, "y": 29 },
+    
+    "jumping-knuckles1": { "x": 26, "y": 38 },
+    "jumping-knuckles2": { "x": 28, "y": 38 },
+    "jumping-knuckles3": { "x": 29, "y": 34 },
+    "jumping-knuckles4": { "x": 27, "y": 33 },
+    "jumping-knuckles5": { "x": 25, "y": 33 },
+    
+    "falling-knuckles1": { "x": 29, "y": 32 },
+    "falling-knuckles2": { "x": 39, "y": 32 },
+    "falling-knuckles3": { "x": 43, "y": 32 },
+    "falling-knuckles4": { "x": 41, "y": 32 },
+    
+    "landing-knuckles1": { "x": 37, "y": 24 },
+    "landing-knuckles2": { "x": 37, "y": 22 },
+    "landing-knuckles3": { "x": 33, "y": 28 }
+  }
+}

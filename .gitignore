@@ -1,29 +1,97 @@
-# .gitignore para MonoGame/C#
+# ===== BUILD OUTPUTS =====
 bin/
 obj/
-*.user
-*.suo
-*.cache
-*.log
+[Bb]uild/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa]rm/
+[Aa]rm64/
+*.exe
 *.dll
 *.pdb
-Thumbs.db
+*.cache
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
 
-# MonoGame Content
+# ===== MONOGAME CONTENT PIPELINE =====
 Content/bin/
 Content/obj/
+*.mgcb
+*.mgcontent
 
-# Assets (se for binário)
-assets/**/*.png
-assets/**/*.wav
-!assets/placeholder.*
+# ===== RIDER / JETBRAINS =====
+.idea/
+*.sln.iml
+_ReSharper*/
+*.DotSettings.user
 
-# VS Code
+# ===== VS CODE =====
 .vscode/
 !.vscode/settings.json
 !.vscode/tasks.json
 !.vscode/launch.json
+!.vscode/extensions.json
 
-# Rider
-.idea/
-*.sln.iml
+# ===== VISUAL STUDIO =====
+.vs/
+*.user
+*.suo
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.opendb
+*.VC.db
+
+# ===== LOGS E TEMPORÁRIOS =====
+*.log
+*.tmp
+*.temp
+Thumbs.db
+.DS_Store
+*.bak
+*.swp
+*~
+
+# ===== NUGET =====
+*.nupkg
+*.snupkg
+.nuget/
+packages/
+
+# ===== ASSETS =====
+
+# Texture cache
+assets/**/*.cache
+
+# Assests backups
+assets/**/*.bak
+assets/**/*~
+
+# ===== RIDER LOGS =====
+.idea/**/workspace.xml
+.idea/**/tasks.xml
+.idea/**/usage.statistics.xml
+.idea/**/dictionaries
+.idea/**/shelf
+
+# ===== MAC OS =====
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# ===== WINDOWS =====
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# ===== LINUX =====
+*~
+.directory
+.Trash-*

@@ -3,10 +3,11 @@ using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using SonicBattleGame.Graphics;
 using SonicBattleGame.Utils;
+using System;
 
 namespace SonicBattleGame.GameStates;
 
-public class MenuState : IGameState
+public class MenuState : IGameState, IDisposable
 {
     private BackgroundRenderer _backgroundRenderer;
     private SpriteFont _menuFont;
@@ -16,6 +17,7 @@ public class MenuState : IGameState
     private float _blinkTimer = 0f;
     private bool _showPressStart = true;
     private bool _spaceWasPressed = false;
+    private bool _disposed = false;
     
     public MenuState(GraphicsDevice graphicsDevice, SpriteFont menuFont, GameStateManager stateManager)
     {
@@ -27,6 +29,9 @@ public class MenuState : IGameState
     
     public void Update(GameTime gameTime)
     {
+        if (_disposed)
+            return;
+        
         _blinkTimer += (float)gameTime.ElapsedGameTime.TotalSeconds;
         if (_blinkTimer > Constants.BLINK_INTERVAL)
         {
@@ -38,8 +43,8 @@ public class MenuState : IGameState
         
         if (spaceIsPressed && !_spaceWasPressed)
         {
-            // Consome o input antes de trocar de estado
             _spaceWasPressed = true;
+            Dispose();
             _stateManager.ChangeState(new CharacterSelectState(_graphicsDevice, _stateManager));
             return;
         }
@@ -49,6 +54,9 @@ public class MenuState : IGameState
     
     public void Draw(SpriteBatch spriteBatch)
     {
+        if (_disposed)
+            return;
+        
         _backgroundRenderer.Draw(spriteBatch);
         
         if (_showPressStart)
@@ -71,5 +79,30 @@ public class MenuState : IGameState
                 0f
             );
         }
+    }
+    
+    public void Dispose()
+    {
+        Dispose(true);
+        GC.SuppressFinalize(this);
+    }
+    
+    protected virtual void Dispose(bool disposing)
+    {
+        if (_disposed)
+            return;
+        
+        if (disposing)
+        {
+            // MenuState não possui recursos para liberar
+            // Mantido para consistência
+        }
+        
+        _disposed = true;
+    }
+    
+    ~MenuState()
+    {
+        Dispose(false);
     }
 }

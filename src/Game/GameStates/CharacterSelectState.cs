@@ -4,16 +4,17 @@ using Microsoft.Xna.Framework.Input;
 using SonicBattleGame.Characters;
 using SonicBattleGame.Utils;
 using SonicBattleGame.Input;
+using System;
 using System.Collections.Generic;
 
 namespace SonicBattleGame.GameStates;
 
-public class CharacterSelectState : IGameState
+public class CharacterSelectState : IGameState, IDisposable
 {
     private GraphicsDevice _graphicsDevice;
     private GameStateManager _stateManager;
     private Texture2D _pixel;
-    private TextureAtlas _backgroundAtlas; // Mudança: agora é TextureAtlas
+    private TextureAtlas _backgroundAtlas;
     private SpriteFont _font;
     
     private CharacterGrid _characterGrid;
@@ -26,6 +27,7 @@ public class CharacterSelectState : IGameState
     private List<CharacterData> _characters;
     private float _inputDelayTimer = 0f;
     private const float INPUT_DELAY = 0.2f;
+    private bool _disposed = false;
     
     public CharacterSelectState(GraphicsDevice graphicsDevice, GameStateManager stateManager)
     {
@@ -35,11 +37,8 @@ public class CharacterSelectState : IGameState
         _pixel = new Texture2D(graphicsDevice, 1, 1);
         _pixel.SetData(new[] { Color.White });
         
-        // CORREÇÃO 1: Em vez de Constants.SELECT_BACKGROUND_PATH, usa o atlas
-        // Obtém o atlas de backgrounds do TextureAtlasManager
         _backgroundAtlas = TextureAtlasManager.Instance.GetAtlas(Constants.ATLAS_BACKGROUNDS);
         
-        // Se o atlas não foi carregado ainda, carrega agora
         if (_backgroundAtlas == null)
         {
             TextureAtlasManager.Instance.LoadAtlas(Constants.ATLAS_BACKGROUNDS, graphicsDevice);
@@ -63,11 +62,8 @@ public class CharacterSelectState : IGameState
         _player1Selector = new PlayerSelector(_characters.Count, _characterGrid, Keys.W, Keys.S, Keys.A, Keys.D, Keys.Space, Keys.Back);
         _player2Selector = new PlayerSelector(_characters.Count, _characterGrid, Keys.Up, Keys.Down, Keys.Left, Keys.Right, Keys.Enter, Keys.NumPad0);
         
-        // CORREÇÃO 2: Remove a verificação inválida do ResourceCreated
-        // Carrega a fonte de forma simples
         try
         {
-            // Mantém a mesma lógica original, mas sem o erro
             _font = Main.Instance.Content.Load<SpriteFont>("MenuFont");
         }
         catch
@@ -83,6 +79,9 @@ public class CharacterSelectState : IGameState
     
     public void Update(GameTime gameTime)
     {
+        if (_disposed)
+            return;
+        
         float deltaTime = (float)gameTime.ElapsedGameTime.TotalSeconds;
         
         _inputDelayTimer += deltaTime;
@@ -98,9 +97,8 @@ public class CharacterSelectState : IGameState
         CharacterData p1Character = _characterGrid.GetCharacter(_player1Selector.CurrentIndex);
         CharacterData p2Character = _characterGrid.GetCharacter(_player2Selector.CurrentIndex);
         
-        // Verifica se é o MESMO personagem (desbloqueado)
         bool sameCharacter = false;
-        if (p1Character != null && p2Character != null && 
+        if (p1Character != null && p2Character != null &&
             p1Character.IsUnlocked && p2Character.IsUnlocked)
         {
             sameCharacter = (p1Character.Index == p2Character.Index);
@@ -111,19 +109,24 @@ public class CharacterSelectState : IGameState
         
         if (_player1Selector.IsConfirmed && _player2Selector.IsConfirmed)
         {
-            _stateManager.ChangeState(new FightState(_graphicsDevice));
+            // Obtém personagens confirmados
+            CharacterData selectedP1 = _characterGrid.GetCharacter(_player1Selector.CurrentIndex);
+            CharacterData selectedP2 = _characterGrid.GetCharacter(_player2Selector.CurrentIndex);
+            
+            Dispose();
+            _stateManager.ChangeState(new FightState(_graphicsDevice, selectedP1, selectedP2));
         }
     }
     
     public void Draw(SpriteBatch spriteBatch)
     {
-        // CORREÇÃO 3: Em vez de _backgroundRenderer.Draw(), usa o atlas
+        if (_disposed)
+            return;
+        
         if (_backgroundAtlas != null)
         {
-            // Desenha o background "select.png" do atlas
             Rectangle screenRect = _graphicsDevice.Viewport.Bounds;
             
-            // Usa o método Draw do TextureAtlas ou desenha manualmente
             if (_backgroundAtlas.HasRegion("select.png"))
             {
                 Rectangle sourceRect = _backgroundAtlas.GetRegion("select.png");
@@ -136,11 +139,37 @@ public class CharacterSelectState : IGameState
             }
         }
         
-        _characterGrid.Draw(spriteBatch, _pixel, 
-            _player1Selector.CurrentIndex, _player2Selector.CurrentIndex, 
+        _characterGrid.Draw(spriteBatch, _pixel,
+            _player1Selector.CurrentIndex, _player2Selector.CurrentIndex,
             _player1Selector.IsConfirmed, _player2Selector.IsConfirmed);
         
         _player1Preview.Draw(spriteBatch);
         _player2Preview.Draw(spriteBatch);
+    }
+    
+    public void Dispose()
+    {
+        Dispose(true);
+        GC.SuppressFinalize(this);
+    }
+    
+    protected virtual void Dispose(bool disposing)
+    {
+        if (_disposed)
+            return;
+        
+        if (disposing)
+        {
+            _player1Preview?.Dispose();
+            _player2Preview?.Dispose();
+            _pixel?.Dispose();
+        }
+        
+        _disposed = true;
+    }
+    
+    ~CharacterSelectState()
+    {
+        Dispose(false);
     }
 }

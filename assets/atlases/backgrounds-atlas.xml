@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with TexturePacker https://www.codeandweb.com/texturepacker -->
-<!-- $TexturePacker:SmartUpdate:77f9b1ac35d37aa2e3797361b0bdbb3a:45cdf975d5c4409918beddbbfcbc6493:612676c06f7795146b0b86a31cccab61$ -->
+<!-- $TexturePacker:SmartUpdate:eb869901888a99bd676dbf1c106c82ed:b9a6c9a49d73c8e2d936ee31ca4497c2:f23b81d4d8671c8d3363ed32e2120e09$ -->
 <!--Format:
 n  => name of the sprite
 x  => sprite x pos in texture
@@ -19,7 +19,8 @@ vertices   => points in sprite coordinate system (x0,y0,x1,y1,x2,y2, ...)
 verticesUV => points in sheet coordinate system (x0,y0,x1,y1,x2,y2, ...)
 triangles  => sprite triangulation, 3 vertex indices per triangle
 -->
-<TextureAtlas imagePath="background-atlas.png" width="1280" height="1440">
-    <sprite n="menu.png" x="0" y="0" w="1280" h="720" pX="0.5" pY="0.5"/>
-    <sprite n="select.png" x="0" y="720" w="1280" h="720" pX="0.5" pY="0.5"/>
+<TextureAtlas imagePath="backgrounds-atlas.png" width="3840" height="720">
+    <sprite n="angelIsland.png" x="0" y="0" w="1280" h="720" pX="0.5" pY="0.5"/>
+    <sprite n="menu.png" x="1280" y="0" w="1280" h="720" pX="0.5" pY="0.5"/>
+    <sprite n="select.png" x="2560" y="0" w="1280" h="720" pX="0.5" pY="0.5"/>
 </TextureAtlas>

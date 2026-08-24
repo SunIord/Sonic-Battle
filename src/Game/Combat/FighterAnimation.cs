@@ -27,18 +27,18 @@ public class FighterAnimations
         public int y { get; set; }
     }
     
-    // NOVA: Classes para o JSON unificado
+    // Classes para o JSON unificado - COM OS NOMES CORRETOS (snake_case)
     private class FighterDataJson
     {
-        public Dictionary<string, AnimationInfo> Animations { get; set; }
-        public Dictionary<string, FrameOffset> FrameOffsets { get; set; }
+        public Dictionary<string, AnimationInfo> animations { get; set; }
+        public Dictionary<string, FrameOffset> frame_offsets { get; set; }
     }
     
     private class AnimationInfo
     {
-        public List<string> FrameNames { get; set; }
-        public float FrameDurationMs { get; set; }
-        public bool Loop { get; set; }
+        public List<string> frame_names { get; set; }
+        public float frame_duration_ms { get; set; }
+        public bool loop { get; set; }
     }
     
     public FighterAnimations(string characterName, GraphicsDevice graphicsDevice)
@@ -54,11 +54,10 @@ public class FighterAnimations
         string executableDir = AppDomain.CurrentDomain.BaseDirectory;
         string current = executableDir;
         
-        // Procura pela pasta "assets" subindo diretórios
         while (current != null && !Directory.Exists(Path.Combine(current, "assets")))
         {
             string parent = Directory.GetParent(current)?.FullName;
-            if (parent == current) // Chegou na raiz
+            if (parent == current)
                 break;
             current = parent;
         }
@@ -68,7 +67,6 @@ public class FighterAnimations
             return current;
         }
         
-        // Fallback: tenta caminho relativo do projeto
         return Path.GetFullPath(Path.Combine(executableDir, "..", "..", "..", "..", ".."));
     }
 
@@ -79,7 +77,6 @@ public class FighterAnimations
         
         string basePath = Path.Combine(projectRoot, "assets", "fighters", _characterName.ToLower());
         
-        // DEBUG final:
         Console.WriteLine($"Base path FINAL: {basePath}");
         Console.WriteLine($"Pasta existe: {Directory.Exists(basePath)}");
         if (Directory.Exists(basePath))
@@ -95,7 +92,6 @@ public class FighterAnimations
         string xmlPath = Path.Combine(basePath, $"{_characterName.ToLower()}-frames.xml");
         string jsonPath = Path.Combine(basePath, $"{_characterName.ToLower()}-offsets.json");
         
-        // DEBUG: Verificar se os arquivos existem
         Console.WriteLine($"Procurando arquivos em:");
         Console.WriteLine($"  Atlas: {atlasPath} - Existe: {File.Exists(atlasPath)}");
         Console.WriteLine($"  XML: {xmlPath} - Existe: {File.Exists(xmlPath)}");
@@ -108,7 +104,6 @@ public class FighterAnimations
             
             _atlas = new TextureAtlas(texture, xmlPath);
             
-            // Tenta carregar o JSON unificado
             FighterDataJson fighterData = null;
             
             if (File.Exists(jsonPath))
@@ -116,14 +111,19 @@ public class FighterAnimations
                 try
                 {
                     string jsonContent = File.ReadAllText(jsonPath);
-                    fighterData = JsonSerializer.Deserialize<FighterDataJson>(jsonContent);
-                    Console.WriteLine($"JSON carregado com {fighterData?.Animations?.Count ?? 0} animações");
                     
-                    // DEBUG: Mostrar nomes das animações
-                    if (fighterData?.Animations != null)
+                    var options = new JsonSerializerOptions 
+                    { 
+                        PropertyNameCaseInsensitive = true 
+                    };
+                    fighterData = JsonSerializer.Deserialize<FighterDataJson>(jsonContent, options);
+                    
+                    Console.WriteLine($"JSON carregado com {fighterData?.animations?.Count ?? 0} animações");
+                    
+                    if (fighterData?.animations != null)
                     {
                         Console.WriteLine("Animações encontradas no JSON:");
-                        foreach (var animName in fighterData.Animations.Keys)
+                        foreach (var animName in fighterData.animations.Keys)
                         {
                             Console.WriteLine($"  - {animName}");
                         }
@@ -132,19 +132,16 @@ public class FighterAnimations
                 catch (Exception ex)
                 {
                     Console.WriteLine($"ERRO ao carregar JSON: {ex.Message}");
-                    // Fallback para JSON antigo (compatibilidade)
                     fighterData = null;
                 }
             }
             
-            // SE TEM JSON UNIFICADO (nova estrutura)
-            if (fighterData?.Animations != null)
+            if (fighterData?.animations != null)
             {
                 LoadFromUnifiedJson(fighterData);
             }
             else
             {
-                // FALLBACK: Carrega animações diretamente do XML (sistema automático)
                 LoadAnimationsFromXml(basePath);
             }
         }
@@ -154,19 +151,17 @@ public class FighterAnimations
         }
     }
     
-    // NOVO: Carrega múltiplas animações do JSON unificado
     private void LoadFromUnifiedJson(FighterDataJson fighterData)
     {
-        foreach (var animEntry in fighterData.Animations)
+        foreach (var animEntry in fighterData.animations)
         {
             string animName = animEntry.Key;
             AnimationInfo animInfo = animEntry.Value;
             
             List<TextureRegion> frames = new List<TextureRegion>();
             
-            foreach (string frameName in animInfo.FrameNames)
+            foreach (string frameName in animInfo.frame_names)
             {
-                // Tenta encontrar o frame no atlas com várias possibilidades
                 string[] possibleNames = GetPossibleFrameNames(frameName);
                 
                 string foundName = null;
@@ -184,8 +179,9 @@ public class FighterAnimations
                     Rectangle rect = _atlas.GetRegion(foundName);
                     
                     Vector2 origin;
-                    if (fighterData.FrameOffsets != null && 
-                        fighterData.FrameOffsets.TryGetValue(frameName, out FrameOffset offset))
+                    
+                    if (fighterData.frame_offsets != null && 
+                        fighterData.frame_offsets.TryGetValue(frameName, out FrameOffset offset))
                     {
                         origin = new Vector2(offset.x, offset.y);
                     }
@@ -205,13 +201,12 @@ public class FighterAnimations
             
             if (frames.Count > 0)
             {
-                _animations[animName] = new Animation(animName, frames, animInfo.FrameDurationMs, animInfo.Loop);
-                Console.WriteLine($"Animação '{animName}' carregada com {frames.Count} frames");
+                _animations[animName] = new Animation(animName, frames, animInfo.frame_duration_ms, animInfo.loop);
+                Console.WriteLine($"Animação '{animName}' carregada com {frames.Count} frames (usando JSON)");
             }
         }
     }
     
-    // CORRIGIDO: Carrega animações automaticamente do XML (quando não tem JSON)
     private void LoadAnimationsFromXml(string basePath)
     {
         Console.WriteLine("Carregando animações automaticamente do XML...");
@@ -225,17 +220,14 @@ public class FighterAnimations
             return;
         }
         
-        // Carrega o XML diretamente
         XDocument doc = XDocument.Load(xmlPath);
         var animationGroups = new Dictionary<string, List<string>>();
         
-        // Processa cada sprite no XML
         foreach (var sprite in doc.Descendants("sprite"))
         {
             string name = sprite.Attribute("n")?.Value;
             if (string.IsNullOrEmpty(name)) continue;
             
-            // Extrai o tipo de animação do nome
             string animationType = ExtractAnimationType(name);
             
             if (!string.IsNullOrEmpty(animationType))
@@ -245,7 +237,6 @@ public class FighterAnimations
                     animationGroups[animationType] = new List<string>();
                 }
                 
-                // Adiciona à lista do tipo de animação
                 if (!animationGroups[animationType].Contains(name))
                 {
                     animationGroups[animationType].Add(name);
@@ -253,22 +244,17 @@ public class FighterAnimations
             }
         }
         
-        // Cria animações para cada grupo
         foreach (var group in animationGroups)
         {
             string animName = group.Key;
             var frameNames = group.Value;
             
-            // Ordena os frames numericamente (falling-knuckles1, falling-knuckles2, etc)
             frameNames.Sort((a, b) => 
             {
-                // Extrai o número do final do nome
                 int GetFrameNumber(string name)
                 {
-                    // Remove extensão .png se existir
                     string clean = name.EndsWith(".png") ? name.Substring(0, name.Length - 4) : name;
                     
-                    // Encontra o último número
                     for (int i = clean.Length - 1; i >= 0; i--)
                     {
                         if (char.IsDigit(clean[i]))
@@ -287,8 +273,8 @@ public class FighterAnimations
                 return GetFrameNumber(a).CompareTo(GetFrameNumber(b));
             });
             
-            // Cria os frames
             List<TextureRegion> frames = new List<TextureRegion>();
+            
             foreach (var frameName in frameNames)
             {
                 Rectangle rect = _atlas.GetRegion(frameName);
@@ -296,8 +282,7 @@ public class FighterAnimations
                 frames.Add(new TextureRegion(rect, origin, frameName));
             }
             
-            // Define configurações baseadas no tipo de animação
-            float frameDuration = 100f; // default
+            float frameDuration = 100f;
             bool loop = true;
             
             switch (animName)
@@ -314,48 +299,40 @@ public class FighterAnimations
                 case "falling":
                 case "landing":
                     frameDuration = 100f;
-                    loop = false; // Animações de pulo não loopam
+                    loop = false;
                     break;
             }
             
             _animations[animName] = new Animation(animName, frames, frameDuration, loop);
-            Console.WriteLine($"Animação '{animName}' criada com {frames.Count} frames (auto-detectada)");
+            Console.WriteLine($"Animação '{animName}' criada com {frames.Count} frames (auto-detectada do XML)");
         }
         
-        // Se não encontrou animações, cria pelo menos idle
         if (_animations.Count == 0)
         {
             LoadIdleOnly();
         }
     }
     
-    // Helper: Extrai o tipo de animação do nome do frame
     private string ExtractAnimationType(string frameName)
     {
-        // Converte para minúsculas
         string lowerName = frameName.ToLower();
         
-        // Tenta identificar por prefixos conhecidos
         if (lowerName.StartsWith("idle_")) return "idle";
         if (lowerName.StartsWith("running_")) return "running";
         if (lowerName.StartsWith("jumping-")) return "jumping";
         if (lowerName.StartsWith("falling-")) return "falling";
         if (lowerName.StartsWith("landing-")) return "landing";
         
-        // Remove extensão .png se existir
         string cleanName = lowerName.EndsWith(".png") ? lowerName.Substring(0, lowerName.Length - 4) : lowerName;
         
-        // Tenta extrair o tipo baseado no padrão "tipo-personagemNúmero"
         string charName = _characterName.ToLower();
         if (cleanName.Contains(charName))
         {
-            // Exemplo: "falling-knuckles1" → "falling"
             int charIndex = cleanName.IndexOf(charName);
             if (charIndex > 0)
             {
                 string prefix = cleanName.Substring(0, charIndex);
                 
-                // Remove traços ou underscores finais
                 if (prefix.EndsWith("-") || prefix.EndsWith("_"))
                     prefix = prefix.Substring(0, prefix.Length - 1);
                 
@@ -366,7 +343,6 @@ public class FighterAnimations
         return null;
     }
     
-    // Helper: Gera possíveis nomes para um frame
     private string[] GetPossibleFrameNames(string baseName)
     {
         return new string[] 
@@ -380,10 +356,8 @@ public class FighterAnimations
         };
     }
     
-    // Fallback: Carrega apenas idle (para compatibilidade)
     private void LoadIdleOnly()
     {
-        // Nomes dos frames idle na ordem correta
         for (int i = 1; i <= 8; i++)
         {
             string[] possibleNames = new string[]
@@ -401,7 +375,6 @@ public class FighterAnimations
                     Rectangle rect = _atlas.GetRegion(frameName);
                     Vector2 origin = new Vector2(rect.Width / 2, rect.Height / 2);
                     
-                    // Cria animação idle se ainda não existe
                     if (!_animations.ContainsKey("idle"))
                     {
                         _animations["idle"] = new Animation("idle", new List<TextureRegion>(), 100f, true);
@@ -423,9 +396,6 @@ public class FighterAnimations
         }
     }
     
-    /// <summary>
-    /// Obtém uma animação pelo nome.
-    /// </summary>
     public Animation GetAnimation(string name)
     {
         if (_animations.TryGetValue(name, out Animation animation))
@@ -440,9 +410,6 @@ public class FighterAnimations
         return null;
     }
     
-    /// <summary>
-    /// Cria um AnimatedSprite configurado com uma animação específica.
-    /// </summary>
     public AnimatedSprite CreateAnimatedSprite(string animationName)
     {
         var animation = GetAnimation(animationName);
@@ -451,29 +418,20 @@ public class FighterAnimations
         
         return new AnimatedSprite(animation)
         {
-            Texture = GetTexture() // Usa a textura do atlas
+            Texture = GetTexture()
         };
     }
     
-    /// <summary>
-    /// Obtém a textura base do atlas.
-    /// </summary>
     public Texture2D GetTexture()
     {
         return _atlas?.Texture;
     }
     
-    /// <summary>
-    /// Verifica se há animações carregadas.
-    /// </summary>
     public bool HasAnimations()
     {
         return _animations.Count > 0;
     }
     
-    /// <summary>
-    /// Obtém os nomes de todas as animações disponíveis.
-    /// </summary>
     public IEnumerable<string> GetAnimationNames()
     {
         return _animations.Keys;

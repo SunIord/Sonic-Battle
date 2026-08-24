@@ -26,7 +26,7 @@ public class Fighter
     public bool FacingRight { get; set; } = true;
     public bool IsGrounded { get; private set; }
     
-    // Visual - AGORA USANDO AnimatedSprite
+    // Visual
     public AnimatedSprite AnimatedSprite { get; private set; }
     public CharacterData CharacterData { get; private set; }
     
@@ -41,18 +41,21 @@ public class Fighter
     private bool _isColorShifted = false;
     private GraphicsDevice _graphicsDevice;
     
-    // Cache estático de texturas modificadas (compartilhado entre todos os fighters)
+    // Cache estático de texturas modificadas
     private static Dictionary<string, Texture2D> _shiftedTexturesCache = new Dictionary<string, Texture2D>();
     
     // Timers de estado
     private float _stateTimer = 0f;
+    private float _landingTimer = 0f;
+    private bool _isLanding = false;
     private const float ATTACK_DURATION = 0.3f;
     private const float POSE_DURATION = 1.0f;
     private const float CROUCH_DURATION = 0.2f;
     private const float LANDING_DURATION = 0.3f;
     
     // Controle de animação de pulo
-    private string _currentJumpAnimation = "jumping";
+    private string _currentJumpAnimation = "jump";
+    private string _lastJumpPhase = "";
     
     public Fighter(CharacterData characterData, Vector2 startPosition, bool facingRight, GraphicsDevice graphicsDevice)
     {
@@ -62,17 +65,14 @@ public class Fighter
         State = FighterState.Idle;
         _graphicsDevice = graphicsDevice;
         
-        // Tenta carregar animações
         _animations = new FighterAnimations(characterData.Name, graphicsDevice);
         _hasAnimations = _animations.HasAnimations();
         
         if (_hasAnimations)
         {
-            // Cria o AnimatedSprite com a animação idle
             AnimatedSprite = _animations.CreateAnimatedSprite("idle");
             if (AnimatedSprite != null)
             {
-                // Guarda a textura original
                 _originalTexture = AnimatedSprite.Texture;
                 _isFallback = false;
                 AnimatedSprite.Scale = new Vector2(1f, 1f);
@@ -95,14 +95,6 @@ public class Fighter
         Texture2D pixel = new Texture2D(graphicsDevice, 1, 1);
         pixel.SetData(new[] { Color.White });
         
-        // Cria um Sprite básico (não animado) como fallback
-        var fallbackSprite = new Sprite(pixel, CharacterData.PreviewColor)
-        {
-            Scale = new Vector2(60, 80),
-            Origin = new Vector2(30, 40) // Centro do retângulo
-        };
-        
-        // Envolve em um AnimatedSprite para compatibilidade
         AnimatedSprite = new AnimatedSprite();
         AnimatedSprite.Texture = pixel;
         AnimatedSprite.Color = CharacterData.PreviewColor;
@@ -114,21 +106,19 @@ public class Fighter
     {
         if (originalTexture == null) return null;
         
-        // Verifica se já existe no cache
         string cacheKey = $"{CharacterData.Name}_{originalTexture.GetHashCode()}";
         if (_shiftedTexturesCache.ContainsKey(cacheKey))
         {
             return _shiftedTexturesCache[cacheKey];
         }
         
-        // Cria uma cópia da textura com pixels modificados
         Color[] originalPixels = new Color[originalTexture.Width * originalTexture.Height];
         originalTexture.GetData(originalPixels);
         
         Color[] shiftedPixels = new Color[originalPixels.Length];
         for (int i = 0; i < originalPixels.Length; i++)
         {
-            if (originalPixels[i].A > 0) // Apenas pixels não transparentes
+            if (originalPixels[i].A > 0)
             {
                 shiftedPixels[i] = ColorHelper.ApplyPlayer2ColorShift(originalPixels[i]);
             }
@@ -142,7 +132,6 @@ public class Fighter
             originalTexture.Width, originalTexture.Height);
         shiftedTexture.SetData(shiftedPixels);
         
-        // Adiciona ao cache
         _shiftedTexturesCache[cacheKey] = shiftedTexture;
         
         return shiftedTexture;
@@ -150,36 +139,54 @@ public class Fighter
     
     public void Update(float deltaTime)
     {
-        // Atualiza animação se tiver AnimatedSprite
+        // Atualiza animação
         if (AnimatedSprite != null && _hasAnimations)
         {
-            // Converte deltaTime para GameTime
             var gameTime = new GameTime(
-                TimeSpan.Zero, // Não usamos TotalGameTime
-                TimeSpan.FromSeconds(deltaTime) // ElapsedGameTime
+                TimeSpan.Zero,
+                TimeSpan.FromSeconds(deltaTime)
             );
-            
             AnimatedSprite.Update(gameTime);
         }
         
-        // Atualiza timer de estado
         _stateTimer += deltaTime;
         
-        // LÓGICA DE ANIMAÇÃO DE PULO (baseada na física) - CORRIGIDO
+        // LÓGICA DE ANIMAÇÃO DE PULO
         if (State == FighterState.Jump)
         {
-            // Detecta fase do pulo baseado na velocidade Y
-            if (Velocity.Y < -50) // Subindo (valor menos restritivo)
+            string targetPhase = _currentJumpAnimation;
+            
+            if (Velocity.Y < -50)
             {
-                SetJumpAnimation("jumping"); // CORRIGIDO: "jump" → "jumping"
+                targetPhase = "jump";
             }
-            else if (Velocity.Y > 50) // Descendo rápido  
+            else if (Velocity.Y > 50)
             {
-                SetJumpAnimation("falling"); // CORRIGIDO: "fall" → "falling"
+                targetPhase = "fall";
             }
-            else if (IsGrounded && _stateTimer < LANDING_DURATION)
+            else if (IsGrounded && !_isLanding)
             {
-                SetJumpAnimation("landing"); // CORRIGIDO: "land" → "landing"
+                _isLanding = true;
+                _landingTimer = 0f;
+                targetPhase = "land";
+            }
+            
+            if (targetPhase != _lastJumpPhase)
+            {
+                _lastJumpPhase = targetPhase;
+                SetJumpAnimation(targetPhase);
+            }
+            
+            if (_isLanding)
+            {
+                _landingTimer += deltaTime;
+                
+                if (_landingTimer >= LANDING_DURATION)
+                {
+                    _isLanding = false;
+                    _lastJumpPhase = "";
+                    SetState(FighterState.Idle);
+                }
             }
         }
         
@@ -212,10 +219,8 @@ public class Fighter
             Velocity = new Vector2(Velocity.X, Velocity.Y + GRAVITY * deltaTime);
         }
         
-        // Aplica velocidade
         Position += Velocity * deltaTime;
         
-        // Colisão com chão
         if (Position.Y >= GROUND_Y)
         {
             Position = new Vector2(Position.X, GROUND_Y);
@@ -227,7 +232,6 @@ public class Fighter
             IsGrounded = false;
         }
         
-        // Atualiza direção do sprite
         if (AnimatedSprite != null)
         {
             AnimatedSprite.Effects = FacingRight ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
@@ -250,7 +254,8 @@ public class Fighter
         Velocity = new Vector2(-MOVE_SPEED, Velocity.Y);
         FacingRight = false;
         
-        if (IsGrounded)
+        // Só muda o estado se estiver no chão E não estiver correndo
+        if (IsGrounded && State != FighterState.Run)
             SetState(FighterState.Run);
     }
     
@@ -261,15 +266,19 @@ public class Fighter
         Velocity = new Vector2(MOVE_SPEED, Velocity.Y);
         FacingRight = true;
         
-        if (IsGrounded)
+        // Só muda o estado se estiver no chão E não estiver correndo
+        if (IsGrounded && State != FighterState.Run)
             SetState(FighterState.Run);
     }
     
     public void StopMoving()
     {
+        // ✅ Sempre para o movimento horizontal, independente do estado
+        Velocity = new Vector2(0, Velocity.Y);
+        
+        // Se estiver correndo no chão, volta para Idle
         if (State == FighterState.Run)
         {
-            Velocity = new Vector2(0, Velocity.Y);
             SetState(FighterState.Idle);
         }
     }
@@ -281,7 +290,10 @@ public class Fighter
         
         Velocity = new Vector2(Velocity.X, JUMP_FORCE);
         IsGrounded = false;
-        _currentJumpAnimation = "jumping"; // CORRIGIDO: "jump" → "jumping"
+        _currentJumpAnimation = "jump";
+        _lastJumpPhase = "";
+        _isLanding = false;
+        _landingTimer = 0f;
     }
     
     public void Crouch()
@@ -306,7 +318,6 @@ public class Fighter
     {
         if (TrySetState(FighterState.AttackP))
         {
-            // No ar, mantém velocidade horizontal
             if (IsGrounded)
                 Velocity = new Vector2(0, Velocity.Y);
         }
@@ -321,7 +332,6 @@ public class Fighter
         }
     }
     
-    // Sistema de estados com mutex (prioridade)
     private bool TrySetState(FighterState newState)
     {
         if (State.CanTransitionTo(newState))
@@ -337,7 +347,13 @@ public class Fighter
         State = newState;
         _stateTimer = 0f;
         
-        // Muda animação baseada no estado
+        if (newState != FighterState.Jump)
+        {
+            _isLanding = false;
+            _landingTimer = 0f;
+            _lastJumpPhase = "";
+        }
+        
         if (_hasAnimations && AnimatedSprite != null)
         {
             string animationName = GetAnimationNameForState(newState);
@@ -352,20 +368,14 @@ public class Fighter
     
     private void SetJumpAnimation(string jumpPhase)
     {
-        if (_currentJumpAnimation != jumpPhase && _hasAnimations && AnimatedSprite != null)
+        if (_hasAnimations && AnimatedSprite != null)
         {
-            Console.WriteLine($"Tentando mudar animação de pulo para: {jumpPhase}");
             var newAnimation = _animations.GetAnimation(jumpPhase);
             if (newAnimation != null)
             {
                 AnimatedSprite.Animation = newAnimation;
                 AnimatedSprite.ResetAnimation();
                 _currentJumpAnimation = jumpPhase;
-                Console.WriteLine($"Animação alterada para: {jumpPhase}");
-            }
-            else
-            {
-                Console.WriteLine($"AVISO: Animação '{jumpPhase}' não encontrada!");
             }
         }
     }
@@ -374,36 +384,30 @@ public class Fighter
     {
         return state switch
         {
-            // Como não existe animação de tudo, mantemos idle como fallback
             FighterState.Idle => "idle",
-            FighterState.Run => "running",
-            FighterState.Jump => _currentJumpAnimation, // Usa a fase atual do pulo
-            FighterState.AttackP => "idle", // Futuro: "attack"
-            FighterState.AttackO => "idle", // Futuro: "attack"
-            FighterState.Pose => "idle",    // Futuro: "pose"
+            FighterState.Run => "run",
+            FighterState.Jump => _currentJumpAnimation,
+            FighterState.AttackP => "idle",
+            FighterState.AttackO => "idle",
+            FighterState.Pose => "idle",
             _ => "idle"
         };
     }
     
     private bool CanMove()
     {
-        // Não pode mover durante ataques, pose ou agachado
         return State != FighterState.AttackP &&
                State != FighterState.AttackO &&
                State != FighterState.Pose &&
                State != FighterState.Crouch;
     }
     
-    /// <summary>
-    /// Aplica mudança de cor (para P2 quando mesmo personagem).
-    /// </summary>
     public void ApplyColorShift(bool apply)
     {
         if (AnimatedSprite == null) return;
         
         if (_isFallback)
         {
-            // Para fallback (retângulo colorido), aplica cor sólida
             if (apply)
             {
                 AnimatedSprite.Color = ColorHelper.ApplyPlayer2ColorShift(CharacterData.PreviewColor);
@@ -415,7 +419,6 @@ public class Fighter
         }
         else
         {
-            // Para sprite com textura, troca a textura inteira
             if (apply && !_isColorShifted)
             {
                 if (_shiftedTexture == null || _shiftedTexture.IsDisposed)
@@ -424,7 +427,7 @@ public class Fighter
                 }
                 
                 AnimatedSprite.Texture = _shiftedTexture;
-                AnimatedSprite.Color = Color.White; // Garante cor neutra
+                AnimatedSprite.Color = Color.White;
                 _isColorShifted = true;
             }
             else if (!apply && _isColorShifted)
@@ -436,9 +439,6 @@ public class Fighter
         }
     }
     
-    /// <summary>
-    /// Limpa o cache de texturas modificadas (chamar quando o jogo terminar).
-    /// </summary>
     public static void ClearTextureCache()
     {
         foreach (var texture in _shiftedTexturesCache.Values)

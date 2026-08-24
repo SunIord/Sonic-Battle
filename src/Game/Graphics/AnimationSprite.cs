@@ -5,7 +5,6 @@ namespace SonicBattleGame.Graphics
 {
     /// <summary>
     /// Sprite animado que herda de Sprite e adiciona capacidade de animação.
-    /// Baseado no Capítulo 9 do MonoGame, adaptado para seu projeto.
     /// </summary>
     public class AnimatedSprite : Sprite
     {
@@ -14,6 +13,7 @@ namespace SonicBattleGame.Graphics
         private int _currentFrameIndex;
         private TimeSpan _elapsedTime;
         private bool _isPlaying;
+        private bool _hasAdvancedThisFrame; // ← NOVO: evita avanço múltiplo
         
         /// <summary>
         /// Obtém ou define a animação atual.
@@ -27,6 +27,7 @@ namespace SonicBattleGame.Graphics
                 
                 _animation = value;
                 ResetAnimation();
+                _isPlaying = true;
             }
         }
         
@@ -51,6 +52,7 @@ namespace SonicBattleGame.Graphics
         public AnimatedSprite() : base()
         {
             _isPlaying = true;
+            _hasAdvancedThisFrame = false;
         }
         
         /// <summary>
@@ -60,6 +62,7 @@ namespace SonicBattleGame.Graphics
         {
             Animation = animation;
             _isPlaying = true;
+            _hasAdvancedThisFrame = false;
         }
         
         /// <summary>
@@ -69,10 +72,11 @@ namespace SonicBattleGame.Graphics
         {
             _currentFrameIndex = 0;
             _elapsedTime = TimeSpan.Zero;
+            _isPlaying = true;
+            _hasAdvancedThisFrame = false;
             
             if (_animation != null && _animation.Frames.Count > 0)
             {
-                // Aplica o primeiro frame ao sprite
                 ApplyFrame(_animation.Frames[0]);
             }
         }
@@ -82,9 +86,8 @@ namespace SonicBattleGame.Graphics
         /// </summary>
         private void ApplyFrame(TextureRegion frame)
         {
-            // Atualiza o sprite com os dados do frame
             SourceRectangle = frame.SourceRect;
-            Origin = frame.Origin; // ← PONTO CRÍTICO: usa o pivô correto!
+            Origin = frame.Origin;
         }
         
         /// <summary>
@@ -97,11 +100,15 @@ namespace SonicBattleGame.Graphics
             
             _elapsedTime += gameTime.ElapsedGameTime;
             
-            // Avança frames conforme o tempo decorrido
-            while (_elapsedTime >= _animation.FrameDuration)
+            // CORREÇÃO: Usa um loop com limite para evitar travamentos
+            int maxAdvances = 10; // Segurança contra loops infinitos
+            int advances = 0;
+            
+            while (_elapsedTime >= _animation.FrameDuration && advances < maxAdvances)
             {
                 _elapsedTime -= _animation.FrameDuration;
                 _currentFrameIndex++;
+                advances++;
                 
                 if (_currentFrameIndex >= _animation.Frames.Count)
                 {
@@ -113,11 +120,18 @@ namespace SonicBattleGame.Graphics
                     {
                         _currentFrameIndex = _animation.Frames.Count - 1;
                         _isPlaying = false;
+                        // CORREÇÃO: Não quebra o loop, apenas para de avançar
                         break;
                     }
                 }
                 
                 // Aplica o novo frame
+                ApplyFrame(_animation.Frames[_currentFrameIndex]);
+            }
+            
+            // CORREÇÃO: Se não houve avanço, ainda aplica o frame atual (garantia)
+            if (advances == 0 && _currentFrameIndex < _animation.Frames.Count)
+            {
                 ApplyFrame(_animation.Frames[_currentFrameIndex]);
             }
         }

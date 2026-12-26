@@ -44,7 +44,6 @@ public class MenuState : IGameState, IDisposable
         if (spaceIsPressed && !_spaceWasPressed)
         {
             _spaceWasPressed = true;
-            Dispose();
             _stateManager.ChangeState(new CharacterSelectState(_graphicsDevice, _stateManager));
             return;
         }

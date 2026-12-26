@@ -113,7 +113,6 @@ public class CharacterSelectState : IGameState, IDisposable
             CharacterData selectedP1 = _characterGrid.GetCharacter(_player1Selector.CurrentIndex);
             CharacterData selectedP2 = _characterGrid.GetCharacter(_player2Selector.CurrentIndex);
             
-            Dispose();
             _stateManager.ChangeState(new FightState(_graphicsDevice, selectedP1, selectedP2));
         }
     }

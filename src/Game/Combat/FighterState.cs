@@ -27,7 +27,7 @@ public enum FighterState
     Jump = 3,
     
     /// <summary>
-    /// Crouch/Teleport - Agachado ou teleporte (Prioridade 3)
+    /// Crouch/Teleport - Agachado ou teleporte (Prioridade 7, interrompe ataques)
     /// </summary>
     Crouch = 7,
     

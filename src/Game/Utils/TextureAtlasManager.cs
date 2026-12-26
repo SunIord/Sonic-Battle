@@ -28,8 +28,8 @@ public class TextureAtlasManager
     {
         try
         {
-            string texturePath = $"{Constants.ATLAS_BASE_PATH}/{atlasName}-atlas.png";
-            string xmlPath = $"{Constants.ATLAS_BASE_PATH}/{atlasName}-atlas.xml";
+            string texturePath = Path.Combine(Constants.ATLASES_PATH, $"{atlasName}-atlas.png");
+            string xmlPath = Path.Combine(Constants.ATLASES_PATH, $"{atlasName}-atlas.xml");
             
             if (!File.Exists(texturePath))
             {
@@ -44,7 +44,8 @@ public class TextureAtlasManager
             }
             
             using var stream = File.OpenRead(texturePath);
-            Texture2D texture = Texture2D.FromStream(graphics, stream);
+            // SpriteBatch usa AlphaBlend (alpha pré-multiplicado) por padrão
+            Texture2D texture = Texture2D.FromStream(graphics, stream, DefaultColorProcessors.PremultiplyAlpha);
             
             _atlases[atlasName] = new TextureAtlas(texture, xmlPath);
             
@@ -63,6 +64,10 @@ public class TextureAtlasManager
 
     public void Unload()
     {
+        foreach (var atlas in _atlases.Values)
+        {
+            atlas.Dispose();
+        }
         _atlases.Clear();
     }
 }

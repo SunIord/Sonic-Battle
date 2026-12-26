@@ -1,3 +1,6 @@
+using System;
+using System.IO;
+
 namespace SonicBattleGame.Utils;
 
 public static class Constants
@@ -7,11 +10,10 @@ public static class Constants
     public const int WINDOW_HEIGHT = 720;
     public const string GAME_TITLE = "Sonic Battle 1.0.0";
     
-    // Paths - Atlas
-    public const string ATLAS_BASE_PATH = "../../assets/atlases";
-    public const string ICONS_ATLAS_PATH = "../../assets/atlases/icons-atlas";
-    public const string PREVIEWS_ATLAS_PATH = "../../assets/atlases/previews-atlas";
-    public const string BACKGROUNDS_ATLAS_PATH = "../../assets/atlases/backgrounds-atlas";
+    // Paths - relativos ao executável, nunca ao diretório de trabalho
+    public static readonly string ASSETS_PATH = Path.Combine(AppContext.BaseDirectory, "assets");
+    public static readonly string ATLASES_PATH = Path.Combine(ASSETS_PATH, "atlases");
+    public static readonly string FIGHTERS_PATH = Path.Combine(ASSETS_PATH, "fighters");
     
     // Content Pipeline
     public const string MENU_FONT_NAME = "MenuFont";
@@ -34,5 +36,6 @@ public static class Constants
     
     // Physics
     public const float GRAVITY = 1500f;
-    public const float GROUND_Y = 600f;
+    /// <summary>Y do pivô do fighter quando está no chão (não é a linha dos pés).</summary>
+    public const float GROUND_Y = 580f;
 }

@@ -39,6 +39,15 @@ public class PlayerSelector
         _rightKey = right;
         _confirmKey = confirm;
         _cancelKey = cancel;
+        
+        // Teclas já seguradas ao entrar na tela (ex.: Space vindo do menu) não contam como press
+        KeyboardState keyboard = Keyboard.GetState();
+        _upWasPressed = keyboard.IsKeyDown(up);
+        _downWasPressed = keyboard.IsKeyDown(down);
+        _leftWasPressed = keyboard.IsKeyDown(left);
+        _rightWasPressed = keyboard.IsKeyDown(right);
+        _confirmWasPressed = keyboard.IsKeyDown(confirm);
+        _cancelWasPressed = keyboard.IsKeyDown(cancel);
     }
     
     public void SetCurrentIndex(int index)

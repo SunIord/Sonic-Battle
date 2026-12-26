@@ -34,8 +34,8 @@ public class FightState : IGameState, IDisposable
         _p2Character = player2Character;
         
         // Cria fighters
-        Vector2 p1StartPos = new Vector2(200, 595); // 5px acima da linha
-        Vector2 p2StartPos = new Vector2(1000, 595);
+        Vector2 p1StartPos = new Vector2(200, Constants.GROUND_Y);
+        Vector2 p2StartPos = new Vector2(1000, Constants.GROUND_Y);
         
         _player1 = new Fighter(_p1Character, p1StartPos, true, graphicsDevice);
         _player2 = new Fighter(_p2Character, p2StartPos, false, graphicsDevice);
@@ -90,7 +90,8 @@ public class FightState : IGameState, IDisposable
         
         if (disposing)
         {
-            // Cleanup
+            _player1?.Dispose();
+            _player2?.Dispose();
         }
         
         _disposed = true;

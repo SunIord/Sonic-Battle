@@ -13,7 +13,6 @@ namespace SonicBattleGame.Graphics
         private int _currentFrameIndex;
         private TimeSpan _elapsedTime;
         private bool _isPlaying;
-        private bool _hasAdvancedThisFrame; // ← NOVO: evita avanço múltiplo
         
         /// <summary>
         /// Obtém ou define a animação atual.
@@ -39,7 +38,8 @@ namespace SonicBattleGame.Graphics
         /// <summary>
         /// Obtém se a animação terminou (apenas para animações não-loop).
         /// </summary>
-        public bool IsFinished => !_isPlaying && _animation != null && !_animation.Loop;
+        public bool IsFinished => !_isPlaying && _animation != null && !_animation.Loop
+                                  && _currentFrameIndex >= _animation.Frames.Count - 1;
         
         /// <summary>
         /// Obtém o índice do frame atual.
@@ -52,7 +52,6 @@ namespace SonicBattleGame.Graphics
         public AnimatedSprite() : base()
         {
             _isPlaying = true;
-            _hasAdvancedThisFrame = false;
         }
         
         /// <summary>
@@ -62,7 +61,6 @@ namespace SonicBattleGame.Graphics
         {
             Animation = animation;
             _isPlaying = true;
-            _hasAdvancedThisFrame = false;
         }
         
         /// <summary>
@@ -73,7 +71,6 @@ namespace SonicBattleGame.Graphics
             _currentFrameIndex = 0;
             _elapsedTime = TimeSpan.Zero;
             _isPlaying = true;
-            _hasAdvancedThisFrame = false;
             
             if (_animation != null && _animation.Frames.Count > 0)
             {
@@ -157,8 +154,9 @@ namespace SonicBattleGame.Graphics
         /// </summary>
         public void Stop()
         {
-            _isPlaying = false;
+            // ResetAnimation religa _isPlaying, então precisa vir antes
             ResetAnimation();
+            _isPlaying = false;
         }
         
         /// <summary>
@@ -166,7 +164,7 @@ namespace SonicBattleGame.Graphics
         /// </summary>
         public void GoToFrame(int frameIndex)
         {
-            if (_animation == null) return;
+            if (_animation == null || _animation.Frames.Count == 0) return;
             
             _currentFrameIndex = Math.Clamp(frameIndex, 0, _animation.Frames.Count - 1);
             ApplyFrame(_animation.Frames[_currentFrameIndex]);

@@ -73,7 +73,10 @@ public class Main : Game
     
     protected override void UnloadContent()
     {
+        // Estado primeiro: ele ainda pode referenciar os atlases compartilhados
+        _stateManager?.ChangeState(null);
         TextureAtlasManager.Instance.Unload();
+        _spriteBatch?.Dispose();
         base.UnloadContent();
     }
 }

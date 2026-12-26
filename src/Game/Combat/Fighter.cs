@@ -4,20 +4,18 @@ using SonicBattleGame.Graphics;
 using SonicBattleGame.Characters;
 using SonicBattleGame.Utils;
 using System;
-using System.Collections.Generic;
 
 namespace SonicBattleGame.Combat;
 
 /// <summary>
 /// Representa um fighter (personagem jogável) na luta.
+/// É dono de suas texturas (atlas, versão recolorida e fallback).
 /// </summary>
-public class Fighter
+public class Fighter : IDisposable
 {
-    // Constantes de física
-    private const float GRAVITY = 1500f;
+    // Constantes de movimento (gravidade e chão ficam em Constants)
     private const float JUMP_FORCE = -600f;
     private const float MOVE_SPEED = 300f;
-    private const float GROUND_Y = 580f;
     
     // Estado
     public Vector2 Position { get; set; }
@@ -38,11 +36,9 @@ public class Fighter
     // Controle de mudança de cor
     private Texture2D _originalTexture;
     private Texture2D _shiftedTexture;
+    private Texture2D _fallbackTexture;
     private bool _isColorShifted = false;
     private GraphicsDevice _graphicsDevice;
-    
-    // Cache estático de texturas modificadas
-    private static Dictionary<string, Texture2D> _shiftedTexturesCache = new Dictionary<string, Texture2D>();
     
     // Timers de estado
     private float _stateTimer = 0f;
@@ -63,6 +59,7 @@ public class Fighter
         Position = startPosition;
         FacingRight = facingRight;
         State = FighterState.Idle;
+        IsGrounded = startPosition.Y >= Constants.GROUND_Y;
         _graphicsDevice = graphicsDevice;
         
         _animations = new FighterAnimations(characterData.Name, graphicsDevice);
@@ -91,50 +88,18 @@ public class Fighter
     private void CreateFallback(GraphicsDevice graphicsDevice)
     {
         _isFallback = true;
+        // Sem isso, uma troca de estado aplicaria regiões do atlas sobre o pixel branco
+        _hasAnimations = false;
         
-        Texture2D pixel = new Texture2D(graphicsDevice, 1, 1);
-        pixel.SetData(new[] { Color.White });
+        _fallbackTexture = new Texture2D(graphicsDevice, 1, 1);
+        _fallbackTexture.SetData(new[] { Color.White });
         
         AnimatedSprite = new AnimatedSprite();
-        AnimatedSprite.Texture = pixel;
+        AnimatedSprite.Texture = _fallbackTexture;
         AnimatedSprite.Color = CharacterData.PreviewColor;
         AnimatedSprite.Scale = new Vector2(60, 80);
-        AnimatedSprite.Origin = new Vector2(30, 40);
-    }
-    
-    private Texture2D CreateColorShiftedTexture(Texture2D originalTexture)
-    {
-        if (originalTexture == null) return null;
-        
-        string cacheKey = $"{CharacterData.Name}_{originalTexture.GetHashCode()}";
-        if (_shiftedTexturesCache.ContainsKey(cacheKey))
-        {
-            return _shiftedTexturesCache[cacheKey];
-        }
-        
-        Color[] originalPixels = new Color[originalTexture.Width * originalTexture.Height];
-        originalTexture.GetData(originalPixels);
-        
-        Color[] shiftedPixels = new Color[originalPixels.Length];
-        for (int i = 0; i < originalPixels.Length; i++)
-        {
-            if (originalPixels[i].A > 0)
-            {
-                shiftedPixels[i] = ColorHelper.ApplyPlayer2ColorShift(originalPixels[i]);
-            }
-            else
-            {
-                shiftedPixels[i] = originalPixels[i];
-            }
-        }
-        
-        Texture2D shiftedTexture = new Texture2D(_graphicsDevice, 
-            originalTexture.Width, originalTexture.Height);
-        shiftedTexture.SetData(shiftedPixels);
-        
-        _shiftedTexturesCache[cacheKey] = shiftedTexture;
-        
-        return shiftedTexture;
+        // Origin é em pixels da textura (1x1), antes da escala: 0.5 = centro do retângulo 60x80
+        AnimatedSprite.Origin = new Vector2(0.5f, 0.5f);
     }
     
     public void Update(float deltaTime)
@@ -150,6 +115,38 @@ public class Fighter
         }
         
         _stateTimer += deltaTime;
+        
+        // Retorna ao Idle após ataques/poses terminarem
+        if (State == FighterState.AttackP || State == FighterState.AttackO)
+        {
+            if (_stateTimer >= ATTACK_DURATION)
+            {
+                if (IsGrounded)
+                {
+                    SetState(FighterState.Idle);
+                }
+                else
+                {
+                    // Ataque aéreo: retoma o pulo/queda em vez de ficar em idle no ar
+                    _currentJumpAnimation = Velocity.Y < -50 ? "jump" : "fall";
+                    SetState(FighterState.Jump);
+                }
+            }
+        }
+        else if (State == FighterState.Pose)
+        {
+            if (_stateTimer >= POSE_DURATION)
+            {
+                SetState(FighterState.Idle);
+            }
+        }
+        else if (State == FighterState.Crouch)
+        {
+            if (_stateTimer >= CROUCH_DURATION)
+            {
+                SetState(FighterState.Idle);
+            }
+        }
         
         // LÓGICA DE ANIMAÇÃO DE PULO
         if (State == FighterState.Jump)
@@ -190,40 +187,17 @@ public class Fighter
             }
         }
         
-        // Retorna ao Idle após ataques/poses terminarem
-        if (State == FighterState.AttackP || State == FighterState.AttackO)
-        {
-            if (_stateTimer >= ATTACK_DURATION)
-            {
-                SetState(FighterState.Idle);
-            }
-        }
-        else if (State == FighterState.Pose)
-        {
-            if (_stateTimer >= POSE_DURATION)
-            {
-                SetState(FighterState.Idle);
-            }
-        }
-        else if (State == FighterState.Crouch)
-        {
-            if (_stateTimer >= CROUCH_DURATION)
-            {
-                SetState(FighterState.Idle);
-            }
-        }
-        
         // Aplica gravidade
         if (!IsGrounded)
         {
-            Velocity = new Vector2(Velocity.X, Velocity.Y + GRAVITY * deltaTime);
+            Velocity = new Vector2(Velocity.X, Velocity.Y + Constants.GRAVITY * deltaTime);
         }
         
         Position += Velocity * deltaTime;
         
-        if (Position.Y >= GROUND_Y)
+        if (Position.Y >= Constants.GROUND_Y)
         {
-            Position = new Vector2(Position.X, GROUND_Y);
+            Position = new Vector2(Position.X, Constants.GROUND_Y);
             Velocity = new Vector2(Velocity.X, 0);
             IsGrounded = true;
         }
@@ -231,17 +205,13 @@ public class Fighter
         {
             IsGrounded = false;
         }
-        
-        if (AnimatedSprite != null)
-        {
-            AnimatedSprite.Effects = FacingRight ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
-        }
     }
     
     public void Draw(SpriteBatch spriteBatch)
     {
         if (AnimatedSprite != null)
         {
+            AnimatedSprite.Effects = FacingRight ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
             AnimatedSprite.Draw(spriteBatch, Position);
         }
     }
@@ -368,6 +338,8 @@ public class Fighter
     
     private void SetJumpAnimation(string jumpPhase)
     {
+        _currentJumpAnimation = jumpPhase;
+        
         if (_hasAnimations && AnimatedSprite != null)
         {
             var newAnimation = _animations.GetAnimation(jumpPhase);
@@ -375,7 +347,6 @@ public class Fighter
             {
                 AnimatedSprite.Animation = newAnimation;
                 AnimatedSprite.ResetAnimation();
-                _currentJumpAnimation = jumpPhase;
             }
         }
     }
@@ -421,10 +392,7 @@ public class Fighter
         {
             if (apply && !_isColorShifted)
             {
-                if (_shiftedTexture == null || _shiftedTexture.IsDisposed)
-                {
-                    _shiftedTexture = CreateColorShiftedTexture(_originalTexture);
-                }
+                _shiftedTexture ??= ColorHelper.ApplyColorShiftToTexture(_graphicsDevice, _originalTexture);
                 
                 AnimatedSprite.Texture = _shiftedTexture;
                 AnimatedSprite.Color = Color.White;
@@ -439,12 +407,10 @@ public class Fighter
         }
     }
     
-    public static void ClearTextureCache()
+    public void Dispose()
     {
-        foreach (var texture in _shiftedTexturesCache.Values)
-        {
-            texture?.Dispose();
-        }
-        _shiftedTexturesCache.Clear();
+        _shiftedTexture?.Dispose();
+        _fallbackTexture?.Dispose();
+        _animations?.Dispose();
     }
 }

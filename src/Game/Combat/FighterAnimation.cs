@@ -12,8 +12,9 @@ namespace SonicBattleGame.Combat;
 
 /// <summary>
 /// Gerencia as animações de um fighter específico com suporte a offsets/pivôs.
+/// É dono do atlas do fighter e o libera no Dispose.
 /// </summary>
-public class FighterAnimations
+public class FighterAnimations : IDisposable
 {
     private Dictionary<string, Animation> _animations;
     private TextureAtlas _atlas;
@@ -49,45 +50,10 @@ public class FighterAnimations
         LoadAnimations(graphicsDevice);
     }
     
-    private string FindAssetsDirectory()
-    {
-        string executableDir = AppDomain.CurrentDomain.BaseDirectory;
-        string current = executableDir;
-        
-        while (current != null && !Directory.Exists(Path.Combine(current, "assets")))
-        {
-            string parent = Directory.GetParent(current)?.FullName;
-            if (parent == current)
-                break;
-            current = parent;
-        }
-        
-        if (Directory.Exists(Path.Combine(current, "assets")))
-        {
-            return current;
-        }
-        
-        return Path.GetFullPath(Path.Combine(executableDir, "..", "..", "..", "..", ".."));
-    }
-
     private void LoadAnimations(GraphicsDevice graphicsDevice)
     {
-        string projectRoot = FindAssetsDirectory();
-        Console.WriteLine($"Assets encontrados em: {projectRoot}");
+        string basePath = Path.Combine(Constants.FIGHTERS_PATH, _characterName.ToLower());
         
-        string basePath = Path.Combine(projectRoot, "assets", "fighters", _characterName.ToLower());
-        
-        Console.WriteLine($"Base path FINAL: {basePath}");
-        Console.WriteLine($"Pasta existe: {Directory.Exists(basePath)}");
-        if (Directory.Exists(basePath))
-        {
-            Console.WriteLine("Arquivos na pasta:");
-            foreach (var file in Directory.GetFiles(basePath))
-            {
-                Console.WriteLine($"  - {Path.GetFileName(file)}");
-            }
-        }
-    
         string atlasPath = Path.Combine(basePath, $"{_characterName.ToLower()}-frames.png");
         string xmlPath = Path.Combine(basePath, $"{_characterName.ToLower()}-frames.xml");
         string jsonPath = Path.Combine(basePath, $"{_characterName.ToLower()}-offsets.json");
@@ -100,7 +66,7 @@ public class FighterAnimations
         if (File.Exists(atlasPath) && File.Exists(xmlPath))
         {
             using var stream = File.OpenRead(atlasPath);
-            Texture2D texture = Texture2D.FromStream(graphicsDevice, stream);
+            Texture2D texture = Texture2D.FromStream(graphicsDevice, stream, DefaultColorProcessors.PremultiplyAlpha);
             
             _atlas = new TextureAtlas(texture, xmlPath);
             
@@ -140,7 +106,9 @@ public class FighterAnimations
             {
                 LoadFromUnifiedJson(fighterData);
             }
-            else
+            
+            // Sem JSON, JSON inválido ou sem nenhuma animação utilizável
+            if (_animations.Count == 0)
             {
                 LoadAnimationsFromXml(basePath);
             }
@@ -157,6 +125,12 @@ public class FighterAnimations
         {
             string animName = animEntry.Key;
             AnimationInfo animInfo = animEntry.Value;
+            
+            if (animInfo?.frame_names == null || animInfo.frame_duration_ms <= 0)
+            {
+                Console.WriteLine($"AVISO: Animação '{animName}' ignorada: frame_names ausente ou frame_duration_ms inválido");
+                continue;
+            }
             
             List<TextureRegion> frames = new List<TextureRegion>();
             
@@ -291,13 +265,13 @@ public class FighterAnimations
                     frameDuration = 120f;
                     loop = true;
                     break;
-                case "running":
+                case "run":
                     frameDuration = 80f;
                     loop = true;
                     break;
-                case "jumping":
-                case "falling":
-                case "landing":
+                case "jump":
+                case "fall":
+                case "land":
                     frameDuration = 100f;
                     loop = false;
                     break;
@@ -317,11 +291,12 @@ public class FighterAnimations
     {
         string lowerName = frameName.ToLower();
         
+        // Converte o prefixo do frame no nome de animação usado pelo Fighter e pelo JSON
         if (lowerName.StartsWith("idle_")) return "idle";
-        if (lowerName.StartsWith("running_")) return "running";
-        if (lowerName.StartsWith("jumping-")) return "jumping";
-        if (lowerName.StartsWith("falling-")) return "falling";
-        if (lowerName.StartsWith("landing-")) return "landing";
+        if (lowerName.StartsWith("running_")) return "run";
+        if (lowerName.StartsWith("jumping-")) return "jump";
+        if (lowerName.StartsWith("falling-")) return "fall";
+        if (lowerName.StartsWith("landing-")) return "land";
         
         string cleanName = lowerName.EndsWith(".png") ? lowerName.Substring(0, lowerName.Length - 4) : lowerName;
         
@@ -435,5 +410,10 @@ public class FighterAnimations
     public IEnumerable<string> GetAnimationNames()
     {
         return _animations.Keys;
+    }
+    
+    public void Dispose()
+    {
+        _atlas?.Dispose();
     }
 }

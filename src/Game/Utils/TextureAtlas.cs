@@ -1,11 +1,15 @@
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
 using System.Collections.Generic;
 using System.Xml.Linq;
 
 namespace SonicBattleGame.Utils;
 
-public class TextureAtlas
+/// <summary>
+/// Atlas de textura. É dono da textura recebida e a libera no Dispose.
+/// </summary>
+public class TextureAtlas : IDisposable
 {
     private Texture2D _texture;
     private Dictionary<string, Rectangle> _regions;
@@ -62,4 +66,9 @@ public class TextureAtlas
     }
 
     public Texture2D Texture => _texture;
+    
+    public void Dispose()
+    {
+        _texture?.Dispose();
+    }
 }

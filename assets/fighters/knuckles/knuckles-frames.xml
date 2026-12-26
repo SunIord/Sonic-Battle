@@ -19,7 +19,7 @@ vertices   => points in sprite coordinate system (x0,y0,x1,y1,x2,y2, ...)
 verticesUV => points in sheet coordinate system (x0,y0,x1,y1,x2,y2, ...)
 triangles  => sprite triangulation, 3 vertex indices per triangle
 -->
-<TextureAtlas imagePath="knuckles-frames.png" width="1694" height="76">
+<TextureAtlas imagePath="knuckles-frames.png" width="1694" height="224">
     <sprite n="falling-knuckles1.png" x="0" y="0" w="60" h="70"/>
     <sprite n="falling-knuckles2.png" x="60" y="0" w="72" h="70"/>
     <sprite n="falling-knuckles3.png" x="132" y="0" w="74" h="70"/>
@@ -49,4 +49,35 @@ triangles  => sprite triangulation, 3 vertex indices per triangle
     <sprite n="running_knuckles7.png" x="1530" y="0" w="56" h="64"/>
     <sprite n="running_knuckles8.png" x="1586" y="0" w="54" h="62"/>
     <sprite n="running_knuckles9.png" x="1640" y="0" w="54" h="68"/>
+    <!-- Linhas adicionadas manualmente abaixo da tira original (ver CREDITS.md) -->
+    <sprite n="attack_straight-knuckles1.png" x="0" y="78" w="48" h="68"/>
+    <sprite n="attack_straight-knuckles2.png" x="50" y="78" w="54" h="68"/>
+    <sprite n="attack_straight-knuckles3.png" x="106" y="78" w="82" h="70"/>
+    <sprite n="attack_straight-knuckles4.png" x="190" y="78" w="76" h="72"/>
+    <sprite n="attack_straight-knuckles5.png" x="268" y="78" w="68" h="66"/>
+    <sprite n="attack_straight-knuckles6.png" x="338" y="78" w="54" h="68"/>
+    <sprite n="attack_air-knuckles1.png" x="394" y="78" w="54" h="72"/>
+    <sprite n="attack_air-knuckles2.png" x="450" y="78" w="56" h="68"/>
+    <sprite n="attack_air-knuckles3.png" x="508" y="78" w="72" h="72"/>
+    <sprite n="attack_air-knuckles4.png" x="582" y="78" w="68" h="70"/>
+    <sprite n="attack_air-knuckles5.png" x="652" y="78" w="66" h="70"/>
+    <sprite n="attack_air-knuckles6.png" x="720" y="78" w="66" h="68"/>
+    <sprite n="attack_air-knuckles7.png" x="788" y="78" w="68" h="66"/>
+    <sprite n="hurt-knuckles1.png" x="858" y="78" w="64" h="68"/>
+    <sprite n="hurt-knuckles2.png" x="924" y="78" w="62" h="66"/>
+    <sprite n="hurt-knuckles3.png" x="988" y="78" w="60" h="68"/>
+    <sprite n="attack_heavy-knuckles1.png" x="0" y="152" w="60" h="70"/>
+    <sprite n="attack_heavy-knuckles2.png" x="62" y="152" w="52" h="72"/>
+    <sprite n="attack_heavy-knuckles3.png" x="116" y="152" w="60" h="64"/>
+    <sprite n="attack_heavy-knuckles4.png" x="178" y="152" w="82" h="64"/>
+    <sprite n="attack_heavy-knuckles5.png" x="262" y="152" w="86" h="64"/>
+    <sprite n="attack_heavy-knuckles6.png" x="350" y="152" w="96" h="66"/>
+    <sprite n="attack_heavy-knuckles7.png" x="448" y="152" w="86" h="68"/>
+    <sprite n="attack_heavy-knuckles8.png" x="536" y="152" w="88" h="64"/>
+    <sprite n="attack_heavy-knuckles9.png" x="626" y="152" w="90" h="70"/>
+    <sprite n="attack_heavy-knuckles10.png" x="718" y="152" w="94" h="70"/>
+    <sprite n="attack_heavy-knuckles11.png" x="814" y="152" w="58" h="72"/>
+    <sprite n="attack_heavy-knuckles12.png" x="874" y="152" w="56" h="70"/>
+    <sprite n="attack_heavy-knuckles13.png" x="932" y="152" w="70" h="64"/>
+    <sprite n="attack_heavy-knuckles14.png" x="1004" y="152" w="60" h="66"/>
 </TextureAtlas>

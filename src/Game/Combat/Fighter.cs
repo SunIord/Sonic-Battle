@@ -44,7 +44,8 @@ public class Fighter : IDisposable
     private float _stateTimer = 0f;
     private float _landingTimer = 0f;
     private bool _isLanding = false;
-    private const float ATTACK_DURATION = 0.3f;
+    private bool _isAirAttack = false;
+    private const float ATTACK_DURATION = 0.3f; // Usada quando não há animação de ataque
     private const float POSE_DURATION = 1.0f;
     private const float CROUCH_DURATION = 0.2f;
     private const float LANDING_DURATION = 0.3f;
@@ -119,7 +120,13 @@ public class Fighter : IDisposable
         // Retorna ao Idle após ataques/poses terminarem
         if (State == FighterState.AttackP || State == FighterState.AttackO)
         {
-            if (_stateTimer >= ATTACK_DURATION)
+            if (_isAirAttack && IsGrounded)
+            {
+                // Tocou o chão durante o ataque aéreo: aterrissa em vez de terminar o golpe no solo
+                _currentJumpAnimation = "land";
+                SetState(FighterState.Jump);
+            }
+            else if (_stateTimer >= GetAttackDuration())
             {
                 if (IsGrounded)
                 {
@@ -286,6 +293,8 @@ public class Fighter : IDisposable
     
     public void AttackP()
     {
+        // Repetir a tecla não reinicia o golpe em andamento
+        if (State == FighterState.AttackP) return;
         if (TrySetState(FighterState.AttackP))
         {
             if (IsGrounded)
@@ -295,6 +304,7 @@ public class Fighter : IDisposable
     
     public void AttackO()
     {
+        if (State == FighterState.AttackO) return;
         if (TrySetState(FighterState.AttackO))
         {
             if (IsGrounded)
@@ -316,6 +326,7 @@ public class Fighter : IDisposable
     {
         State = newState;
         _stateTimer = 0f;
+        _isAirAttack = !IsGrounded && (newState == FighterState.AttackP || newState == FighterState.AttackO);
         
         if (newState != FighterState.Jump)
         {
@@ -327,7 +338,8 @@ public class Fighter : IDisposable
         if (_hasAnimations && AnimatedSprite != null)
         {
             string animationName = GetAnimationNameForState(newState);
-            var newAnimation = _animations.GetAnimation(animationName);
+            // Animações de ataque são opcionais: sem elas, mantém o idle
+            var newAnimation = _animations.GetAnimation(animationName) ?? _animations.GetAnimation("idle");
             if (newAnimation != null)
             {
                 AnimatedSprite.Animation = newAnimation;
@@ -358,11 +370,23 @@ public class Fighter : IDisposable
             FighterState.Idle => "idle",
             FighterState.Run => "run",
             FighterState.Jump => _currentJumpAnimation,
-            FighterState.AttackP => "idle",
-            FighterState.AttackO => "idle",
+            FighterState.AttackP => _isAirAttack ? "attack_air" : "attack_straight",
+            FighterState.AttackO => _isAirAttack ? "attack_air" : "attack_heavy",
             FighterState.Pose => "idle",
             _ => "idle"
         };
+    }
+    
+    /// <summary>
+    /// O ataque dura exatamente uma execução da sua animação.
+    /// </summary>
+    private float GetAttackDuration()
+    {
+        Animation animation = AnimatedSprite?.Animation;
+        if (animation == null || animation.Name != GetAnimationNameForState(State))
+            return ATTACK_DURATION;
+        
+        return (float)(animation.FrameDuration.TotalSeconds * animation.Frames.Count);
     }
     
     private bool CanMove()

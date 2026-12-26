@@ -275,6 +275,16 @@ public class FighterAnimations : IDisposable
                     frameDuration = 100f;
                     loop = false;
                     break;
+                case "attack_straight":
+                case "attack_heavy":
+                case "attack_air":
+                    frameDuration = 50f;
+                    loop = false;
+                    break;
+                case "hurt":
+                    frameDuration = 100f;
+                    loop = false;
+                    break;
             }
             
             _animations[animName] = new Animation(animName, frames, frameDuration, loop);

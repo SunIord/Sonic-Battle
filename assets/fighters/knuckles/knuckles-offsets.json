@@ -68,6 +68,64 @@
       ],
       "frame_duration_ms": 100,
       "loop": false
+    },
+    
+    "attack_straight": {
+      "frame_names": [
+        "attack_straight-knuckles1",
+        "attack_straight-knuckles2",
+        "attack_straight-knuckles3",
+        "attack_straight-knuckles4",
+        "attack_straight-knuckles5",
+        "attack_straight-knuckles6"
+      ],
+      "frame_duration_ms": 50,
+      "loop": false
+    },
+    
+    "attack_heavy": {
+      "frame_names": [
+        "attack_heavy-knuckles1",
+        "attack_heavy-knuckles2",
+        "attack_heavy-knuckles3",
+        "attack_heavy-knuckles4",
+        "attack_heavy-knuckles5",
+        "attack_heavy-knuckles6",
+        "attack_heavy-knuckles7",
+        "attack_heavy-knuckles8",
+        "attack_heavy-knuckles9",
+        "attack_heavy-knuckles10",
+        "attack_heavy-knuckles11",
+        "attack_heavy-knuckles12",
+        "attack_heavy-knuckles13",
+        "attack_heavy-knuckles14"
+      ],
+      "frame_duration_ms": 40,
+      "loop": false
+    },
+    
+    "attack_air": {
+      "frame_names": [
+        "attack_air-knuckles1",
+        "attack_air-knuckles2",
+        "attack_air-knuckles3",
+        "attack_air-knuckles4",
+        "attack_air-knuckles5",
+        "attack_air-knuckles6",
+        "attack_air-knuckles7"
+      ],
+      "frame_duration_ms": 45,
+      "loop": false
+    },
+    
+    "hurt": {
+      "frame_names": [
+        "hurt-knuckles1",
+        "hurt-knuckles2",
+        "hurt-knuckles3"
+      ],
+      "frame_duration_ms": 100,
+      "loop": false
     }
   },
   
@@ -104,6 +162,40 @@
     
     "landing-knuckles1": { "x": 37, "y": 24 },
     "landing-knuckles2": { "x": 37, "y": 22 },
-    "landing-knuckles3": { "x": 33, "y": 28 }
+    "landing-knuckles3": { "x": 33, "y": 28 },
+    
+    "attack_straight-knuckles1": { "x": 27, "y": 34 },
+    "attack_straight-knuckles2": { "x": 29, "y": 34 },
+    "attack_straight-knuckles3": { "x": 39, "y": 36 },
+    "attack_straight-knuckles4": { "x": 33, "y": 38 },
+    "attack_straight-knuckles5": { "x": 33, "y": 32 },
+    "attack_straight-knuckles6": { "x": 29, "y": 34 },
+    
+    "attack_heavy-knuckles1": { "x": 39, "y": 36 },
+    "attack_heavy-knuckles2": { "x": 35, "y": 38 },
+    "attack_heavy-knuckles3": { "x": 37, "y": 30 },
+    "attack_heavy-knuckles4": { "x": 37, "y": 30 },
+    "attack_heavy-knuckles5": { "x": 43, "y": 30 },
+    "attack_heavy-knuckles6": { "x": 71, "y": 32 },
+    "attack_heavy-knuckles7": { "x": 61, "y": 34 },
+    "attack_heavy-knuckles8": { "x": 35, "y": 30 },
+    "attack_heavy-knuckles9": { "x": 47, "y": 36 },
+    "attack_heavy-knuckles10": { "x": 53, "y": 36 },
+    "attack_heavy-knuckles11": { "x": 45, "y": 38 },
+    "attack_heavy-knuckles12": { "x": 43, "y": 36 },
+    "attack_heavy-knuckles13": { "x": 49, "y": 30 },
+    "attack_heavy-knuckles14": { "x": 33, "y": 32 },
+    
+    "attack_air-knuckles1": { "x": 23, "y": 36 },
+    "attack_air-knuckles2": { "x": 27, "y": 32 },
+    "attack_air-knuckles3": { "x": 37, "y": 32 },
+    "attack_air-knuckles4": { "x": 35, "y": 32 },
+    "attack_air-knuckles5": { "x": 35, "y": 32 },
+    "attack_air-knuckles6": { "x": 35, "y": 32 },
+    "attack_air-knuckles7": { "x": 33, "y": 32 },
+    
+    "hurt-knuckles1": { "x": 39, "y": 34 },
+    "hurt-knuckles2": { "x": 39, "y": 32 },
+    "hurt-knuckles3": { "x": 35, "y": 34 }
   }
 }

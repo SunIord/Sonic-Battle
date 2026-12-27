@@ -20,7 +20,6 @@ public class FighterController
     
     // Estado anterior das teclas
     private bool _jumpWasPressed;
-    private bool _crouchWasPressed;
     private bool _poseWasPressed;
     private bool _attackPWasPressed;
     private bool _attackOWasPressed;
@@ -67,13 +66,15 @@ public class FighterController
         }
         _jumpWasPressed = jumpPressed;
         
-        // Agachar (apenas no press)
-        bool crouchPressed = keyboard.IsKeyDown(_crouchKey);
-        if (crouchPressed && !_crouchWasPressed)
+        // Agachar (enquanto a tecla estiver segurada)
+        if (keyboard.IsKeyDown(_crouchKey))
         {
             _fighter.Crouch();
         }
-        _crouchWasPressed = crouchPressed;
+        else
+        {
+            _fighter.StandUp();
+        }
         
         // Pose (apenas no press)
         bool posePressed = keyboard.IsKeyDown(_poseKey);

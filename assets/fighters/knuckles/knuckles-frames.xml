@@ -19,7 +19,7 @@ vertices   => points in sprite coordinate system (x0,y0,x1,y1,x2,y2, ...)
 verticesUV => points in sheet coordinate system (x0,y0,x1,y1,x2,y2, ...)
 triangles  => sprite triangulation, 3 vertex indices per triangle
 -->
-<TextureAtlas imagePath="knuckles-frames.png" width="1694" height="224">
+<TextureAtlas imagePath="knuckles-frames.png" width="1694" height="382">
     <sprite n="falling-knuckles1.png" x="0" y="0" w="60" h="70"/>
     <sprite n="falling-knuckles2.png" x="60" y="0" w="72" h="70"/>
     <sprite n="falling-knuckles3.png" x="132" y="0" w="74" h="70"/>
@@ -80,4 +80,46 @@ triangles  => sprite triangulation, 3 vertex indices per triangle
     <sprite n="attack_heavy-knuckles12.png" x="874" y="152" w="56" h="70"/>
     <sprite n="attack_heavy-knuckles13.png" x="932" y="152" w="70" h="64"/>
     <sprite n="attack_heavy-knuckles14.png" x="1004" y="152" w="60" h="66"/>
+    <sprite n="attack_chop-knuckles1.png" x="0" y="226" w="70" h="78"/>
+    <sprite n="attack_chop-knuckles2.png" x="72" y="226" w="60" h="76"/>
+    <sprite n="attack_chop-knuckles3.png" x="134" y="226" w="80" h="78"/>
+    <sprite n="attack_chop-knuckles4.png" x="216" y="226" w="80" h="76"/>
+    <sprite n="attack_chop-knuckles5.png" x="298" y="226" w="60" h="66"/>
+    <sprite n="attack_chop-knuckles6.png" x="360" y="226" w="64" h="66"/>
+    <sprite n="attack_chop-knuckles7.png" x="426" y="226" w="62" h="68"/>
+    <sprite n="attack_upper-knuckles1.png" x="490" y="226" w="66" h="62"/>
+    <sprite n="attack_upper-knuckles2.png" x="558" y="226" w="76" h="62"/>
+    <sprite n="attack_upper-knuckles3.png" x="636" y="226" w="64" h="66"/>
+    <sprite n="attack_upper-knuckles4.png" x="702" y="226" w="86" h="82"/>
+    <sprite n="attack_upper-knuckles5.png" x="790" y="226" w="84" h="86"/>
+    <sprite n="attack_upper-knuckles6.png" x="876" y="226" w="56" h="84"/>
+    <sprite n="attack_upper-knuckles7.png" x="934" y="226" w="60" h="82"/>
+    <sprite n="attack_upper-knuckles8.png" x="996" y="226" w="60" h="68"/>
+    <sprite n="attack_upper-knuckles9.png" x="1058" y="226" w="50" h="68"/>
+    <sprite n="attack_enrage-knuckles1.png" x="1110" y="226" w="50" h="60"/>
+    <sprite n="attack_enrage-knuckles2.png" x="1162" y="226" w="54" h="58"/>
+    <sprite n="attack_enrage-knuckles3.png" x="1218" y="226" w="44" h="66"/>
+    <sprite n="attack_enrage-knuckles4.png" x="1264" y="226" w="74" h="70"/>
+    <sprite n="attack_enrage-knuckles5.png" x="1340" y="226" w="78" h="84"/>
+    <sprite n="attack_enrage-knuckles6.png" x="1420" y="226" w="74" h="84"/>
+    <sprite n="attack_enrage-knuckles7.png" x="1496" y="226" w="48" h="84"/>
+    <sprite n="attack_enrage-knuckles8.png" x="1546" y="226" w="50" h="80"/>
+    <sprite n="attack_enrage-knuckles9.png" x="1598" y="226" w="54" h="68"/>
+    <sprite n="attack_enrage-knuckles10.png" x="0" y="314" w="58" h="68"/>
+    <sprite n="attack_dash-knuckles1.png" x="60" y="314" w="46" h="68"/>
+    <sprite n="attack_dash-knuckles2.png" x="108" y="314" w="56" h="68"/>
+    <sprite n="attack_dash-knuckles3.png" x="166" y="314" w="56" h="68"/>
+    <sprite n="attack_dash-knuckles4.png" x="224" y="314" w="56" h="68"/>
+    <sprite n="attack_dash-knuckles5.png" x="282" y="314" w="76" h="66"/>
+    <sprite n="attack_dash-knuckles6.png" x="360" y="314" w="80" h="66"/>
+    <sprite n="attack_dash-knuckles7.png" x="442" y="314" w="76" h="66"/>
+    <sprite n="attack_dash-knuckles8.png" x="520" y="314" w="76" h="66"/>
+    <sprite n="attack_dash-knuckles9.png" x="598" y="314" w="64" h="68"/>
+    <sprite n="attack_dash-knuckles10.png" x="664" y="314" w="58" h="68"/>
+    <sprite n="attack_grinder-knuckles1.png" x="724" y="314" w="60" h="64"/>
+    <sprite n="attack_grinder-knuckles2.png" x="786" y="314" w="68" h="56"/>
+    <sprite n="attack_grinder-knuckles3.png" x="856" y="314" w="84" h="44"/>
+    <sprite n="attack_grinder-knuckles4.png" x="942" y="314" w="84" h="44"/>
+    <sprite n="attack_grinder-knuckles5.png" x="1028" y="314" w="74" h="46"/>
+    <sprite n="attack_grinder-knuckles6.png" x="1104" y="314" w="66" h="56"/>
 </TextureAtlas>

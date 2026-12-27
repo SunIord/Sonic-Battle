@@ -101,9 +101,9 @@ namespace SonicBattleGame.Graphics
             int maxAdvances = 10; // Segurança contra loops infinitos
             int advances = 0;
             
-            while (_elapsedTime >= _animation.FrameDuration && advances < maxAdvances)
+            while (_elapsedTime >= _animation.GetFrameDuration(_currentFrameIndex) && advances < maxAdvances)
             {
-                _elapsedTime -= _animation.FrameDuration;
+                _elapsedTime -= _animation.GetFrameDuration(_currentFrameIndex);
                 _currentFrameIndex++;
                 advances++;
                 

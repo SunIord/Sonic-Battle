@@ -14,6 +14,30 @@ namespace SonicBattleGame.Graphics
         public TimeSpan FrameDuration { get; set; }
         public bool Loop { get; set; }
         
+        /// <summary>
+        /// Duração própria de cada frame (opcional). Null = todos usam FrameDuration.
+        /// </summary>
+        public List<TimeSpan> FrameDurations { get; set; }
+        
+        /// <summary>
+        /// Tempo de uma execução completa.
+        /// </summary>
+        public TimeSpan TotalDuration
+        {
+            get
+            {
+                TimeSpan total = TimeSpan.Zero;
+                for (int i = 0; i < Frames.Count; i++)
+                    total += GetFrameDuration(i);
+                return total;
+            }
+        }
+        
+        public TimeSpan GetFrameDuration(int frameIndex)
+        {
+            return FrameDurations != null ? FrameDurations[frameIndex] : FrameDuration;
+        }
+        
         public Animation()
         {
             Frames = new List<TextureRegion>();

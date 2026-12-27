@@ -22,24 +22,25 @@ public enum FighterState
     Run = 2,
     
     /// <summary>
-    /// Jump - Pulando (Prioridade 3)
+    /// Crouch - Tecla para baixo segurada (Prioridade 3). Postura comum a todos; o que
+    /// ela permite depende do Moveset. Fica abaixo dos ataques: pode iniciá-los, não cancelá-los.
     /// </summary>
-    Jump = 3,
+    Crouch = 3,
     
     /// <summary>
-    /// Crouch/Teleport - Agachado ou teleporte (Prioridade 7, interrompe ataques)
+    /// Jump - Pulando (Prioridade 4)
     /// </summary>
-    Crouch = 7,
+    Jump = 4,
     
     /// <summary>
-    /// AttackP - Ataque P (Prioridade 4)
+    /// AttackP - Ataque P (Prioridade 5)
     /// </summary>
-    AttackP = 4,
+    AttackP = 5,
     
     /// <summary>
-    /// AttackO - Ataque O (Prioridade 5)
+    /// AttackO - Ataque O (Prioridade 6)
     /// </summary>
-    AttackO = 5
+    AttackO = 6
 }
 
 /// <summary>

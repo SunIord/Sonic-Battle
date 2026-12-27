@@ -70,6 +70,15 @@
       "loop": false
     },
     
+    "crouch": {
+      "frame_names": [
+        "attack_enrage-knuckles1",
+        "attack_enrage-knuckles2"
+      ],
+      "frame_duration_ms": 350,
+      "loop": true
+    },
+    
     "attack_straight": {
       "frame_names": [
         "attack_straight-knuckles1",
@@ -79,7 +88,7 @@
         "attack_straight-knuckles5",
         "attack_straight-knuckles6"
       ],
-      "frame_duration_ms": 50,
+      "frame_durations_ms": [67, 50, 67, 67, 67, 83],
       "loop": false
     },
     
@@ -100,7 +109,7 @@
         "attack_heavy-knuckles13",
         "attack_heavy-knuckles14"
       ],
-      "frame_duration_ms": 40,
+      "frame_durations_ms": [100, 133, 83, 50, 50, 50, 50, 50, 50, 67, 117, 117, 100, 83],
       "loop": false
     },
     
@@ -114,7 +123,7 @@
         "attack_air-knuckles6",
         "attack_air-knuckles7"
       ],
-      "frame_duration_ms": 45,
+      "frame_durations_ms": [67, 67, 50, 67, 83, 83, 67],
       "loop": false
     },
     
@@ -125,6 +134,85 @@
         "hurt-knuckles3"
       ],
       "frame_duration_ms": 100,
+      "loop": false
+    },
+    
+    "attack_chop": {
+      "frame_names": [
+        "attack_chop-knuckles1",
+        "attack_chop-knuckles2",
+        "attack_chop-knuckles3",
+        "attack_chop-knuckles4",
+        "attack_chop-knuckles5",
+        "attack_chop-knuckles6",
+        "attack_chop-knuckles7"
+      ],
+      "frame_durations_ms": [83, 83, 50, 67, 83, 83, 83],
+      "loop": false
+    },
+    
+    "attack_upper": {
+      "frame_names": [
+        "attack_upper-knuckles1",
+        "attack_upper-knuckles2",
+        "attack_upper-knuckles3",
+        "attack_upper-knuckles4",
+        "attack_upper-knuckles5",
+        "attack_upper-knuckles6",
+        "attack_upper-knuckles7",
+        "attack_upper-knuckles8",
+        "attack_upper-knuckles9"
+      ],
+      "frame_durations_ms": [83, 83, 50, 50, 67, 117, 117, 100, 83],
+      "loop": false
+    },
+    
+    "attack_enrage": {
+      "frame_names": [
+        "attack_enrage-knuckles1",
+        "attack_enrage-knuckles2",
+        "attack_enrage-knuckles3",
+        "attack_enrage-knuckles4",
+        "attack_enrage-knuckles5",
+        "attack_enrage-knuckles6",
+        "attack_enrage-knuckles7",
+        "attack_enrage-knuckles8",
+        "attack_enrage-knuckles9",
+        "attack_enrage-knuckles10"
+      ],
+      "frame_durations_ms": [100, 83, 67, 50, 50, 67, 133, 100, 83, 83],
+      "loop": false
+    },
+    
+    "attack_dash": {
+      "frame_names": [
+        "attack_dash-knuckles1",
+        "attack_dash-knuckles2",
+        "attack_dash-knuckles3",
+        "attack_dash-knuckles4",
+        "attack_dash-knuckles5",
+        "attack_dash-knuckles6",
+        "attack_dash-knuckles7",
+        "attack_dash-knuckles8",
+        "attack_dash-knuckles9",
+        "attack_dash-knuckles10"
+      ],
+      "frame_durations_ms": [50, 67, 67, 50, 83, 83, 83, 83, 100, 100],
+      "loop": false
+    },
+    
+    "attack_grinder": {
+      "frame_names": [
+        "attack_grinder-knuckles1",
+        "attack_grinder-knuckles2",
+        "attack_grinder-knuckles3",
+        "attack_grinder-knuckles4",
+        "attack_grinder-knuckles3",
+        "attack_grinder-knuckles4",
+        "attack_grinder-knuckles5",
+        "attack_grinder-knuckles6"
+      ],
+      "frame_durations_ms": [67, 67, 50, 50, 50, 50, 67, 67],
       "loop": false
     }
   },
@@ -196,6 +284,53 @@
     
     "hurt-knuckles1": { "x": 39, "y": 34 },
     "hurt-knuckles2": { "x": 39, "y": 32 },
-    "hurt-knuckles3": { "x": 35, "y": 34 }
+    "hurt-knuckles3": { "x": 35, "y": 34 },
+    
+    "attack_chop-knuckles1": { "x": 35, "y": 44 },
+    "attack_chop-knuckles2": { "x": 37, "y": 42 },
+    "attack_chop-knuckles3": { "x": 37, "y": 42 },
+    "attack_chop-knuckles4": { "x": 37, "y": 40 },
+    "attack_chop-knuckles5": { "x": 37, "y": 32 },
+    "attack_chop-knuckles6": { "x": 43, "y": 32 },
+    "attack_chop-knuckles7": { "x": 35, "y": 34 },
+    
+    "attack_upper-knuckles1": { "x": 47, "y": 28 },
+    "attack_upper-knuckles2": { "x": 49, "y": 28 },
+    "attack_upper-knuckles3": { "x": 45, "y": 32 },
+    "attack_upper-knuckles4": { "x": 39, "y": 48 },
+    "attack_upper-knuckles5": { "x": 37, "y": 52 },
+    "attack_upper-knuckles6": { "x": 37, "y": 50 },
+    "attack_upper-knuckles7": { "x": 35, "y": 48 },
+    "attack_upper-knuckles8": { "x": 31, "y": 34 },
+    "attack_upper-knuckles9": { "x": 27, "y": 34 },
+    
+    "attack_enrage-knuckles1": { "x": 37, "y": 26 },
+    "attack_enrage-knuckles2": { "x": 37, "y": 24 },
+    "attack_enrage-knuckles3": { "x": 27, "y": 32 },
+    "attack_enrage-knuckles4": { "x": 35, "y": 36 },
+    "attack_enrage-knuckles5": { "x": 35, "y": 50 },
+    "attack_enrage-knuckles6": { "x": 33, "y": 50 },
+    "attack_enrage-knuckles7": { "x": 31, "y": 50 },
+    "attack_enrage-knuckles8": { "x": 31, "y": 46 },
+    "attack_enrage-knuckles9": { "x": 29, "y": 34 },
+    "attack_enrage-knuckles10": { "x": 27, "y": 34 },
+    
+    "attack_dash-knuckles1": { "x": 29, "y": 34 },
+    "attack_dash-knuckles2": { "x": 33, "y": 34 },
+    "attack_dash-knuckles3": { "x": 33, "y": 34 },
+    "attack_dash-knuckles4": { "x": 33, "y": 34 },
+    "attack_dash-knuckles5": { "x": 33, "y": 32 },
+    "attack_dash-knuckles6": { "x": 35, "y": 32 },
+    "attack_dash-knuckles7": { "x": 33, "y": 32 },
+    "attack_dash-knuckles8": { "x": 33, "y": 32 },
+    "attack_dash-knuckles9": { "x": 33, "y": 34 },
+    "attack_dash-knuckles10": { "x": 31, "y": 34 },
+    
+    "attack_grinder-knuckles1": { "x": 31, "y": 32 },
+    "attack_grinder-knuckles2": { "x": 35, "y": 30 },
+    "attack_grinder-knuckles3": { "x": 43, "y": 18 },
+    "attack_grinder-knuckles4": { "x": 43, "y": 18 },
+    "attack_grinder-knuckles5": { "x": 37, "y": 18 },
+    "attack_grinder-knuckles6": { "x": 33, "y": 22 }
   }
 }

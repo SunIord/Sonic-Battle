@@ -16,17 +16,31 @@ este arquivo não representa uma licença da SEGA para distribuição.
 
 Para conferência, cada frame novo também foi encontrado, pixel a pixel, em outro rip:
 https://www.sonicgalaxy.net/wp-content/img/sprites/gba/sb/knuckles.png (autor não informado).
+Única exceção: `attack_chop-knuckles1`, em que faltam 3 pixels da borda do punho no outro rip.
 
 ## Animações adicionadas
 
-| Animação (JSON) | Sequência na folha | Frames | ms/frame | Uso |
+| Animação (JSON) | Sequência na folha | Frames | Duração total (ms) | Uso |
 |---|---|---|---|---|
-| `attack_straight` | Knuckles Straight (1st attack) | 6 | 50 | AttackP no chão |
-| `attack_heavy` | Megaton Hook (Heavy Attack) | 14 | 40 | AttackO no chão |
-| `attack_air` | Knuckles Air Hook (Air attack) | 7 | 45 | AttackP/AttackO no ar |
-| `hurt` | Hit | 3 | 100 | Ainda sem uso no código |
+| `attack_straight` | Knuckles Straight (1st attack) | 6 | 401 | P (1º do combo) |
+| `attack_chop` | Knuckles Chop (2nd attack) | 7 | 532 | P de novo (2º do combo) |
+| `attack_upper` | Knuckles Upper (3rd attack) | 9 | 750 | P de novo (3º do combo) |
+| `attack_dash` | Double Punch (Dash attack) | 10 | 766 | P correndo |
+| `attack_heavy` | Megaton Hook (Heavy Attack) | 14 | 1100 | O |
+| `attack_enrage` | Enrage (Upper attack) | 10 | 816 | O agachado (S segurado) |
+| `attack_air` | Knuckles Air Hook (Air attack) | 7 | 484 | P no ar, ou O após já usar a investida |
+| `attack_grinder` | Grinder Attack (Air action) | 6 | 468 | O no ar, uma vez por pulo |
+| `hurt` | Hit | 3 | 300 | Ainda sem uso no código |
+
+A folha não tem uma sequência de agachar. A animação `crouch` alterna os dois primeiros frames de
+`attack_enrage`, em que ele já está encolhido com os pés no chão; nenhum desenho novo foi criado.
+
+P, O e S são as teclas do jogador 1; no jogador 2 são N, M e seta para baixo. A escolha dos golpes fica em
+`src/Game/Characters/KnucklesMoveset.cs`. Em `attack_grinder`, os frames 3 e 4 se repetem no JSON,
+porque a folha os marca como trecho em loop.
 
 As durações foram escolhidas para este projeto; a folha não informa o tempo original.
+`frame_durations_ms` (um valor por frame) substitui `frame_duration_ms` quando os frames têm tempos diferentes.
 
 ## Formato
 

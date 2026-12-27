@@ -1,0 +1,38 @@
+namespace SonicBattleGame.Combat;
+
+/// <summary>
+/// O que diferencia um personagem dos outros: quais golpes ele tem e como eles o movem.
+/// Esta classe base serve a personagens simples; os demais sobrescrevem o que precisarem.
+/// Cada Fighter tem sua própria instância, então ela pode guardar estado da luta.
+/// </summary>
+public class Moveset
+{
+    private static readonly Move Light = new Move("attack_light");
+    private static readonly Move Heavy = new Move("attack_heavy");
+    private static readonly Move Air = new Move("attack_air");
+    
+    /// <summary>
+    /// Escolhe o golpe da tecla P. Chamado antes da troca de estado, então
+    /// fighter.State ainda indica o que ele estava fazendo. Null = nenhum golpe.
+    /// </summary>
+    public virtual Move SelectAttackP(Fighter fighter)
+    {
+        return fighter.IsGrounded ? Light : Air;
+    }
+    
+    /// <summary>
+    /// Escolhe o golpe da tecla O. Mesmas regras de SelectAttackP.
+    /// </summary>
+    public virtual Move SelectAttackO(Fighter fighter)
+    {
+        return fighter.IsGrounded ? Heavy : Air;
+    }
+    
+    /// <summary>
+    /// Chamado a cada frame, depois da gravidade e antes de mover o fighter:
+    /// o Velocity definido aqui é o que vale neste frame.
+    /// </summary>
+    public virtual void Update(Fighter fighter, float deltaTime)
+    {
+    }
+}

@@ -39,6 +39,7 @@ public class FighterAnimations : IDisposable
     {
         public List<string> frame_names { get; set; }
         public float frame_duration_ms { get; set; }
+        public List<float> frame_durations_ms { get; set; } // Opcional: um valor por frame
         public bool loop { get; set; }
     }
     
@@ -126,16 +127,22 @@ public class FighterAnimations : IDisposable
             string animName = animEntry.Key;
             AnimationInfo animInfo = animEntry.Value;
             
-            if (animInfo?.frame_names == null || animInfo.frame_duration_ms <= 0)
+            bool hasFrameDurations = animInfo?.frame_names != null && animInfo.frame_durations_ms != null &&
+                                     animInfo.frame_durations_ms.Count == animInfo.frame_names.Count &&
+                                     animInfo.frame_durations_ms.TrueForAll(ms => ms > 0);
+            
+            if (animInfo?.frame_names == null || (!hasFrameDurations && animInfo.frame_duration_ms <= 0))
             {
-                Console.WriteLine($"AVISO: Animação '{animName}' ignorada: frame_names ausente ou frame_duration_ms inválido");
+                Console.WriteLine($"AVISO: Animação '{animName}' ignorada: frame_names ausente ou durações inválidas");
                 continue;
             }
             
             List<TextureRegion> frames = new List<TextureRegion>();
+            List<TimeSpan> frameDurations = new List<TimeSpan>();
             
-            foreach (string frameName in animInfo.frame_names)
+            for (int i = 0; i < animInfo.frame_names.Count; i++)
             {
+                string frameName = animInfo.frame_names[i];
                 string[] possibleNames = GetPossibleFrameNames(frameName);
                 
                 string foundName = null;
@@ -165,6 +172,9 @@ public class FighterAnimations : IDisposable
                     }
                     
                     frames.Add(new TextureRegion(rect, origin, foundName));
+                    
+                    if (hasFrameDurations)
+                        frameDurations.Add(TimeSpan.FromMilliseconds(animInfo.frame_durations_ms[i]));
                 }
                 else
                 {
@@ -176,6 +186,10 @@ public class FighterAnimations : IDisposable
             if (frames.Count > 0)
             {
                 _animations[animName] = new Animation(animName, frames, animInfo.frame_duration_ms, animInfo.loop);
+                
+                if (hasFrameDurations)
+                    _animations[animName].FrameDurations = frameDurations;
+                
                 Console.WriteLine($"Animação '{animName}' carregada com {frames.Count} frames (usando JSON)");
             }
         }
@@ -275,15 +289,17 @@ public class FighterAnimations : IDisposable
                     frameDuration = 100f;
                     loop = false;
                     break;
-                case "attack_straight":
-                case "attack_heavy":
-                case "attack_air":
-                    frameDuration = 50f;
-                    loop = false;
-                    break;
                 case "hurt":
                     frameDuration = 100f;
                     loop = false;
+                    break;
+                default:
+                    // Golpes de qualquer personagem usam o prefixo "attack_"
+                    if (animName.StartsWith("attack_"))
+                    {
+                        frameDuration = 80f;
+                        loop = false;
+                    }
                     break;
             }
             

@@ -8,7 +8,8 @@ using System;
 namespace SonicBattleGame.Combat;
 
 /// <summary>
-/// Representa um fighter (personagem jogável) na luta.
+/// Representa um fighter (personagem jogável) na luta: movimento, estados e animação comuns a todos.
+/// O que é exclusivo de um personagem fica no seu Moveset, nunca aqui.
 /// É dono de suas texturas (atlas, versão recolorida e fallback).
 /// </summary>
 public class Fighter : IDisposable
@@ -27,6 +28,18 @@ public class Fighter : IDisposable
     // Visual
     public AnimatedSprite AnimatedSprite { get; private set; }
     public CharacterData CharacterData { get; private set; }
+    
+    // Golpes
+    /// <summary>Golpe em andamento, ou null fora de um ataque.</summary>
+    public Move CurrentMove { get; private set; }
+    private Moveset _moveset;
+    private bool _comboQueued = false;
+    
+    // Próximo golpe do combo, disponível por um instante depois que o anterior termina
+    private Move _followUp;
+    private FighterState _followUpState;
+    private float _followUpTimer = 0f;
+    private const float COMBO_WINDOW = 0.25f;
     
     // Animação
     private FighterAnimations _animations;
@@ -47,7 +60,6 @@ public class Fighter : IDisposable
     private bool _isAirAttack = false;
     private const float ATTACK_DURATION = 0.3f; // Usada quando não há animação de ataque
     private const float POSE_DURATION = 1.0f;
-    private const float CROUCH_DURATION = 0.2f;
     private const float LANDING_DURATION = 0.3f;
     
     // Controle de animação de pulo
@@ -62,6 +74,7 @@ public class Fighter : IDisposable
         State = FighterState.Idle;
         IsGrounded = startPosition.Y >= Constants.GROUND_Y;
         _graphicsDevice = graphicsDevice;
+        _moveset = characterData.CreateMoveset();
         
         _animations = new FighterAnimations(characterData.Name, graphicsDevice);
         _hasAnimations = _animations.HasAnimations();
@@ -117,6 +130,12 @@ public class Fighter : IDisposable
         
         _stateTimer += deltaTime;
         
+        if (_followUp != null)
+        {
+            _followUpTimer -= deltaTime;
+            if (_followUpTimer <= 0f) _followUp = null;
+        }
+        
         // Retorna ao Idle após ataques/poses terminarem
         if (State == FighterState.AttackP || State == FighterState.AttackO)
         {
@@ -126,11 +145,23 @@ public class Fighter : IDisposable
                 _currentJumpAnimation = "land";
                 SetState(FighterState.Jump);
             }
+            else if (_comboQueued && CurrentMove.Next != null && CanChain())
+            {
+                StartMove(State, CurrentMove.Next);
+            }
             else if (_stateTimer >= GetAttackDuration())
             {
+                Move followUp = CurrentMove.Next;
+                FighterState attackState = State;
+                
                 if (IsGrounded)
                 {
                     SetState(FighterState.Idle);
+                    
+                    // Quem toca a tecla logo após o fim do golpe também continua o combo
+                    _followUp = followUp;
+                    _followUpState = attackState;
+                    _followUpTimer = COMBO_WINDOW;
                 }
                 else
                 {
@@ -143,13 +174,6 @@ public class Fighter : IDisposable
         else if (State == FighterState.Pose)
         {
             if (_stateTimer >= POSE_DURATION)
-            {
-                SetState(FighterState.Idle);
-            }
-        }
-        else if (State == FighterState.Crouch)
-        {
-            if (_stateTimer >= CROUCH_DURATION)
             {
                 SetState(FighterState.Idle);
             }
@@ -200,6 +224,8 @@ public class Fighter : IDisposable
             Velocity = new Vector2(Velocity.X, Velocity.Y + Constants.GRAVITY * deltaTime);
         }
         
+        _moveset.Update(this, deltaTime);
+        
         Position += Velocity * deltaTime;
         
         if (Position.Y >= Constants.GROUND_Y)
@@ -219,7 +245,11 @@ public class Fighter : IDisposable
         if (AnimatedSprite != null)
         {
             AnimatedSprite.Effects = FacingRight ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
-            AnimatedSprite.Draw(spriteBatch, Position);
+            
+            // Desenha em pixel inteiro: em posição fracionada a filtragem linear mistura
+            // pixels do frame vizinho no atlas. A física continua usando a posição exata.
+            Vector2 drawPosition = new Vector2(MathF.Round(Position.X), MathF.Round(Position.Y));
+            AnimatedSprite.Draw(spriteBatch, drawPosition);
         }
     }
     
@@ -275,11 +305,17 @@ public class Fighter : IDisposable
     
     public void Crouch()
     {
-        if (!IsGrounded) return;
+        if (!IsGrounded || State == FighterState.Crouch) return;
         if (TrySetState(FighterState.Crouch))
         {
             Velocity = new Vector2(0, Velocity.Y);
         }
+    }
+    
+    public void StandUp()
+    {
+        if (State == FighterState.Crouch)
+            SetState(FighterState.Idle);
     }
     
     public void Pose()
@@ -293,23 +329,51 @@ public class Fighter : IDisposable
     
     public void AttackP()
     {
-        // Repetir a tecla não reinicia o golpe em andamento
-        if (State == FighterState.AttackP) return;
-        if (TrySetState(FighterState.AttackP))
-        {
-            if (IsGrounded)
-                Velocity = new Vector2(0, Velocity.Y);
-        }
+        if (CanStartAttack(FighterState.AttackP))
+            StartMove(FighterState.AttackP, TakeFollowUp(FighterState.AttackP) ?? _moveset.SelectAttackP(this));
     }
     
     public void AttackO()
     {
-        if (State == FighterState.AttackO) return;
-        if (TrySetState(FighterState.AttackO))
+        if (CanStartAttack(FighterState.AttackO))
+            StartMove(FighterState.AttackO, TakeFollowUp(FighterState.AttackO) ?? _moveset.SelectAttackO(this));
+    }
+    
+    private bool CanStartAttack(FighterState attackState)
+    {
+        // Repetir a tecla não reinicia o golpe: pede o próximo do combo
+        if (State == attackState)
         {
-            if (IsGrounded)
-                Velocity = new Vector2(0, Velocity.Y);
+            _comboQueued = true;
+            return false;
         }
+        
+        return State.CanTransitionTo(attackState);
+    }
+    
+    private Move TakeFollowUp(FighterState attackState)
+    {
+        return attackState == _followUpState ? _followUp : null;
+    }
+    
+    private bool CanChain()
+    {
+        // Sem a animação do golpe (asset ausente) o índice do frame não significa nada
+        if (AnimatedSprite.Animation?.Name != CurrentMove.Animation)
+            return _stateTimer >= ATTACK_DURATION;
+        
+        return AnimatedSprite.CurrentFrameIndex >= CurrentMove.ChainFrame || _stateTimer >= GetAttackDuration();
+    }
+    
+    private void StartMove(FighterState attackState, Move move)
+    {
+        if (move == null) return;
+        
+        CurrentMove = move;
+        SetState(attackState);
+        
+        if (IsGrounded)
+            Velocity = new Vector2(0, Velocity.Y);
     }
     
     private bool TrySetState(FighterState newState)
@@ -326,7 +390,12 @@ public class Fighter : IDisposable
     {
         State = newState;
         _stateTimer = 0f;
-        _isAirAttack = !IsGrounded && (newState == FighterState.AttackP || newState == FighterState.AttackO);
+        
+        bool isAttack = newState == FighterState.AttackP || newState == FighterState.AttackO;
+        _isAirAttack = isAttack && !IsGrounded;
+        _comboQueued = false;
+        _followUp = null;
+        if (!isAttack) CurrentMove = null;
         
         if (newState != FighterState.Jump)
         {
@@ -338,7 +407,7 @@ public class Fighter : IDisposable
         if (_hasAnimations && AnimatedSprite != null)
         {
             string animationName = GetAnimationNameForState(newState);
-            // Animações de ataque são opcionais: sem elas, mantém o idle
+            // Animações de ataque e crouch são opcionais: sem elas, mantém o idle
             var newAnimation = _animations.GetAnimation(animationName) ?? _animations.GetAnimation("idle");
             if (newAnimation != null)
             {
@@ -370,8 +439,9 @@ public class Fighter : IDisposable
             FighterState.Idle => "idle",
             FighterState.Run => "run",
             FighterState.Jump => _currentJumpAnimation,
-            FighterState.AttackP => _isAirAttack ? "attack_air" : "attack_straight",
-            FighterState.AttackO => _isAirAttack ? "attack_air" : "attack_heavy",
+            FighterState.AttackP => CurrentMove.Animation,
+            FighterState.AttackO => CurrentMove.Animation,
+            FighterState.Crouch => "crouch",
             FighterState.Pose => "idle",
             _ => "idle"
         };
@@ -383,10 +453,10 @@ public class Fighter : IDisposable
     private float GetAttackDuration()
     {
         Animation animation = AnimatedSprite?.Animation;
-        if (animation == null || animation.Name != GetAnimationNameForState(State))
+        if (animation == null || animation.Name != CurrentMove.Animation)
             return ATTACK_DURATION;
         
-        return (float)(animation.FrameDuration.TotalSeconds * animation.Frames.Count);
+        return (float)animation.TotalDuration.TotalSeconds;
     }
     
     private bool CanMove()

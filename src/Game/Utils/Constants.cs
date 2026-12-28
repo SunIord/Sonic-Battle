@@ -38,4 +38,8 @@ public static class Constants
     public const float GRAVITY = 1500f;
     /// <summary>Y do pivô do fighter quando está no chão (não é a linha dos pés).</summary>
     public const float GROUND_Y = 580f;
+    
+    // Debug
+    /// <summary>Desenha hurtboxes (azul) e hitboxes (vermelho). A detecção funciona mesmo com false.</summary>
+    public static readonly bool SHOW_COLLISION_DEBUG = true;
 }

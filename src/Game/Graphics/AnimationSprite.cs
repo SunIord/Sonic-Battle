@@ -47,6 +47,12 @@ namespace SonicBattleGame.Graphics
         public int CurrentFrameIndex => _currentFrameIndex;
         
         /// <summary>
+        /// Obtém o frame atual, ou null se não há animação.
+        /// </summary>
+        public TextureRegion CurrentFrame =>
+            _animation != null && _currentFrameIndex < _animation.Frames.Count ? _animation.Frames[_currentFrameIndex] : null;
+        
+        /// <summary>
         /// Cria um novo sprite animado vazio.
         /// </summary>
         public AnimatedSprite() : base()

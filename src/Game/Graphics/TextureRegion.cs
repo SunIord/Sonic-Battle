@@ -1,4 +1,6 @@
 using Microsoft.Xna.Framework;
+using SonicBattleGame.Utils;
+using System.Collections.Generic;
 
 namespace SonicBattleGame.Graphics
 {
@@ -22,6 +24,17 @@ namespace SonicBattleGame.Graphics
         /// Nome identificador desta região (opcional).
         /// </summary>
         public string Name { get; }
+        
+        /// <summary>
+        /// Área vulnerável neste frame, em pixels a partir do canto superior esquerdo dele
+        /// (mesmo sistema de Origin). Null = não definida.
+        /// </summary>
+        public IReadOnlyList<Circle> Hurtboxes { get; init; }
+        
+        /// <summary>
+        /// Área ofensiva neste frame, no mesmo sistema. Null = o golpe não acerta neste frame.
+        /// </summary>
+        public IReadOnlyList<Circle> Hitboxes { get; init; }
         
         /// <summary>
         /// Cria uma TextureRegion com origem centralizada.

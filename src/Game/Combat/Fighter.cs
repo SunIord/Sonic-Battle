@@ -4,6 +4,7 @@ using SonicBattleGame.Graphics;
 using SonicBattleGame.Characters;
 using SonicBattleGame.Utils;
 using System;
+using System.Collections.Generic;
 
 namespace SonicBattleGame.Combat;
 
@@ -24,6 +25,12 @@ public class Fighter : IDisposable
     public FighterState State { get; private set; }
     public bool FacingRight { get; set; } = true;
     public bool IsGrounded { get; private set; }
+    
+    /// <summary>
+    /// Posição em pixels inteiros: em posição fracionada a filtragem linear mistura pixels do
+    /// frame vizinho no atlas. O sprite e a colisão usam esta; a física, a Position exata.
+    /// </summary>
+    private Vector2 PixelPosition => new Vector2(MathF.Round(Position.X), MathF.Round(Position.Y));
     
     // Visual
     public AnimatedSprite AnimatedSprite { get; private set; }
@@ -246,11 +253,64 @@ public class Fighter : IDisposable
         {
             AnimatedSprite.Effects = FacingRight ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
             
-            // Desenha em pixel inteiro: em posição fracionada a filtragem linear mistura
-            // pixels do frame vizinho no atlas. A física continua usando a posição exata.
-            Vector2 drawPosition = new Vector2(MathF.Round(Position.X), MathF.Round(Position.Y));
-            AnimatedSprite.Draw(spriteBatch, drawPosition);
+            AnimatedSprite.Draw(spriteBatch, PixelPosition);
         }
+    }
+    
+    // Colisão: sempre calculada a partir do frame atual, então nunca sobra de outra animação
+    
+    /// <summary>
+    /// Áreas do corpo que podem ser atingidas, em coordenadas da tela.
+    /// </summary>
+    public IReadOnlyList<Circle> GetHurtboxes()
+    {
+        return ToScreen(AnimatedSprite.CurrentFrame?.Hurtboxes) ?? GetDefaultHurtboxes();
+    }
+    
+    /// <summary>
+    /// Áreas que acertam o oponente neste frame, em coordenadas da tela. Vazio fora de um golpe
+    /// e nos frames de preparação e recuperação.
+    /// </summary>
+    public IReadOnlyList<Circle> GetHitboxes()
+    {
+        if (CurrentMove == null) return Array.Empty<Circle>();
+        
+        return ToScreen(AnimatedSprite.CurrentFrame?.Hitboxes) ?? Array.Empty<Circle>();
+    }
+    
+    private Circle[] ToScreen(IReadOnlyList<Circle> frameCircles)
+    {
+        if (frameCircles == null) return null;
+        
+        var circles = new Circle[frameCircles.Count];
+        for (int i = 0; i < circles.Length; i++)
+        {
+            Vector2 fromPivot = (frameCircles[i].Center - AnimatedSprite.Origin) * AnimatedSprite.Scale;
+            circles[i] = PlaceCircle(fromPivot, frameCircles[i].Radius * AnimatedSprite.Scale.X);
+        }
+        return circles;
+    }
+    
+    /// <summary>
+    /// Sem hurtboxes no JSON (ou sem sprites): dois círculos ao longo do lado maior do sprite.
+    /// </summary>
+    private Circle[] GetDefaultHurtboxes()
+    {
+        Vector2 size = new Vector2(AnimatedSprite.Width, AnimatedSprite.Height);
+        Vector2 center = size / 2f - AnimatedSprite.Origin * AnimatedSprite.Scale;
+        float radius = Math.Min(size.X, size.Y) / 2f;
+        Vector2 spread = size / 2f - new Vector2(radius);
+        
+        return new[] { PlaceCircle(center - spread, radius), PlaceCircle(center + spread, radius) };
+    }
+    
+    /// <summary>
+    /// Posiciona um círculo em relação ao pivô, espelhando como o Sprite espelha o desenho.
+    /// </summary>
+    private Circle PlaceCircle(Vector2 fromPivot, float radius)
+    {
+        if (!FacingRight) fromPivot.X = -fromPivot.X;
+        return new Circle(PixelPosition + fromPivot, radius);
     }
     
     // Métodos de ação

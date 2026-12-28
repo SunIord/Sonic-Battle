@@ -1,11 +1,13 @@
 namespace SonicBattleGame.Combat;
 
 /// <summary>
-/// Um golpe: qual animação tocar e como ele se encadeia no próximo do combo.
-/// Frames, tempos e pivôs ficam no JSON do personagem; movimentação especial fica no Moveset.
+/// Um golpe: seu nome, qual animação tocar e como ele se encadeia no próximo do combo.
+/// Frames, tempos, pivôs e hitboxes ficam no JSON do personagem; movimentação especial fica no Moveset.
 /// </summary>
 public class Move
 {
+    public string Name { get; }
+    
     public string Animation { get; }
     
     /// <summary>
@@ -19,8 +21,9 @@ public class Move
     /// </summary>
     public int ChainFrame { get; }
     
-    public Move(string animation, Move next = null, int chainFrame = int.MaxValue)
+    public Move(string name, string animation, Move next = null, int chainFrame = int.MaxValue)
     {
+        Name = name;
         Animation = animation;
         Next = next;
         ChainFrame = chainFrame;

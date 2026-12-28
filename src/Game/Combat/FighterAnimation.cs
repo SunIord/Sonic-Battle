@@ -28,11 +28,19 @@ public class FighterAnimations : IDisposable
         public int y { get; set; }
     }
     
+    private class CircleJson
+    {
+        public float x { get; set; }
+        public float y { get; set; }
+        public float radius { get; set; }
+    }
+    
     // Classes para o JSON unificado - COM OS NOMES CORRETOS (snake_case)
     private class FighterDataJson
     {
         public Dictionary<string, AnimationInfo> animations { get; set; }
         public Dictionary<string, FrameOffset> frame_offsets { get; set; }
+        public Dictionary<string, List<CircleJson>> hurtboxes { get; set; } // Opcional: por frame
     }
     
     private class AnimationInfo
@@ -41,6 +49,7 @@ public class FighterAnimations : IDisposable
         public float frame_duration_ms { get; set; }
         public List<float> frame_durations_ms { get; set; } // Opcional: um valor por frame
         public bool loop { get; set; }
+        public Dictionary<string, List<CircleJson>> hitboxes { get; set; } // Opcional: só os frames que acertam
     }
     
     public FighterAnimations(string characterName, GraphicsDevice graphicsDevice)
@@ -137,6 +146,15 @@ public class FighterAnimations : IDisposable
                 continue;
             }
             
+            if (animInfo.hitboxes != null)
+            {
+                foreach (string frameName in animInfo.hitboxes.Keys)
+                {
+                    if (!animInfo.frame_names.Contains(frameName))
+                        Console.WriteLine($"AVISO: Hitboxes de '{animName}' citam um frame que não está na animação: {frameName}");
+                }
+            }
+            
             List<TextureRegion> frames = new List<TextureRegion>();
             List<TimeSpan> frameDurations = new List<TimeSpan>();
             
@@ -171,7 +189,11 @@ public class FighterAnimations : IDisposable
                         origin = new Vector2(rect.Width / 2, rect.Height / 2);
                     }
                     
-                    frames.Add(new TextureRegion(rect, origin, foundName));
+                    frames.Add(new TextureRegion(rect, origin, foundName)
+                    {
+                        Hurtboxes = GetCircles(fighterData.hurtboxes, frameName),
+                        Hitboxes = GetCircles(animInfo.hitboxes, frameName)
+                    });
                     
                     if (hasFrameDurations)
                         frameDurations.Add(TimeSpan.FromMilliseconds(animInfo.frame_durations_ms[i]));
@@ -193,6 +215,24 @@ public class FighterAnimations : IDisposable
                 Console.WriteLine($"Animação '{animName}' carregada com {frames.Count} frames (usando JSON)");
             }
         }
+    }
+    
+    private static List<Circle> GetCircles(Dictionary<string, List<CircleJson>> circlesByFrame, string frameName)
+    {
+        if (circlesByFrame == null || !circlesByFrame.TryGetValue(frameName, out List<CircleJson> entries) || entries == null)
+            return null;
+        
+        var circles = new List<Circle>();
+        
+        foreach (CircleJson entry in entries)
+        {
+            if (entry != null && entry.radius > 0)
+                circles.Add(new Circle(new Vector2(entry.x, entry.y), entry.radius));
+            else
+                Console.WriteLine($"AVISO: Círculo de colisão ignorado em '{frameName}': raio inválido");
+        }
+        
+        return circles.Count > 0 ? circles : null;
     }
     
     private void LoadAnimationsFromXml(string basePath)

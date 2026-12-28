@@ -45,6 +45,7 @@ public class FighterController
         _fighter.StopMoving(deltaTime);
         _fighter.StandUp();
         _fighter.IsAttackOHeld = false;
+        _fighter.IsCrouchHeld = false;
     }
     
     public void Update(float deltaTime)
@@ -77,7 +78,8 @@ public class FighterController
         _jumpWasPressed = jumpPressed;
         
         // Agachar (enquanto a tecla estiver segurada)
-        if (keyboard.IsKeyDown(_crouchKey))
+        _fighter.IsCrouchHeld = keyboard.IsKeyDown(_crouchKey);
+        if (_fighter.IsCrouchHeld)
         {
             _fighter.Crouch();
         }

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- n = nome do sprite; x, y, w, h = região na textura, em pixels -->
-<TextureAtlas imagePath="sonic-frames.png" width="462" height="618">
+<TextureAtlas imagePath="sonic-frames.png" width="462" height="1774">
     <sprite n="idle_sonic1.png" x="0" y="0" w="44" h="64"/>
     <sprite n="idle_sonic2.png" x="46" y="0" w="44" h="68"/>
     <sprite n="idle_sonic3.png" x="92" y="0" w="48" h="70"/>
@@ -64,4 +64,104 @@
     <sprite n="roll-sonic2.png" x="50" y="276" w="44" h="44"/>
     <sprite n="roll-sonic3.png" x="96" y="276" w="48" h="48"/>
     <sprite n="roll-sonic4.png" x="146" y="276" w="52" h="52"/>
+    <sprite n="attack_punch-sonic1.png" x="0" y="620" w="48" h="66"/>
+    <sprite n="attack_punch-sonic2.png" x="50" y="620" w="48" h="64"/>
+    <sprite n="attack_punch-sonic3.png" x="100" y="620" w="78" h="66"/>
+    <sprite n="attack_punch-sonic4.png" x="180" y="620" w="74" h="66"/>
+    <sprite n="attack_punch-sonic5.png" x="256" y="620" w="56" h="64"/>
+    <sprite n="attack_punch-sonic6.png" x="314" y="620" w="42" h="64"/>
+    <sprite n="attack_kick-sonic1.png" x="358" y="620" w="44" h="66"/>
+    <sprite n="attack_kick-sonic2.png" x="404" y="620" w="52" h="66"/>
+    <sprite n="attack_kick-sonic3.png" x="0" y="688" w="78" h="66"/>
+    <sprite n="attack_kick-sonic4.png" x="80" y="688" w="74" h="66"/>
+    <sprite n="attack_kick-sonic5.png" x="156" y="688" w="56" h="64"/>
+    <sprite n="attack_kick-sonic6.png" x="214" y="688" w="52" h="64"/>
+    <sprite n="attack_top_kick-sonic1.png" x="268" y="688" w="64" h="68"/>
+    <sprite n="attack_top_kick-sonic2.png" x="334" y="688" w="68" h="70"/>
+    <sprite n="attack_top_kick-sonic3.png" x="0" y="760" w="70" h="68"/>
+    <sprite n="attack_top_kick-sonic4.png" x="72" y="760" w="66" h="60"/>
+    <sprite n="attack_top_kick-sonic5.png" x="140" y="760" w="68" h="52"/>
+    <sprite n="attack_top_kick-sonic6.png" x="210" y="760" w="58" h="60"/>
+    <sprite n="attack_top_kick-sonic7.png" x="270" y="760" w="56" h="60"/>
+    <sprite n="attack_top_kick-sonic8.png" x="328" y="760" w="48" h="60"/>
+    <sprite n="attack_flare-sonic1.png" x="378" y="760" w="50" h="68"/>
+    <sprite n="attack_flare-sonic2.png" x="0" y="830" w="54" h="62"/>
+    <sprite n="attack_flare-sonic3.png" x="56" y="830" w="58" h="80"/>
+    <sprite n="attack_flare-sonic4.png" x="116" y="830" w="62" h="70"/>
+    <sprite n="attack_flare-sonic5.png" x="180" y="830" w="78" h="64"/>
+    <sprite n="attack_flare-sonic6.png" x="260" y="830" w="68" h="62"/>
+    <sprite n="attack_flare-sonic7.png" x="330" y="830" w="62" h="74"/>
+    <sprite n="attack_flare-sonic8.png" x="394" y="830" w="64" h="66"/>
+    <sprite n="attack_flare-sonic9.png" x="0" y="912" w="78" h="64"/>
+    <sprite n="attack_flare-sonic10.png" x="80" y="912" w="74" h="80"/>
+    <sprite n="attack_flare-sonic11.png" x="156" y="912" w="42" h="86"/>
+    <sprite n="attack_flare-sonic12.png" x="200" y="912" w="42" h="84"/>
+    <sprite n="attack_flare-sonic13.png" x="244" y="912" w="78" h="78"/>
+    <sprite n="attack_flare-sonic14.png" x="324" y="912" w="68" h="62"/>
+    <sprite n="attack_flare-sonic15.png" x="394" y="912" w="60" h="74"/>
+    <sprite n="attack_flare-sonic16.png" x="0" y="1000" w="50" h="66"/>
+    <sprite n="attack_updraft-sonic1.png" x="52" y="1000" w="56" h="58"/>
+    <sprite n="attack_updraft-sonic2.png" x="110" y="1000" w="72" h="70"/>
+    <sprite n="attack_updraft-sonic3.png" x="184" y="1000" w="78" h="78"/>
+    <sprite n="attack_updraft-sonic4.png" x="264" y="1000" w="88" h="76"/>
+    <sprite n="attack_updraft-sonic5.png" x="354" y="1000" w="96" h="74"/>
+    <sprite n="attack_updraft-sonic6.png" x="0" y="1080" w="80" h="70"/>
+    <sprite n="attack_updraft-sonic7.png" x="82" y="1080" w="68" h="62"/>
+    <sprite n="attack_updraft-sonic8.png" x="152" y="1080" w="58" h="74"/>
+    <sprite n="attack_updraft-sonic9.png" x="212" y="1080" w="46" h="66"/>
+    <sprite n="attack_windmill-sonic1.png" x="260" y="1080" w="56" h="66"/>
+    <sprite n="attack_windmill-sonic2.png" x="318" y="1080" w="66" h="58"/>
+    <sprite n="attack_windmill-sonic3.png" x="386" y="1080" w="72" h="58"/>
+    <sprite n="attack_windmill-sonic4.png" x="0" y="1156" w="80" h="58"/>
+    <sprite n="attack_windmill-sonic5.png" x="82" y="1156" w="96" h="58"/>
+    <sprite n="attack_windmill-sonic6.png" x="180" y="1156" w="74" h="66"/>
+    <sprite n="attack_windmill-sonic7.png" x="256" y="1156" w="82" h="66"/>
+    <sprite n="attack_windmill-sonic8.png" x="340" y="1156" w="62" h="60"/>
+    <sprite n="attack_windmill-sonic9.png" x="404" y="1156" w="46" h="64"/>
+    <sprite n="attack_windmill-sonic10.png" x="0" y="1224" w="46" h="66"/>
+    <sprite n="attack_rocket-sonic1.png" x="48" y="1224" w="44" h="62"/>
+    <sprite n="attack_rocket-sonic2.png" x="94" y="1224" w="46" h="60"/>
+    <sprite n="attack_rocket-sonic3.png" x="142" y="1224" w="74" h="82"/>
+    <sprite n="attack_rocket-sonic4.png" x="218" y="1224" w="78" h="84"/>
+    <sprite n="attack_rocket-sonic5.png" x="298" y="1224" w="70" h="76"/>
+    <sprite n="attack_rocket-sonic6.png" x="370" y="1224" w="62" h="72"/>
+    <sprite n="attack_rocket-sonic7.png" x="0" y="1310" w="64" h="70"/>
+    <sprite n="attack_eagle-sonic1.png" x="66" y="1310" w="64" h="46"/>
+    <sprite n="attack_eagle-sonic2.png" x="132" y="1310" w="60" h="46"/>
+    <sprite n="attack_eagle-sonic3.png" x="194" y="1310" w="46" h="68"/>
+    <sprite n="attack_eagle-sonic4.png" x="242" y="1310" w="80" h="66"/>
+    <sprite n="attack_eagle-sonic5.png" x="324" y="1310" w="74" h="76"/>
+    <sprite n="attack_eagle-sonic6.png" x="0" y="1388" w="72" h="66"/>
+    <sprite n="attack_eagle-sonic7.png" x="74" y="1388" w="68" h="64"/>
+    <sprite n="attack_eagle-sonic8.png" x="144" y="1388" w="60" h="58"/>
+    <sprite n="attack_eagle-sonic9.png" x="206" y="1388" w="60" h="70"/>
+    <sprite n="hurt-sonic1.png" x="268" y="1388" w="68" h="68"/>
+    <sprite n="hurt-sonic2.png" x="338" y="1388" w="62" h="64"/>
+    <sprite n="hurt-sonic3.png" x="402" y="1388" w="50" h="64"/>
+    <sprite n="ko_fall-sonic1.png" x="0" y="1460" w="66" h="68"/>
+    <sprite n="ko_fall-sonic2.png" x="68" y="1460" w="72" h="54"/>
+    <sprite n="ko_fall-sonic3.png" x="142" y="1460" w="70" h="56"/>
+    <sprite n="defeated-sonic1.png" x="214" y="1460" w="68" h="52"/>
+    <sprite n="defeated-sonic2.png" x="284" y="1460" w="72" h="52"/>
+    <sprite n="defeated-sonic3.png" x="358" y="1460" w="76" h="48"/>
+    <sprite n="defeated-sonic4.png" x="0" y="1530" w="72" h="42"/>
+    <sprite n="defeated-sonic5.png" x="74" y="1530" w="66" h="62"/>
+    <sprite n="defeated-sonic6.png" x="142" y="1530" w="70" h="44"/>
+    <sprite n="victory-sonic1.png" x="214" y="1530" w="56" h="72"/>
+    <sprite n="victory-sonic2.png" x="272" y="1530" w="42" h="78"/>
+    <sprite n="victory-sonic3.png" x="316" y="1530" w="50" h="80"/>
+    <sprite n="victory-sonic4.png" x="368" y="1530" w="54" h="80"/>
+    <sprite n="victory-sonic5.png" x="0" y="1612" w="44" h="82"/>
+    <sprite n="victory-sonic6.png" x="46" y="1612" w="60" h="82"/>
+    <sprite n="victory-sonic7.png" x="108" y="1612" w="58" h="76"/>
+    <sprite n="victory-sonic8.png" x="168" y="1612" w="44" h="72"/>
+    <sprite n="victory-sonic9.png" x="214" y="1612" w="56" h="68"/>
+    <sprite n="victory-sonic10.png" x="272" y="1612" w="58" h="66"/>
+    <sprite n="victory-sonic11.png" x="332" y="1612" w="44" h="70"/>
+    <sprite n="victory-sonic12.png" x="378" y="1612" w="48" h="70"/>
+    <sprite n="victory-sonic13.png" x="0" y="1696" w="60" h="74"/>
+    <sprite n="victory-sonic14.png" x="62" y="1696" w="60" h="78"/>
+    <sprite n="victory-sonic15.png" x="124" y="1696" w="60" h="72"/>
+    <sprite n="victory-sonic16.png" x="186" y="1696" w="58" h="70"/>
+    <sprite n="victory-sonic17.png" x="246" y="1696" w="56" h="70"/>
 </TextureAtlas>

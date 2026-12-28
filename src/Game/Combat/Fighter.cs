@@ -64,8 +64,9 @@ public class Fighter : IDisposable
     public AttackExecution CurrentAttack { get; private set; }
     /// <summary>Golpe em andamento, ou null fora de um ataque.</summary>
     public Move CurrentMove => CurrentAttack?.Move;
-    /// <summary>A tecla O está pressionada agora. Para o Moveset, em golpes que dependem de segurar ou soltar.</summary>
+    /// <summary>Teclas pressionadas agora. Para o Moveset, em golpes que dependem de segurar ou soltar.</summary>
     public bool IsAttackOHeld { get; set; }
+    public bool IsCrouchHeld { get; set; }
     private Moveset _moveset;
     private bool _comboQueued = false;
     

@@ -207,6 +207,249 @@
         "roll-sonic3": [{ "x": 10, "y": 22, "radius": 24 }, { "x": 38, "y": 22, "radius": 24 }],
         "roll-sonic4": [{ "x": 12, "y": 24, "radius": 24 }, { "x": 40, "y": 24, "radius": 24 }]
       }
+    },
+    
+    "attack_punch": {
+      "frame_names": [
+        "attack_punch-sonic1",
+        "attack_punch-sonic2",
+        "attack_punch-sonic3",
+        "attack_punch-sonic4",
+        "attack_punch-sonic5",
+        "attack_punch-sonic6"
+      ],
+      "frame_durations_ms": [40, 40, 50, 70, 60, 60],
+      "loop": false,
+      "hitboxes": {
+        "attack_punch-sonic3": [{ "x": 68, "y": 32, "radius": 10 }, { "x": 54, "y": 34, "radius": 8 }],
+        "attack_punch-sonic4": [{ "x": 62, "y": 32, "radius": 10 }, { "x": 50, "y": 34, "radius": 8 }]
+      }
+    },
+    
+    "attack_kick": {
+      "frame_names": [
+        "attack_kick-sonic1",
+        "attack_kick-sonic2",
+        "attack_kick-sonic3",
+        "attack_kick-sonic4",
+        "attack_kick-sonic5",
+        "attack_kick-sonic6"
+      ],
+      "frame_durations_ms": [50, 50, 60, 80, 60, 70],
+      "loop": false,
+      "hitboxes": {
+        "attack_kick-sonic3": [{ "x": 68, "y": 28, "radius": 11 }, { "x": 54, "y": 38, "radius": 9 }],
+        "attack_kick-sonic4": [{ "x": 66, "y": 28, "radius": 11 }, { "x": 50, "y": 38, "radius": 9 }]
+      }
+    },
+    
+    "attack_top_kick": {
+      "frame_names": [
+        "attack_top_kick-sonic1",
+        "attack_top_kick-sonic2",
+        "attack_top_kick-sonic3",
+        "attack_top_kick-sonic4",
+        "attack_top_kick-sonic5",
+        "attack_top_kick-sonic6",
+        "attack_top_kick-sonic7",
+        "attack_top_kick-sonic8"
+      ],
+      "frame_durations_ms": [50, 50, 60, 70, 70, 90, 100, 110],
+      "loop": false,
+      "hitboxes": {
+        "attack_top_kick-sonic3": [{ "x": 54, "y": 18, "radius": 12 }, { "x": 60, "y": 48, "radius": 12 }, { "x": 40, "y": 36, "radius": 8 }],
+        "attack_top_kick-sonic4": [{ "x": 56, "y": 20, "radius": 12 }, { "x": 42, "y": 34, "radius": 9 }],
+        "attack_top_kick-sonic5": [{ "x": 62, "y": 30, "radius": 11 }, { "x": 46, "y": 36, "radius": 9 }]
+      }
+    },
+    
+    "attack_flare": {
+      "frame_names": [
+        "attack_flare-sonic1",
+        "attack_flare-sonic2",
+        "attack_flare-sonic3",
+        "attack_flare-sonic4",
+        "attack_flare-sonic5",
+        "attack_flare-sonic6",
+        "attack_flare-sonic7",
+        "attack_flare-sonic8",
+        "attack_flare-sonic9",
+        "attack_flare-sonic10",
+        "attack_flare-sonic11",
+        "attack_flare-sonic12",
+        "attack_flare-sonic13",
+        "attack_flare-sonic14",
+        "attack_flare-sonic15",
+        "attack_flare-sonic16"
+      ],
+      "frame_durations_ms": [50, 50, 50, 50, 70, 60, 50, 50, 50, 50, 60, 70, 60, 60, 60, 60],
+      "loop": false,
+      "hitboxes": {
+        "attack_flare-sonic4": [{ "x": 48, "y": 8, "radius": 10 }, { "x": 54, "y": 26, "radius": 11 }],
+        "attack_flare-sonic5": [{ "x": 68, "y": 14, "radius": 10 }, { "x": 68, "y": 30, "radius": 12 }, { "x": 50, "y": 38, "radius": 9 }],
+        "attack_flare-sonic6": [{ "x": 60, "y": 38, "radius": 12 }, { "x": 46, "y": 40, "radius": 9 }],
+        "attack_flare-sonic7": [{ "x": 54, "y": 54, "radius": 10 }],
+        "attack_flare-sonic10": [{ "x": 36, "y": 8, "radius": 10 }, { "x": 12, "y": 24, "radius": 10 }],
+        "attack_flare-sonic11": [{ "x": 12, "y": 12, "radius": 10 }, { "x": 32, "y": 18, "radius": 11 }],
+        "attack_flare-sonic12": [{ "x": 12, "y": 12, "radius": 10 }, { "x": 32, "y": 20, "radius": 11 }]
+      }
+    },
+    
+    "attack_updraft": {
+      "frame_names": [
+        "attack_updraft-sonic1",
+        "attack_updraft-sonic2",
+        "attack_updraft-sonic3",
+        "attack_updraft-sonic4",
+        "attack_updraft-sonic5",
+        "attack_updraft-sonic6",
+        "attack_updraft-sonic7",
+        "attack_updraft-sonic8",
+        "attack_updraft-sonic9"
+      ],
+      "frame_durations_ms": [90, 60, 50, 50, 50, 60, 70, 80, 90],
+      "loop": false,
+      "hitboxes": {
+        "attack_updraft-sonic2": [{ "x": 60, "y": 36, "radius": 11 }],
+        "attack_updraft-sonic3": [{ "x": 68, "y": 24, "radius": 12 }, { "x": 74, "y": 50, "radius": 11 }, { "x": 48, "y": 8, "radius": 12 }],
+        "attack_updraft-sonic4": [{ "x": 72, "y": 22, "radius": 14 }, { "x": 42, "y": 8, "radius": 12 }, { "x": 78, "y": 48, "radius": 11 }, { "x": 14, "y": 20, "radius": 12 }],
+        "attack_updraft-sonic5": [{ "x": 38, "y": 10, "radius": 12 }, { "x": 56, "y": 18, "radius": 11 }, { "x": 16, "y": 22, "radius": 10 }]
+      }
+    },
+    
+    "attack_windmill": {
+      "frame_names": [
+        "attack_windmill-sonic1",
+        "attack_windmill-sonic2",
+        "attack_windmill-sonic3",
+        "attack_windmill-sonic4",
+        "attack_windmill-sonic5",
+        "attack_windmill-sonic6",
+        "attack_windmill-sonic7",
+        "attack_windmill-sonic8",
+        "attack_windmill-sonic9",
+        "attack_windmill-sonic10"
+      ],
+      "frame_durations_ms": [40, 40, 50, 50, 60, 50, 50, 60, 60, 60],
+      "loop": false,
+      "hitboxes": {
+        "attack_windmill-sonic3": [{ "x": 12, "y": 34, "radius": 12 }, { "x": 34, "y": 42, "radius": 12 }],
+        "attack_windmill-sonic4": [{ "x": 14, "y": 38, "radius": 12 }, { "x": 42, "y": 44, "radius": 12 }, { "x": 68, "y": 42, "radius": 13 }],
+        "attack_windmill-sonic5": [{ "x": 16, "y": 40, "radius": 12 }, { "x": 48, "y": 44, "radius": 12 }, { "x": 82, "y": 38, "radius": 13 }],
+        "attack_windmill-sonic6": [{ "x": 42, "y": 46, "radius": 12 }, { "x": 64, "y": 38, "radius": 13 }]
+      }
+    },
+    
+    "attack_rocket": {
+      "frame_names": [
+        "attack_rocket-sonic1",
+        "attack_rocket-sonic2",
+        "attack_rocket-sonic3",
+        "attack_rocket-sonic4",
+        "attack_rocket-sonic5",
+        "attack_rocket-sonic6",
+        "attack_rocket-sonic7"
+      ],
+      "frame_durations_ms": [40, 40, 60, 80, 70, 60, 60],
+      "loop": false,
+      "hitboxes": {
+        "attack_rocket-sonic3": [{ "x": 56, "y": 68, "radius": 11 }, { "x": 42, "y": 54, "radius": 10 }],
+        "attack_rocket-sonic4": [{ "x": 54, "y": 66, "radius": 11 }, { "x": 40, "y": 50, "radius": 10 }],
+        "attack_rocket-sonic5": [{ "x": 52, "y": 64, "radius": 11 }, { "x": 40, "y": 50, "radius": 9 }]
+      }
+    },
+    
+    "attack_eagle": {
+      "frame_names": [
+        "attack_eagle-sonic1",
+        "attack_eagle-sonic2",
+        "attack_eagle-sonic3",
+        "attack_eagle-sonic4",
+        "attack_eagle-sonic5",
+        "attack_eagle-sonic6",
+        "attack_eagle-sonic7",
+        "attack_eagle-sonic8",
+        "attack_eagle-sonic9"
+      ],
+      "frame_durations_ms": [40, 40, 40, 50, 70, 60, 50, 50, 60],
+      "loop": false,
+      "hitboxes": {
+        "attack_eagle-sonic4": [{ "x": 62, "y": 16, "radius": 12 }, { "x": 44, "y": 8, "radius": 12 }],
+        "attack_eagle-sonic5": [{ "x": 62, "y": 20, "radius": 13 }, { "x": 66, "y": 44, "radius": 13 }, { "x": 56, "y": 64, "radius": 11 }],
+        "attack_eagle-sonic6": [{ "x": 50, "y": 48, "radius": 11 }, { "x": 66, "y": 32, "radius": 12 }],
+        "attack_eagle-sonic7": [{ "x": 50, "y": 46, "radius": 10 }]
+      }
+    },
+    
+    "hurt": {
+      "frame_names": [
+        "hurt-sonic1",
+        "hurt-sonic2",
+        "hurt-sonic3"
+      ],
+      "frame_durations_ms": [70, 90, 140],
+      "loop": false
+    },
+    
+    "ko_fall": {
+      "frame_names": [
+        "hurt-sonic1",
+        "hurt-sonic2",
+        "ko_fall-sonic1",
+        "ko_fall-sonic2",
+        "ko_fall-sonic3"
+      ],
+      "frame_durations_ms": [60, 70, 80, 80, 80],
+      "loop": false
+    },
+    
+    "defeated": {
+      "frame_names": [
+        "defeated-sonic1",
+        "defeated-sonic2",
+        "defeated-sonic3",
+        "defeated-sonic4",
+        "defeated-sonic5",
+        "defeated-sonic6"
+      ],
+      "frame_durations_ms": [70, 80, 90, 100, 110, 120],
+      "loop": false
+    },
+    
+    "victory": {
+      "frame_names": [
+        "victory-sonic1",
+        "victory-sonic2",
+        "victory-sonic3",
+        "victory-sonic4",
+        "victory-sonic5",
+        "victory-sonic6",
+        "victory-sonic7",
+        "victory-sonic8",
+        "victory-sonic9",
+        "victory-sonic10",
+        "victory-sonic9",
+        "victory-sonic11",
+        "victory-sonic12",
+        "victory-sonic13",
+        "victory-sonic14",
+        "victory-sonic15",
+        "victory-sonic16",
+        "victory-sonic17"
+      ],
+      "frame_durations_ms": [67, 67, 67, 67, 67, 67, 67, 67, 67, 133, 67, 50, 50, 67, 133, 67, 67, 67],
+      "loop": false
+    },
+    
+    "spin_rev": {
+      "frame_names": [
+        "spin-full-sonic1",
+        "spin-full-sonic2",
+        "spin-full-sonic3",
+        "spin-full-sonic4"
+      ],
+      "frame_durations_ms": [33, 33, 33, 33],
+      "loop": false
     }
   },
   
@@ -283,7 +526,119 @@
     "roll-sonic1": { "x": 24, "y": 12 },
     "roll-sonic2": { "x": 22, "y": 10 },
     "roll-sonic3": { "x": 24, "y": 12 },
-    "roll-sonic4": { "x": 26, "y": 14 }
+    "roll-sonic4": { "x": 26, "y": 14 },
+    
+    "attack_punch-sonic1": { "x": 22, "y": 32 },
+    "attack_punch-sonic2": { "x": 26, "y": 30 },
+    "attack_punch-sonic3": { "x": 26, "y": 32 },
+    "attack_punch-sonic4": { "x": 26, "y": 32 },
+    "attack_punch-sonic5": { "x": 22, "y": 30 },
+    "attack_punch-sonic6": { "x": 20, "y": 30 },
+    
+    "attack_kick-sonic1": { "x": 21, "y": 32 },
+    "attack_kick-sonic2": { "x": 21, "y": 28 },
+    "attack_kick-sonic3": { "x": 32, "y": 32 },
+    "attack_kick-sonic4": { "x": 30, "y": 32 },
+    "attack_kick-sonic5": { "x": 22, "y": 30 },
+    "attack_kick-sonic6": { "x": 22, "y": 30 },
+    
+    "attack_top_kick-sonic1": { "x": 23, "y": 34 },
+    "attack_top_kick-sonic2": { "x": 23, "y": 34 },
+    "attack_top_kick-sonic3": { "x": 26, "y": 30 },
+    "attack_top_kick-sonic4": { "x": 26, "y": 28 },
+    "attack_top_kick-sonic5": { "x": 28, "y": 24 },
+    "attack_top_kick-sonic6": { "x": 31, "y": 26 },
+    "attack_top_kick-sonic7": { "x": 32, "y": 26 },
+    "attack_top_kick-sonic8": { "x": 25, "y": 26 },
+    
+    "attack_flare-sonic1": { "x": 24, "y": 36 },
+    "attack_flare-sonic2": { "x": 31, "y": 28 },
+    "attack_flare-sonic3": { "x": 33, "y": 44 },
+    "attack_flare-sonic4": { "x": 23, "y": 34 },
+    "attack_flare-sonic5": { "x": 25, "y": 28 },
+    "attack_flare-sonic6": { "x": 22, "y": 28 },
+    "attack_flare-sonic7": { "x": 36, "y": 40 },
+    "attack_flare-sonic8": { "x": 36, "y": 32 },
+    "attack_flare-sonic9": { "x": 46, "y": 30 },
+    "attack_flare-sonic10": { "x": 40, "y": 46 },
+    "attack_flare-sonic11": { "x": 6, "y": 52 },
+    "attack_flare-sonic12": { "x": 4, "y": 50 },
+    "attack_flare-sonic13": { "x": 41, "y": 44 },
+    "attack_flare-sonic14": { "x": 34, "y": 32 },
+    "attack_flare-sonic15": { "x": 29, "y": 40 },
+    "attack_flare-sonic16": { "x": 21, "y": 32 },
+    
+    "attack_updraft-sonic1": { "x": 25, "y": 24 },
+    "attack_updraft-sonic2": { "x": 28, "y": 34 },
+    "attack_updraft-sonic3": { "x": 26, "y": 48 },
+    "attack_updraft-sonic4": { "x": 32, "y": 50 },
+    "attack_updraft-sonic5": { "x": 50, "y": 50 },
+    "attack_updraft-sonic6": { "x": 48, "y": 46 },
+    "attack_updraft-sonic7": { "x": 34, "y": 36 },
+    "attack_updraft-sonic8": { "x": 29, "y": 40 },
+    "attack_updraft-sonic9": { "x": 21, "y": 32 },
+    
+    "attack_windmill-sonic1": { "x": 30, "y": 32 },
+    "attack_windmill-sonic2": { "x": 38, "y": 30 },
+    "attack_windmill-sonic3": { "x": 48, "y": 30 },
+    "attack_windmill-sonic4": { "x": 42, "y": 30 },
+    "attack_windmill-sonic5": { "x": 45, "y": 30 },
+    "attack_windmill-sonic6": { "x": 24, "y": 32 },
+    "attack_windmill-sonic7": { "x": 36, "y": 32 },
+    "attack_windmill-sonic8": { "x": 36, "y": 30 },
+    "attack_windmill-sonic9": { "x": 23, "y": 30 },
+    "attack_windmill-sonic10": { "x": 20, "y": 32 },
+    
+    "attack_rocket-sonic1": { "x": 21, "y": 32 },
+    "attack_rocket-sonic2": { "x": 22, "y": 32 },
+    "attack_rocket-sonic3": { "x": 26, "y": 34 },
+    "attack_rocket-sonic4": { "x": 24, "y": 34 },
+    "attack_rocket-sonic5": { "x": 24, "y": 34 },
+    "attack_rocket-sonic6": { "x": 25, "y": 36 },
+    "attack_rocket-sonic7": { "x": 24, "y": 36 },
+    
+    "attack_eagle-sonic1": { "x": 32, "y": 20 },
+    "attack_eagle-sonic2": { "x": 28, "y": 22 },
+    "attack_eagle-sonic3": { "x": 22, "y": 42 },
+    "attack_eagle-sonic4": { "x": 28, "y": 40 },
+    "attack_eagle-sonic5": { "x": 28, "y": 46 },
+    "attack_eagle-sonic6": { "x": 28, "y": 34 },
+    "attack_eagle-sonic7": { "x": 26, "y": 32 },
+    "attack_eagle-sonic8": { "x": 26, "y": 32 },
+    "attack_eagle-sonic9": { "x": 32, "y": 34 },
+    
+    "hurt-sonic1": { "x": 31, "y": 34 },
+    "hurt-sonic2": { "x": 25, "y": 30 },
+    "hurt-sonic3": { "x": 21, "y": 30 },
+    
+    "ko_fall-sonic1": { "x": 28, "y": 36 },
+    "ko_fall-sonic2": { "x": 32, "y": 28 },
+    "ko_fall-sonic3": { "x": 32, "y": 30 },
+    
+    "defeated-sonic1": { "x": 32, "y": 12 },
+    "defeated-sonic2": { "x": 34, "y": 10 },
+    "defeated-sonic3": { "x": 34, "y": 8 },
+    "defeated-sonic4": { "x": 32, "y": 4 },
+    "defeated-sonic5": { "x": 30, "y": 22 },
+    "defeated-sonic6": { "x": 32, "y": 4 },
+    
+    "victory-sonic1": { "x": 25, "y": 38 },
+    "victory-sonic2": { "x": 19, "y": 44 },
+    "victory-sonic3": { "x": 19, "y": 48 },
+    "victory-sonic4": { "x": 27, "y": 50 },
+    "victory-sonic5": { "x": 25, "y": 50 },
+    "victory-sonic6": { "x": 33, "y": 50 },
+    "victory-sonic7": { "x": 29, "y": 44 },
+    "victory-sonic8": { "x": 25, "y": 40 },
+    "victory-sonic9": { "x": 33, "y": 34 },
+    "victory-sonic10": { "x": 33, "y": 32 },
+    "victory-sonic11": { "x": 21, "y": 36 },
+    "victory-sonic12": { "x": 19, "y": 38 },
+    "victory-sonic13": { "x": 27, "y": 42 },
+    "victory-sonic14": { "x": 23, "y": 46 },
+    "victory-sonic15": { "x": 23, "y": 40 },
+    "victory-sonic16": { "x": 23, "y": 36 },
+    "victory-sonic17": { "x": 21, "y": 36 }
   },
   
   "hurtboxes": {
@@ -359,6 +714,89 @@
     "roll-sonic1": [{ "x": 24, "y": 22, "radius": 22 }],
     "roll-sonic2": [{ "x": 22, "y": 20, "radius": 22 }],
     "roll-sonic3": [{ "x": 24, "y": 22, "radius": 22 }],
-    "roll-sonic4": [{ "x": 26, "y": 24, "radius": 22 }]
+    "roll-sonic4": [{ "x": 26, "y": 24, "radius": 22 }],
+    
+    "attack_punch-sonic1": [{ "x": 18, "y": 12, "radius": 18 }, { "x": 22, "y": 48, "radius": 17 }],
+    "attack_punch-sonic2": [{ "x": 22, "y": 9, "radius": 18 }, { "x": 26, "y": 46, "radius": 17 }],
+    "attack_punch-sonic3": [{ "x": 36, "y": 11, "radius": 18 }, { "x": 26, "y": 48, "radius": 17 }],
+    "attack_punch-sonic4": [{ "x": 33, "y": 9, "radius": 18 }, { "x": 26, "y": 48, "radius": 17 }],
+    "attack_punch-sonic5": [{ "x": 24, "y": 9, "radius": 18 }, { "x": 22, "y": 46, "radius": 17 }],
+    "attack_punch-sonic6": [{ "x": 21, "y": 8, "radius": 18 }, { "x": 20, "y": 46, "radius": 17 }],
+    
+    "attack_kick-sonic1": [{ "x": 23, "y": 8, "radius": 18 }, { "x": 21, "y": 48, "radius": 17 }],
+    "attack_kick-sonic2": [{ "x": 19, "y": 10, "radius": 18 }, { "x": 21, "y": 44, "radius": 17 }],
+    "attack_kick-sonic3": [{ "x": 33, "y": 12, "radius": 18 }, { "x": 32, "y": 48, "radius": 17 }],
+    "attack_kick-sonic4": [{ "x": 31, "y": 13, "radius": 18 }, { "x": 30, "y": 48, "radius": 17 }],
+    "attack_kick-sonic5": [{ "x": 21, "y": 11, "radius": 18 }, { "x": 22, "y": 46, "radius": 17 }],
+    "attack_kick-sonic6": [{ "x": 23, "y": 8, "radius": 18 }, { "x": 22, "y": 46, "radius": 17 }],
+    
+    "attack_top_kick-sonic1": [{ "x": 20, "y": 13, "radius": 18 }, { "x": 23, "y": 50, "radius": 17 }],
+    "attack_top_kick-sonic2": [{ "x": 23, "y": 9, "radius": 18 }, { "x": 23, "y": 50, "radius": 17 }],
+    "attack_top_kick-sonic3": [{ "x": 21, "y": 15, "radius": 18 }, { "x": 26, "y": 46, "radius": 17 }],
+    "attack_top_kick-sonic4": [{ "x": 22, "y": 10, "radius": 18 }, { "x": 26, "y": 44, "radius": 17 }],
+    "attack_top_kick-sonic5": [{ "x": 25, "y": 11, "radius": 18 }, { "x": 28, "y": 40, "radius": 17 }],
+    "attack_top_kick-sonic6": [{ "x": 34, "y": 9, "radius": 18 }, { "x": 31, "y": 42, "radius": 17 }],
+    "attack_top_kick-sonic7": [{ "x": 39, "y": 9, "radius": 18 }, { "x": 32, "y": 42, "radius": 17 }],
+    "attack_top_kick-sonic8": [{ "x": 30, "y": 8, "radius": 18 }, { "x": 25, "y": 42, "radius": 17 }],
+    
+    "attack_flare-sonic1": [{ "x": 28, "y": 11, "radius": 18 }, { "x": 24, "y": 52, "radius": 17 }],
+    "attack_flare-sonic2": [{ "x": 36, "y": 12, "radius": 18 }, { "x": 24, "y": 24, "radius": 16 }],
+    "attack_flare-sonic3": [{ "x": 27, "y": 34, "radius": 18 }, { "x": 38, "y": 46, "radius": 16 }],
+    "attack_flare-sonic4": [{ "x": 21, "y": 18, "radius": 18 }, { "x": 19, "y": 34, "radius": 16 }],
+    "attack_flare-sonic5": [{ "x": 17, "y": 17, "radius": 18 }, { "x": 41, "y": 34, "radius": 16 }],
+    "attack_flare-sonic6": [{ "x": 17, "y": 14, "radius": 18 }, { "x": 25, "y": 37, "radius": 16 }],
+    "attack_flare-sonic7": [{ "x": 50, "y": 23, "radius": 18 }, { "x": 32, "y": 30, "radius": 16 }],
+    "attack_flare-sonic8": [{ "x": 46, "y": 12, "radius": 18 }, { "x": 39, "y": 31, "radius": 16 }],
+    "attack_flare-sonic9": [{ "x": 63, "y": 18, "radius": 18 }, { "x": 41, "y": 29, "radius": 16 }],
+    "attack_flare-sonic10": [{ "x": 35, "y": 31, "radius": 18 }, { "x": 59, "y": 44, "radius": 16 }],
+    "attack_flare-sonic11": [{ "x": 10, "y": 37, "radius": 18 }, { "x": 25, "y": 56, "radius": 16 }],
+    "attack_flare-sonic12": [{ "x": 9, "y": 37, "radius": 18 }, { "x": 23, "y": 56, "radius": 16 }],
+    "attack_flare-sonic13": [{ "x": 37, "y": 28, "radius": 18 }, { "x": 61, "y": 36, "radius": 16 }],
+    "attack_flare-sonic14": [{ "x": 54, "y": 18, "radius": 18 }, { "x": 34, "y": 48, "radius": 17 }],
+    "attack_flare-sonic15": [{ "x": 35, "y": 19, "radius": 18 }, { "x": 29, "y": 56, "radius": 17 }],
+    "attack_flare-sonic16": [{ "x": 23, "y": 8, "radius": 18 }, { "x": 21, "y": 48, "radius": 17 }],
+    
+    "attack_updraft-sonic1": [{ "x": 34, "y": 11, "radius": 18 }, { "x": 25, "y": 40, "radius": 17 }],
+    "attack_updraft-sonic2": [{ "x": 16, "y": 17, "radius": 18 }, { "x": 28, "y": 50, "radius": 17 }],
+    "attack_updraft-sonic3": [{ "x": 55, "y": 30, "radius": 18 }, { "x": 21, "y": 54, "radius": 16 }],
+    "attack_updraft-sonic4": [{ "x": 39, "y": 28, "radius": 18 }, { "x": 21, "y": 57, "radius": 16 }],
+    "attack_updraft-sonic5": [{ "x": 37, "y": 33, "radius": 18 }, { "x": 61, "y": 55, "radius": 16 }],
+    "attack_updraft-sonic6": [{ "x": 64, "y": 48, "radius": 18 }, { "x": 39, "y": 40, "radius": 16 }],
+    "attack_updraft-sonic7": [{ "x": 54, "y": 18, "radius": 18 }, { "x": 34, "y": 52, "radius": 17 }],
+    "attack_updraft-sonic8": [{ "x": 35, "y": 19, "radius": 18 }, { "x": 29, "y": 56, "radius": 17 }],
+    "attack_updraft-sonic9": [{ "x": 23, "y": 8, "radius": 18 }, { "x": 21, "y": 48, "radius": 17 }],
+    
+    "attack_windmill-sonic1": [{ "x": 31, "y": 13, "radius": 18 }, { "x": 30, "y": 48, "radius": 17 }],
+    "attack_windmill-sonic2": [{ "x": 41, "y": 10, "radius": 18 }, { "x": 38, "y": 46, "radius": 17 }],
+    "attack_windmill-sonic3": [{ "x": 50, "y": 10, "radius": 18 }, { "x": 48, "y": 46, "radius": 17 }],
+    "attack_windmill-sonic4": [{ "x": 44, "y": 10, "radius": 18 }, { "x": 42, "y": 46, "radius": 17 }],
+    "attack_windmill-sonic5": [{ "x": 44, "y": 10, "radius": 18 }, { "x": 45, "y": 46, "radius": 17 }],
+    "attack_windmill-sonic6": [{ "x": 22, "y": 14, "radius": 18 }, { "x": 24, "y": 48, "radius": 17 }],
+    "attack_windmill-sonic7": [{ "x": 36, "y": 14, "radius": 18 }, { "x": 36, "y": 48, "radius": 17 }],
+    "attack_windmill-sonic8": [{ "x": 39, "y": 10, "radius": 18 }, { "x": 36, "y": 46, "radius": 17 }],
+    "attack_windmill-sonic9": [{ "x": 19, "y": 7, "radius": 18 }, { "x": 23, "y": 46, "radius": 17 }],
+    "attack_windmill-sonic10": [{ "x": 18, "y": 10, "radius": 18 }, { "x": 20, "y": 48, "radius": 17 }],
+    
+    "attack_rocket-sonic1": [{ "x": 20, "y": 10, "radius": 18 }, { "x": 21, "y": 44, "radius": 17 }],
+    "attack_rocket-sonic2": [{ "x": 21, "y": 8, "radius": 18 }, { "x": 22, "y": 44, "radius": 17 }],
+    "attack_rocket-sonic3": [{ "x": 22, "y": 14, "radius": 18 }, { "x": 39, "y": 48, "radius": 16 }],
+    "attack_rocket-sonic4": [{ "x": 24, "y": 11, "radius": 18 }, { "x": 39, "y": 48, "radius": 16 }],
+    "attack_rocket-sonic5": [{ "x": 23, "y": 11, "radius": 18 }, { "x": 31, "y": 40, "radius": 16 }],
+    "attack_rocket-sonic6": [{ "x": 26, "y": 11, "radius": 18 }, { "x": 25, "y": 48, "radius": 17 }],
+    "attack_rocket-sonic7": [{ "x": 27, "y": 12, "radius": 18 }, { "x": 24, "y": 48, "radius": 17 }],
+    
+    "attack_eagle-sonic1": [{ "x": 30, "y": 27, "radius": 18 }, { "x": 48, "y": 26, "radius": 16 }],
+    "attack_eagle-sonic2": [{ "x": 26, "y": 28, "radius": 18 }, { "x": 44, "y": 33, "radius": 16 }],
+    "attack_eagle-sonic3": [{ "x": 18, "y": 32, "radius": 18 }, { "x": 18, "y": 52, "radius": 16 }],
+    "attack_eagle-sonic4": [{ "x": 40, "y": 29, "radius": 18 }, { "x": 15, "y": 34, "radius": 16 }],
+    "attack_eagle-sonic5": [{ "x": 28, "y": 24, "radius": 18 }, { "x": 28, "y": 58, "radius": 17 }],
+    "attack_eagle-sonic6": [{ "x": 26, "y": 14, "radius": 18 }, { "x": 28, "y": 46, "radius": 17 }],
+    "attack_eagle-sonic7": [{ "x": 28, "y": 12, "radius": 18 }, { "x": 26, "y": 44, "radius": 17 }],
+    "attack_eagle-sonic8": [{ "x": 29, "y": 11, "radius": 18 }, { "x": 26, "y": 44, "radius": 17 }],
+    "attack_eagle-sonic9": [{ "x": 34, "y": 11, "radius": 18 }, { "x": 32, "y": 46, "radius": 17 }],
+    
+    "hurt-sonic1": [{ "x": 33, "y": 14, "radius": 18 }, { "x": 31, "y": 50, "radius": 17 }],
+    "hurt-sonic2": [{ "x": 31, "y": 13, "radius": 18 }, { "x": 25, "y": 46, "radius": 17 }],
+    "hurt-sonic3": [{ "x": 14, "y": 13, "radius": 18 }, { "x": 21, "y": 46, "radius": 17 }]
   }
 }

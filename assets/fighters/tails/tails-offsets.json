@@ -221,6 +221,319 @@
       ],
       "frame_durations_ms": [100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100],
       "loop": true
+    },
+    
+    "attack_iq200": {
+      "frame_names": [
+        "attack_iq200-tails1",
+        "attack_iq200-tails2",
+        "attack_iq200-tails3",
+        "attack_iq200-tails4",
+        "attack_iq200-tails5",
+        "attack_iq200-tails6"
+      ],
+      "frame_durations_ms": [40, 50, 50, 70, 60, 60],
+      "loop": false,
+      "hitboxes": {
+        "attack_iq200-tails3": [{ "x": 83, "y": 34, "radius": 10 }, { "x": 68, "y": 36, "radius": 8 }],
+        "attack_iq200-tails4": [{ "x": 80, "y": 34, "radius": 10 }, { "x": 66, "y": 36, "radius": 8 }]
+      }
+    },
+    
+    "attack_iq300": {
+      "frame_names": [
+        "attack_iq300-tails1",
+        "attack_iq300-tails2",
+        "attack_iq300-tails3",
+        "attack_iq300-tails4",
+        "attack_iq300-tails5",
+        "attack_iq300-tails6",
+        "attack_iq300-tails7",
+        "attack_iq300-tails8"
+      ],
+      "frame_durations_ms": [50, 50, 60, 60, 50, 50, 50, 50],
+      "loop": false,
+      "hitboxes": {
+        "attack_iq300-tails3": [{ "x": 60, "y": 14, "radius": 13 }, { "x": 44, "y": 28, "radius": 10 }],
+        "attack_iq300-tails4": [{ "x": 58, "y": 18, "radius": 13 }, { "x": 42, "y": 30, "radius": 10 }],
+        "attack_iq300-tails5": [{ "x": 60, "y": 22, "radius": 12 }, { "x": 44, "y": 36, "radius": 10 }]
+      }
+    },
+    
+    "attack_iq400": {
+      "frame_names": [
+        "attack_iq400-tails1",
+        "attack_iq400-tails2",
+        "attack_iq400-tails3",
+        "attack_iq400-tails4",
+        "attack_iq400-tails5",
+        "attack_iq400-tails6",
+        "attack_iq400-tails7",
+        "attack_iq400-tails8"
+      ],
+      "frame_durations_ms": [50, 40, 50, 70, 70, 90, 100, 100],
+      "loop": false,
+      "hitboxes": {
+        "attack_iq400-tails4": [{ "x": 64, "y": 41, "radius": 11 }, { "x": 50, "y": 42, "radius": 8 }],
+        "attack_iq400-tails5": [{ "x": 69, "y": 37, "radius": 11 }, { "x": 54, "y": 38, "radius": 8 }]
+      }
+    },
+    
+    "attack_hook": {
+      "frame_names": [
+        "attack_hook-tails1",
+        "attack_hook-tails2",
+        "attack_hook-tails3",
+        "attack_hook-tails4",
+        "attack_hook-tails5",
+        "attack_hook-tails6",
+        "attack_hook-tails7",
+        "attack_hook-tails8",
+        "attack_hook-tails9",
+        "attack_hook-tails10",
+        "attack_hook-tails11",
+        "attack_hook-tails12",
+        "attack_hook-tails13",
+        "attack_hook-tails14",
+        "attack_hook-tails15",
+        "attack_hook-tails16",
+        "attack_hook-tails17",
+        "attack_hook-tails18",
+        "attack_hook-tails19",
+        "attack_hook-tails20",
+        "attack_hook-tails21",
+        "attack_hook-tails22",
+        "attack_hook-tails23",
+        "attack_hook-tails24",
+        "attack_hook-tails25"
+      ],
+      "frame_durations_ms": [40, 25, 25, 25, 25, 40, 50, 40, 40, 45, 50, 50, 40, 40, 50, 45, 50, 50, 50, 30, 30, 30, 30, 50, 60],
+      "loop": false,
+      "hitboxes": {
+        "attack_hook-tails9": [{ "x": 12, "y": 26, "radius": 12 }],
+        "attack_hook-tails10": [{ "x": 92, "y": 16, "radius": 12 }, { "x": 74, "y": 8, "radius": 10 }],
+        "attack_hook-tails11": [{ "x": 86, "y": 32, "radius": 11 }, { "x": 76, "y": 52, "radius": 12 }, { "x": 58, "y": 60, "radius": 10 }],
+        "attack_hook-tails12": [{ "x": 88, "y": 36, "radius": 10 }, { "x": 56, "y": 60, "radius": 12 }],
+        "attack_hook-tails15": [{ "x": 74, "y": 50, "radius": 13 }, { "x": 86, "y": 30, "radius": 9 }],
+        "attack_hook-tails16": [{ "x": 12, "y": 12, "radius": 12 }]
+      }
+    },
+    
+    "attack_upper": {
+      "frame_names": [
+        "attack_upper-tails1",
+        "attack_upper-tails2",
+        "attack_upper-tails3",
+        "attack_upper-tails4",
+        "attack_upper-tails5",
+        "attack_upper-tails6",
+        "attack_upper-tails7",
+        "attack_upper-tails8",
+        "attack_upper-tails9",
+        "attack_upper-tails10",
+        "attack_upper-tails11",
+        "attack_upper-tails12"
+      ],
+      "frame_durations_ms": [60, 50, 50, 50, 50, 70, 60, 50, 50, 50, 50, 60],
+      "loop": false,
+      "hitboxes": {
+        "attack_upper-tails4": [{ "x": 79, "y": 56, "radius": 12 }],
+        "attack_upper-tails5": [{ "x": 77, "y": 16, "radius": 14 }, { "x": 77, "y": 46, "radius": 12 }],
+        "attack_upper-tails6": [{ "x": 80, "y": 18, "radius": 14 }, { "x": 80, "y": 44, "radius": 12 }]
+      }
+    },
+    
+    "attack_cyclone": {
+      "frame_names": [
+        "attack_cyclone-tails1",
+        "attack_cyclone-tails2",
+        "attack_cyclone-tails3",
+        "attack_cyclone-tails4",
+        "attack_cyclone-tails5",
+        "attack_cyclone-tails6",
+        "attack_cyclone-tails7",
+        "attack_cyclone-tails8",
+        "attack_cyclone-tails9",
+        "attack_cyclone-tails10"
+      ],
+      "frame_durations_ms": [40, 40, 40, 60, 60, 50, 50, 50, 50, 60],
+      "loop": false,
+      "hitboxes": {
+        "attack_cyclone-tails3": [{ "x": 56, "y": 32, "radius": 10 }],
+        "attack_cyclone-tails4": [{ "x": 78, "y": 36, "radius": 12 }, { "x": 58, "y": 34, "radius": 12 }],
+        "attack_cyclone-tails5": [{ "x": 70, "y": 38, "radius": 12 }, { "x": 48, "y": 48, "radius": 12 }]
+      }
+    },
+    
+    "attack_typhoon": {
+      "frame_names": [
+        "attack_typhoon-tails1",
+        "attack_typhoon-tails2",
+        "attack_typhoon-tails3",
+        "attack_typhoon-tails4",
+        "attack_typhoon-tails5",
+        "attack_typhoon-tails6",
+        "attack_typhoon-tails7",
+        "attack_typhoon-tails8",
+        "attack_typhoon-tails9",
+        "attack_typhoon-tails10",
+        "attack_typhoon-tails11",
+        "attack_typhoon-tails12",
+        "attack_typhoon-tails13",
+        "attack_typhoon-tails14"
+      ],
+      "frame_durations_ms": [30, 30, 35, 45, 45, 40, 40, 45, 45, 40, 40, 40, 40, 40],
+      "loop": false,
+      "hitboxes": {
+        "attack_typhoon-tails3": [{ "x": 56, "y": 32, "radius": 10 }],
+        "attack_typhoon-tails4": [{ "x": 78, "y": 36, "radius": 12 }, { "x": 58, "y": 34, "radius": 12 }],
+        "attack_typhoon-tails5": [{ "x": 70, "y": 38, "radius": 12 }, { "x": 48, "y": 48, "radius": 12 }],
+        "attack_typhoon-tails6": [{ "x": 14, "y": 40, "radius": 12 }, { "x": 34, "y": 46, "radius": 12 }],
+        "attack_typhoon-tails7": [{ "x": 12, "y": 36, "radius": 10 }, { "x": 28, "y": 34, "radius": 10 }],
+        "attack_typhoon-tails8": [{ "x": 78, "y": 36, "radius": 12 }, { "x": 58, "y": 34, "radius": 12 }],
+        "attack_typhoon-tails9": [{ "x": 70, "y": 38, "radius": 12 }, { "x": 48, "y": 48, "radius": 12 }]
+      }
+    },
+    
+    "attack_dunk": {
+      "frame_names": [
+        "attack_dunk-tails1",
+        "attack_dunk-tails2",
+        "attack_dunk-tails3",
+        "attack_dunk-tails4",
+        "attack_dunk-tails5",
+        "attack_dunk-tails6",
+        "attack_dunk-tails7",
+        "attack_dunk-tails8"
+      ],
+      "frame_durations_ms": [40, 40, 50, 60, 60, 60, 50, 60],
+      "loop": false,
+      "hitboxes": {
+        "attack_dunk-tails3": [{ "x": 60, "y": 50, "radius": 12 }],
+        "attack_dunk-tails4": [{ "x": 52, "y": 70, "radius": 14 }, { "x": 38, "y": 52, "radius": 12 }],
+        "attack_dunk-tails5": [{ "x": 48, "y": 68, "radius": 14 }, { "x": 22, "y": 64, "radius": 12 }],
+        "attack_dunk-tails6": [{ "x": 28, "y": 66, "radius": 12 }]
+      }
+    },
+    
+    "fly": {
+      "frame_names": [
+        "fly-tails1",
+        "fly-tails2",
+        "fly-tails3",
+        "fly-tails4",
+        "fly-tails5",
+        "fly-tails6",
+        "fly-tails7",
+        "fly-tails8",
+        "fly-tails1",
+        "fly-tails2",
+        "fly-tails3",
+        "fly-tails4",
+        "fly-tails9",
+        "fly-tails10",
+        "fly-tails11",
+        "fly-tails8"
+      ],
+      "frame_duration_ms": 33,
+      "loop": true
+    },
+    
+    "fly_tired": {
+      "frame_names": [
+        "fly_tired-tails1",
+        "fly_tired-tails2",
+        "fly_tired-tails3",
+        "fly_tired-tails4",
+        "fly_tired-tails5",
+        "fly_tired-tails6",
+        "fly_tired-tails7",
+        "fly_tired-tails8",
+        "fly_tired-tails9",
+        "fly_tired-tails10"
+      ],
+      "frame_durations_ms": [100, 50, 100, 100, 100, 100, 100, 100, 100, 100],
+      "loop": false
+    },
+    
+    "hurt": {
+      "frame_names": [
+        "hurt-tails1",
+        "hurt-tails2",
+        "hurt-tails3"
+      ],
+      "frame_durations_ms": [70, 90, 140],
+      "loop": false
+    },
+    
+    "ko_fall": {
+      "frame_names": [
+        "hurt-tails1",
+        "hurt-tails2",
+        "ko_fall-tails1",
+        "ko_fall-tails2",
+        "ko_fall-tails3",
+        "ko_fall-tails4"
+      ],
+      "frame_durations_ms": [50, 70, 80, 80, 90, 100],
+      "loop": false
+    },
+    
+    "defeated": {
+      "frame_names": [
+        "defeated-tails1",
+        "defeated-tails2",
+        "defeated-tails3",
+        "defeated-tails4",
+        "defeated-tails5",
+        "defeated-tails6",
+        "defeated-tails7",
+        "defeated-tails8"
+      ],
+      "frame_durations_ms": [70, 70, 80, 80, 80, 80, 90, 120],
+      "loop": false
+    },
+    
+    "victory": {
+      "frame_names": [
+        "victory-tails1",
+        "victory-tails2",
+        "victory-tails3",
+        "victory-tails4",
+        "victory-tails5",
+        "victory-tails6",
+        "victory-tails7",
+        "victory-tails8",
+        "victory-tails9",
+        "victory-tails10",
+        "victory-tails11",
+        "victory-tails12",
+        "victory-tails13",
+        "victory-tails14",
+        "victory-tails15",
+        "victory-tails16",
+        "victory-tails17",
+        "victory-tails18",
+        "victory-tails19",
+        "victory-tails20",
+        "victory-tails21"
+      ],
+      "frame_durations_ms": [100, 133, 67, 67, 100, 133, 67, 67, 67, 67, 67, 67, 67, 67, 67, 33, 67, 67, 100, 100, 100],
+      "loop": false
+    },
+    
+    "victory_loop": {
+      "frame_names": [
+        "victory-tails22",
+        "victory-tails23",
+        "victory-tails24",
+        "victory-tails25",
+        "victory-tails26",
+        "victory-tails27",
+        "victory-tails28"
+      ],
+      "frame_durations_ms": [100, 100, 100, 100, 100, 100, 100],
+      "loop": true
     }
   },
   
@@ -320,7 +633,176 @@
     "bored-tails22": { "x": 60, "y": 30 },
     "bored-tails23": { "x": 62, "y": 30 },
     "bored-tails24": { "x": 60, "y": 30 },
-    "bored-tails25": { "x": 60, "y": 30 }
+    "bored-tails25": { "x": 60, "y": 30 },
+    
+    "attack_iq200-tails1": { "x": 50, "y": 28 },
+    "attack_iq200-tails2": { "x": 49, "y": 32 },
+    "attack_iq200-tails3": { "x": 54, "y": 28 },
+    "attack_iq200-tails4": { "x": 54, "y": 28 },
+    "attack_iq200-tails5": { "x": 52, "y": 28 },
+    "attack_iq200-tails6": { "x": 57, "y": 30 },
+    
+    "attack_iq300-tails1": { "x": 40, "y": 28 },
+    "attack_iq300-tails2": { "x": 28, "y": 28 },
+    "attack_iq300-tails3": { "x": 18, "y": 26 },
+    "attack_iq300-tails4": { "x": 18, "y": 26 },
+    "attack_iq300-tails5": { "x": 22, "y": 28 },
+    "attack_iq300-tails6": { "x": 23, "y": 28 },
+    "attack_iq300-tails7": { "x": 30, "y": 28 },
+    "attack_iq300-tails8": { "x": 36, "y": 28 },
+    
+    "attack_iq400-tails1": { "x": 19, "y": 26 },
+    "attack_iq400-tails2": { "x": 21, "y": 28 },
+    "attack_iq400-tails3": { "x": 29, "y": 26 },
+    "attack_iq400-tails4": { "x": 34, "y": 34 },
+    "attack_iq400-tails5": { "x": 39, "y": 30 },
+    "attack_iq400-tails6": { "x": 46, "y": 28 },
+    "attack_iq400-tails7": { "x": 52, "y": 28 },
+    "attack_iq400-tails8": { "x": 55, "y": 30 },
+    
+    "attack_hook-tails1": { "x": 56, "y": 32 },
+    "attack_hook-tails2": { "x": 56, "y": 32 },
+    "attack_hook-tails3": { "x": 56, "y": 32 },
+    "attack_hook-tails4": { "x": 56, "y": 32 },
+    "attack_hook-tails5": { "x": 56, "y": 32 },
+    "attack_hook-tails6": { "x": 56, "y": 32 },
+    "attack_hook-tails7": { "x": 48, "y": 30 },
+    "attack_hook-tails8": { "x": 47, "y": 26 },
+    "attack_hook-tails9": { "x": 54, "y": 26 },
+    "attack_hook-tails10": { "x": 71, "y": 30 },
+    "attack_hook-tails11": { "x": 46, "y": 26 },
+    "attack_hook-tails12": { "x": 46, "y": 26 },
+    "attack_hook-tails13": { "x": 45, "y": 26 },
+    "attack_hook-tails14": { "x": 44, "y": 26 },
+    "attack_hook-tails15": { "x": 46, "y": 26 },
+    "attack_hook-tails16": { "x": 48, "y": 30 },
+    "attack_hook-tails17": { "x": 52, "y": 32 },
+    "attack_hook-tails18": { "x": 52, "y": 30 },
+    "attack_hook-tails19": { "x": 45, "y": 26 },
+    "attack_hook-tails20": { "x": 45, "y": 26 },
+    "attack_hook-tails21": { "x": 45, "y": 26 },
+    "attack_hook-tails22": { "x": 45, "y": 26 },
+    "attack_hook-tails23": { "x": 44, "y": 26 },
+    "attack_hook-tails24": { "x": 44, "y": 26 },
+    "attack_hook-tails25": { "x": 51, "y": 28 },
+    
+    "attack_upper-tails1": { "x": 48, "y": 22 },
+    "attack_upper-tails2": { "x": 50, "y": 22 },
+    "attack_upper-tails3": { "x": 42, "y": 26 },
+    "attack_upper-tails4": { "x": 50, "y": 28 },
+    "attack_upper-tails5": { "x": 48, "y": 44 },
+    "attack_upper-tails6": { "x": 51, "y": 52 },
+    "attack_upper-tails7": { "x": 49, "y": 46 },
+    "attack_upper-tails8": { "x": 46, "y": 50 },
+    "attack_upper-tails9": { "x": 42, "y": 44 },
+    "attack_upper-tails10": { "x": 46, "y": 28 },
+    "attack_upper-tails11": { "x": 50, "y": 26 },
+    "attack_upper-tails12": { "x": 56, "y": 26 },
+    
+    "attack_cyclone-tails1": { "x": 58, "y": 32 },
+    "attack_cyclone-tails2": { "x": 51, "y": 30 },
+    "attack_cyclone-tails3": { "x": 31, "y": 26 },
+    "attack_cyclone-tails4": { "x": 37, "y": 28 },
+    "attack_cyclone-tails5": { "x": 21, "y": 28 },
+    "attack_cyclone-tails6": { "x": 30, "y": 30 },
+    "attack_cyclone-tails7": { "x": 50, "y": 30 },
+    "attack_cyclone-tails8": { "x": 54, "y": 32 },
+    "attack_cyclone-tails9": { "x": 51, "y": 32 },
+    "attack_cyclone-tails10": { "x": 39, "y": 32 },
+    
+    "attack_typhoon-tails1": { "x": 58, "y": 32 },
+    "attack_typhoon-tails2": { "x": 51, "y": 30 },
+    "attack_typhoon-tails3": { "x": 31, "y": 26 },
+    "attack_typhoon-tails4": { "x": 37, "y": 28 },
+    "attack_typhoon-tails5": { "x": 21, "y": 28 },
+    "attack_typhoon-tails6": { "x": 58, "y": 28 },
+    "attack_typhoon-tails7": { "x": 54, "y": 28 },
+    "attack_typhoon-tails8": { "x": 37, "y": 28 },
+    "attack_typhoon-tails9": { "x": 21, "y": 28 },
+    "attack_typhoon-tails10": { "x": 30, "y": 28 },
+    "attack_typhoon-tails11": { "x": 50, "y": 28 },
+    "attack_typhoon-tails12": { "x": 54, "y": 28 },
+    "attack_typhoon-tails13": { "x": 51, "y": 28 },
+    "attack_typhoon-tails14": { "x": 39, "y": 30 },
+    
+    "attack_dunk-tails1": { "x": 40, "y": 32 },
+    "attack_dunk-tails2": { "x": 52, "y": 34 },
+    "attack_dunk-tails3": { "x": 42, "y": 30 },
+    "attack_dunk-tails4": { "x": 28, "y": 30 },
+    "attack_dunk-tails5": { "x": 26, "y": 28 },
+    "attack_dunk-tails6": { "x": 40, "y": 26 },
+    "attack_dunk-tails7": { "x": 50, "y": 26 },
+    "attack_dunk-tails8": { "x": 47, "y": 28 },
+    
+    "hurt-tails1": { "x": 54, "y": 26 },
+    "hurt-tails2": { "x": 52, "y": 30 },
+    "hurt-tails3": { "x": 47, "y": 30 },
+    
+    "ko_fall-tails1": { "x": 58, "y": 24 },
+    "ko_fall-tails2": { "x": 28, "y": 32 },
+    "ko_fall-tails3": { "x": 34, "y": 28 },
+    "ko_fall-tails4": { "x": 26, "y": 32 },
+    
+    "defeated-tails1": { "x": 26, "y": 34 },
+    "defeated-tails2": { "x": 34, "y": 34 },
+    "defeated-tails3": { "x": 26, "y": 40 },
+    "defeated-tails4": { "x": 32, "y": 44 },
+    "defeated-tails5": { "x": 36, "y": 44 },
+    "defeated-tails6": { "x": 54, "y": 32 },
+    "defeated-tails7": { "x": 60, "y": 6 },
+    "defeated-tails8": { "x": 52, "y": 8 },
+    
+    "fly-tails1": { "x": 38, "y": 40 },
+    "fly-tails2": { "x": 32, "y": 42 },
+    "fly-tails3": { "x": 50, "y": 40 },
+    "fly-tails4": { "x": 42, "y": 40 },
+    "fly-tails5": { "x": 34, "y": 40 },
+    "fly-tails6": { "x": 32, "y": 38 },
+    "fly-tails7": { "x": 54, "y": 38 },
+    "fly-tails8": { "x": 48, "y": 40 },
+    "fly-tails9": { "x": 34, "y": 40 },
+    "fly-tails10": { "x": 32, "y": 38 },
+    "fly-tails11": { "x": 54, "y": 38 },
+    
+    "fly_tired-tails1": { "x": 52, "y": 38 },
+    "fly_tired-tails2": { "x": 54, "y": 36 },
+    "fly_tired-tails3": { "x": 32, "y": 54 },
+    "fly_tired-tails4": { "x": 36, "y": 46 },
+    "fly_tired-tails5": { "x": 36, "y": 50 },
+    "fly_tired-tails6": { "x": 38, "y": 50 },
+    "fly_tired-tails7": { "x": 32, "y": 54 },
+    "fly_tired-tails8": { "x": 36, "y": 46 },
+    "fly_tired-tails9": { "x": 36, "y": 50 },
+    "fly_tired-tails10": { "x": 38, "y": 50 },
+    
+    "victory-tails1": { "x": 42, "y": 24 },
+    "victory-tails2": { "x": 52, "y": 32 },
+    "victory-tails3": { "x": 42, "y": 24 },
+    "victory-tails4": { "x": 32, "y": 14 },
+    "victory-tails5": { "x": 20, "y": 24 },
+    "victory-tails6": { "x": 24, "y": 32 },
+    "victory-tails7": { "x": 20, "y": 24 },
+    "victory-tails8": { "x": 14, "y": 14 },
+    "victory-tails9": { "x": 20, "y": 24 },
+    "victory-tails10": { "x": 44, "y": 28 },
+    "victory-tails11": { "x": 38, "y": 26 },
+    "victory-tails12": { "x": 18, "y": 26 },
+    "victory-tails13": { "x": 22, "y": 24 },
+    "victory-tails14": { "x": 24, "y": 22 },
+    "victory-tails15": { "x": 22, "y": 30 },
+    "victory-tails16": { "x": 26, "y": 32 },
+    "victory-tails17": { "x": 20, "y": 24 },
+    "victory-tails18": { "x": 22, "y": 12 },
+    "victory-tails19": { "x": 28, "y": 16 },
+    "victory-tails20": { "x": 40, "y": 12 },
+    "victory-tails21": { "x": 44, "y": 14 },
+    "victory-tails22": { "x": 52, "y": 18 },
+    "victory-tails23": { "x": 54, "y": 18 },
+    "victory-tails24": { "x": 54, "y": 18 },
+    "victory-tails25": { "x": 48, "y": 18 },
+    "victory-tails26": { "x": 52, "y": 18 },
+    "victory-tails27": { "x": 54, "y": 18 },
+    "victory-tails28": { "x": 48, "y": 18 }
   },
   
   "hurtboxes": {
@@ -419,6 +901,132 @@
     "bored-tails22": [{ "x": 59, "y": 19, "radius": 17 }, { "x": 60, "y": 49, "radius": 15 }],
     "bored-tails23": [{ "x": 61, "y": 19, "radius": 17 }, { "x": 62, "y": 49, "radius": 15 }],
     "bored-tails24": [{ "x": 59, "y": 19, "radius": 17 }, { "x": 60, "y": 49, "radius": 15 }],
-    "bored-tails25": [{ "x": 59, "y": 19, "radius": 17 }, { "x": 60, "y": 49, "radius": 15 }]
+    "bored-tails25": [{ "x": 59, "y": 19, "radius": 17 }, { "x": 60, "y": 49, "radius": 15 }],
+    
+    "attack_iq200-tails1": [{ "x": 50, "y": 17, "radius": 17 }, { "x": 50, "y": 47, "radius": 15 }],
+    "attack_iq200-tails2": [{ "x": 52, "y": 17, "radius": 17 }, { "x": 49, "y": 51, "radius": 15 }],
+    "attack_iq200-tails3": [{ "x": 62, "y": 17, "radius": 17 }, { "x": 54, "y": 47, "radius": 15 }],
+    "attack_iq200-tails4": [{ "x": 60, "y": 17, "radius": 17 }, { "x": 54, "y": 47, "radius": 15 }],
+    "attack_iq200-tails5": [{ "x": 60, "y": 17, "radius": 17 }, { "x": 52, "y": 47, "radius": 15 }],
+    "attack_iq200-tails6": [{ "x": 60, "y": 17, "radius": 17 }, { "x": 57, "y": 49, "radius": 15 }],
+    
+    "attack_iq300-tails1": [{ "x": 44, "y": 17, "radius": 17 }, { "x": 40, "y": 47, "radius": 15 }],
+    "attack_iq300-tails2": [{ "x": 29, "y": 17, "radius": 17 }, { "x": 28, "y": 47, "radius": 15 }],
+    "attack_iq300-tails3": [{ "x": 18, "y": 17, "radius": 17 }, { "x": 18, "y": 45, "radius": 15 }],
+    "attack_iq300-tails4": [{ "x": 17, "y": 17, "radius": 17 }, { "x": 18, "y": 45, "radius": 15 }],
+    "attack_iq300-tails5": [{ "x": 17, "y": 17, "radius": 17 }, { "x": 22, "y": 47, "radius": 15 }],
+    "attack_iq300-tails6": [{ "x": 22, "y": 17, "radius": 17 }, { "x": 23, "y": 47, "radius": 15 }],
+    "attack_iq300-tails7": [{ "x": 28, "y": 17, "radius": 17 }, { "x": 30, "y": 47, "radius": 15 }],
+    "attack_iq300-tails8": [{ "x": 37, "y": 17, "radius": 17 }, { "x": 36, "y": 47, "radius": 15 }],
+    
+    "attack_iq400-tails1": [{ "x": 19, "y": 17, "radius": 17 }, { "x": 19, "y": 45, "radius": 15 }],
+    "attack_iq400-tails2": [{ "x": 23, "y": 17, "radius": 17 }, { "x": 21, "y": 47, "radius": 15 }],
+    "attack_iq400-tails3": [{ "x": 34, "y": 17, "radius": 17 }, { "x": 29, "y": 45, "radius": 15 }],
+    "attack_iq400-tails4": [{ "x": 46, "y": 23, "radius": 17 }, { "x": 34, "y": 53, "radius": 15 }],
+    "attack_iq400-tails5": [{ "x": 51, "y": 19, "radius": 17 }, { "x": 39, "y": 49, "radius": 15 }],
+    "attack_iq400-tails6": [{ "x": 55, "y": 17, "radius": 17 }, { "x": 46, "y": 47, "radius": 15 }],
+    "attack_iq400-tails7": [{ "x": 60, "y": 17, "radius": 17 }, { "x": 52, "y": 47, "radius": 15 }],
+    "attack_iq400-tails8": [{ "x": 61, "y": 17, "radius": 17 }, { "x": 55, "y": 49, "radius": 15 }],
+    
+    "attack_hook-tails1": [{ "x": 64, "y": 17, "radius": 17 }, { "x": 56, "y": 51, "radius": 15 }],
+    "attack_hook-tails2": [{ "x": 64, "y": 17, "radius": 17 }, { "x": 56, "y": 51, "radius": 15 }],
+    "attack_hook-tails3": [{ "x": 64, "y": 17, "radius": 17 }, { "x": 56, "y": 51, "radius": 15 }],
+    "attack_hook-tails4": [{ "x": 64, "y": 17, "radius": 17 }, { "x": 56, "y": 51, "radius": 15 }],
+    "attack_hook-tails5": [{ "x": 64, "y": 17, "radius": 17 }, { "x": 56, "y": 51, "radius": 15 }],
+    "attack_hook-tails6": [{ "x": 64, "y": 17, "radius": 17 }, { "x": 56, "y": 51, "radius": 15 }],
+    "attack_hook-tails7": [{ "x": 53, "y": 17, "radius": 17 }, { "x": 48, "y": 49, "radius": 15 }],
+    "attack_hook-tails8": [{ "x": 48, "y": 17, "radius": 17 }, { "x": 47, "y": 45, "radius": 15 }],
+    "attack_hook-tails9": [{ "x": 52, "y": 17, "radius": 17 }, { "x": 54, "y": 45, "radius": 15 }],
+    "attack_hook-tails10": [{ "x": 72, "y": 23, "radius": 17 }, { "x": 71, "y": 49, "radius": 15 }],
+    "attack_hook-tails11": [{ "x": 47, "y": 17, "radius": 17 }, { "x": 46, "y": 45, "radius": 15 }],
+    "attack_hook-tails12": [{ "x": 46, "y": 17, "radius": 17 }, { "x": 46, "y": 45, "radius": 15 }],
+    "attack_hook-tails13": [{ "x": 45, "y": 17, "radius": 17 }, { "x": 45, "y": 45, "radius": 15 }],
+    "attack_hook-tails14": [{ "x": 45, "y": 17, "radius": 17 }, { "x": 44, "y": 45, "radius": 15 }],
+    "attack_hook-tails15": [{ "x": 46, "y": 17, "radius": 17 }, { "x": 46, "y": 45, "radius": 15 }],
+    "attack_hook-tails16": [{ "x": 50, "y": 21, "radius": 17 }, { "x": 48, "y": 49, "radius": 15 }],
+    "attack_hook-tails17": [{ "x": 57, "y": 23, "radius": 17 }, { "x": 52, "y": 51, "radius": 15 }],
+    "attack_hook-tails18": [{ "x": 50, "y": 21, "radius": 17 }, { "x": 52, "y": 49, "radius": 15 }],
+    "attack_hook-tails19": [{ "x": 46, "y": 17, "radius": 17 }, { "x": 45, "y": 45, "radius": 15 }],
+    "attack_hook-tails20": [{ "x": 46, "y": 17, "radius": 17 }, { "x": 45, "y": 45, "radius": 15 }],
+    "attack_hook-tails21": [{ "x": 45, "y": 17, "radius": 17 }, { "x": 45, "y": 45, "radius": 15 }],
+    "attack_hook-tails22": [{ "x": 44, "y": 17, "radius": 17 }, { "x": 45, "y": 45, "radius": 15 }],
+    "attack_hook-tails23": [{ "x": 45, "y": 17, "radius": 17 }, { "x": 44, "y": 45, "radius": 15 }],
+    "attack_hook-tails24": [{ "x": 45, "y": 17, "radius": 17 }, { "x": 44, "y": 45, "radius": 15 }],
+    "attack_hook-tails25": [{ "x": 50, "y": 17, "radius": 17 }, { "x": 51, "y": 47, "radius": 15 }],
+    
+    "attack_upper-tails1": [{ "x": 48, "y": 17, "radius": 17 }, { "x": 48, "y": 41, "radius": 15 }],
+    "attack_upper-tails2": [{ "x": 51, "y": 17, "radius": 17 }, { "x": 50, "y": 41, "radius": 15 }],
+    "attack_upper-tails3": [{ "x": 44, "y": 25, "radius": 17 }, { "x": 42, "y": 45, "radius": 15 }],
+    "attack_upper-tails4": [{ "x": 46, "y": 19, "radius": 17 }, { "x": 50, "y": 47, "radius": 15 }],
+    "attack_upper-tails5": [{ "x": 44, "y": 33, "radius": 17 }, { "x": 48, "y": 63, "radius": 15 }],
+    "attack_upper-tails6": [{ "x": 46, "y": 37, "radius": 17 }, { "x": 51, "y": 71, "radius": 15 }],
+    "attack_upper-tails7": [{ "x": 47, "y": 35, "radius": 17 }, { "x": 49, "y": 65, "radius": 15 }],
+    "attack_upper-tails8": [{ "x": 42, "y": 39, "radius": 17 }, { "x": 46, "y": 69, "radius": 15 }],
+    "attack_upper-tails9": [{ "x": 40, "y": 34, "radius": 17 }, { "x": 42, "y": 63, "radius": 15 }],
+    "attack_upper-tails10": [{ "x": 43, "y": 18, "radius": 17 }, { "x": 46, "y": 47, "radius": 15 }],
+    "attack_upper-tails11": [{ "x": 48, "y": 17, "radius": 17 }, { "x": 50, "y": 45, "radius": 15 }],
+    "attack_upper-tails12": [{ "x": 54, "y": 17, "radius": 17 }, { "x": 56, "y": 45, "radius": 15 }],
+    
+    "attack_cyclone-tails1": [{ "x": 62, "y": 17, "radius": 17 }, { "x": 58, "y": 51, "radius": 15 }],
+    "attack_cyclone-tails2": [{ "x": 58, "y": 17, "radius": 17 }, { "x": 51, "y": 49, "radius": 15 }],
+    "attack_cyclone-tails3": [{ "x": 28, "y": 17, "radius": 17 }, { "x": 31, "y": 45, "radius": 15 }],
+    "attack_cyclone-tails4": [{ "x": 34, "y": 17, "radius": 17 }, { "x": 37, "y": 47, "radius": 15 }],
+    "attack_cyclone-tails5": [{ "x": 21, "y": 17, "radius": 17 }, { "x": 21, "y": 47, "radius": 15 }],
+    "attack_cyclone-tails6": [{ "x": 31, "y": 17, "radius": 17 }, { "x": 30, "y": 49, "radius": 15 }],
+    "attack_cyclone-tails7": [{ "x": 59, "y": 17, "radius": 17 }, { "x": 50, "y": 49, "radius": 15 }],
+    "attack_cyclone-tails8": [{ "x": 60, "y": 17, "radius": 17 }, { "x": 54, "y": 51, "radius": 15 }],
+    "attack_cyclone-tails9": [{ "x": 56, "y": 17, "radius": 17 }, { "x": 51, "y": 51, "radius": 15 }],
+    "attack_cyclone-tails10": [{ "x": 45, "y": 17, "radius": 17 }, { "x": 39, "y": 51, "radius": 15 }],
+    
+    "attack_typhoon-tails1": [{ "x": 62, "y": 17, "radius": 17 }, { "x": 58, "y": 46, "radius": 15 }],
+    "attack_typhoon-tails2": [{ "x": 58, "y": 17, "radius": 17 }, { "x": 51, "y": 44, "radius": 15 }],
+    "attack_typhoon-tails3": [{ "x": 28, "y": 17, "radius": 17 }, { "x": 31, "y": 40, "radius": 15 }],
+    "attack_typhoon-tails4": [{ "x": 34, "y": 17, "radius": 17 }, { "x": 37, "y": 42, "radius": 15 }],
+    "attack_typhoon-tails5": [{ "x": 21, "y": 17, "radius": 17 }, { "x": 21, "y": 42, "radius": 15 }],
+    "attack_typhoon-tails6": [{ "x": 63, "y": 17, "radius": 17 }, { "x": 58, "y": 42, "radius": 15 }],
+    "attack_typhoon-tails7": [{ "x": 60, "y": 17, "radius": 17 }, { "x": 54, "y": 42, "radius": 15 }],
+    "attack_typhoon-tails8": [{ "x": 34, "y": 17, "radius": 17 }, { "x": 37, "y": 42, "radius": 15 }],
+    "attack_typhoon-tails9": [{ "x": 21, "y": 17, "radius": 17 }, { "x": 21, "y": 42, "radius": 15 }],
+    "attack_typhoon-tails10": [{ "x": 31, "y": 15, "radius": 17 }, { "x": 30, "y": 42, "radius": 15 }],
+    "attack_typhoon-tails11": [{ "x": 59, "y": 15, "radius": 17 }, { "x": 50, "y": 42, "radius": 15 }],
+    "attack_typhoon-tails12": [{ "x": 60, "y": 13, "radius": 17 }, { "x": 54, "y": 42, "radius": 15 }],
+    "attack_typhoon-tails13": [{ "x": 56, "y": 13, "radius": 17 }, { "x": 51, "y": 42, "radius": 15 }],
+    "attack_typhoon-tails14": [{ "x": 45, "y": 15, "radius": 17 }, { "x": 39, "y": 44, "radius": 15 }],
+    
+    "attack_dunk-tails1": [{ "x": 44, "y": 17, "radius": 17 }, { "x": 40, "y": 46, "radius": 15 }],
+    "attack_dunk-tails2": [{ "x": 60, "y": 17, "radius": 17 }, { "x": 52, "y": 48, "radius": 15 }],
+    "attack_dunk-tails3": [{ "x": 56, "y": 17, "radius": 17 }, { "x": 42, "y": 44, "radius": 15 }],
+    "attack_dunk-tails4": [{ "x": 40, "y": 19, "radius": 17 }, { "x": 28, "y": 44, "radius": 15 }],
+    "attack_dunk-tails5": [{ "x": 38, "y": 17, "radius": 17 }, { "x": 26, "y": 42, "radius": 15 }],
+    "attack_dunk-tails6": [{ "x": 52, "y": 17, "radius": 17 }, { "x": 40, "y": 40, "radius": 15 }],
+    "attack_dunk-tails7": [{ "x": 58, "y": 17, "radius": 17 }, { "x": 50, "y": 40, "radius": 15 }],
+    "attack_dunk-tails8": [{ "x": 53, "y": 17, "radius": 17 }, { "x": 47, "y": 42, "radius": 15 }],
+    
+    "hurt-tails1": [{ "x": 50, "y": 17, "radius": 17 }, { "x": 54, "y": 45, "radius": 15 }],
+    "hurt-tails2": [{ "x": 50, "y": 17, "radius": 17 }, { "x": 52, "y": 49, "radius": 15 }],
+    "hurt-tails3": [{ "x": 48, "y": 17, "radius": 17 }, { "x": 47, "y": 49, "radius": 15 }],
+    
+    "fly-tails1": [{ "x": 43, "y": 32, "radius": 17 }, { "x": 38, "y": 50, "radius": 14 }],
+    "fly-tails2": [{ "x": 37, "y": 34, "radius": 17 }, { "x": 32, "y": 52, "radius": 14 }],
+    "fly-tails3": [{ "x": 55, "y": 32, "radius": 17 }, { "x": 50, "y": 50, "radius": 14 }],
+    "fly-tails4": [{ "x": 47, "y": 32, "radius": 17 }, { "x": 42, "y": 50, "radius": 14 }],
+    "fly-tails5": [{ "x": 39, "y": 32, "radius": 17 }, { "x": 34, "y": 50, "radius": 14 }],
+    "fly-tails6": [{ "x": 37, "y": 30, "radius": 17 }, { "x": 32, "y": 48, "radius": 14 }],
+    "fly-tails7": [{ "x": 59, "y": 30, "radius": 17 }, { "x": 54, "y": 48, "radius": 14 }],
+    "fly-tails8": [{ "x": 53, "y": 32, "radius": 17 }, { "x": 48, "y": 50, "radius": 14 }],
+    "fly-tails9": [{ "x": 39, "y": 32, "radius": 17 }, { "x": 34, "y": 50, "radius": 14 }],
+    "fly-tails10": [{ "x": 37, "y": 30, "radius": 17 }, { "x": 32, "y": 48, "radius": 14 }],
+    "fly-tails11": [{ "x": 59, "y": 30, "radius": 17 }, { "x": 54, "y": 48, "radius": 14 }],
+    
+    "fly_tired-tails1": [{ "x": 57, "y": 34, "radius": 17 }, { "x": 52, "y": 50, "radius": 14 }],
+    "fly_tired-tails2": [{ "x": 59, "y": 32, "radius": 17 }, { "x": 54, "y": 48, "radius": 14 }],
+    "fly_tired-tails3": [{ "x": 37, "y": 50, "radius": 17 }, { "x": 32, "y": 66, "radius": 14 }],
+    "fly_tired-tails4": [{ "x": 41, "y": 42, "radius": 17 }, { "x": 36, "y": 58, "radius": 14 }],
+    "fly_tired-tails5": [{ "x": 41, "y": 46, "radius": 17 }, { "x": 36, "y": 62, "radius": 14 }],
+    "fly_tired-tails6": [{ "x": 43, "y": 46, "radius": 17 }, { "x": 38, "y": 62, "radius": 14 }],
+    "fly_tired-tails7": [{ "x": 37, "y": 50, "radius": 17 }, { "x": 32, "y": 66, "radius": 14 }],
+    "fly_tired-tails8": [{ "x": 41, "y": 42, "radius": 17 }, { "x": 36, "y": 58, "radius": 14 }],
+    "fly_tired-tails9": [{ "x": 41, "y": 46, "radius": 17 }, { "x": 36, "y": 62, "radius": 14 }],
+    "fly_tired-tails10": [{ "x": 43, "y": 46, "radius": 17 }, { "x": 38, "y": 62, "radius": 14 }]
   }
 }

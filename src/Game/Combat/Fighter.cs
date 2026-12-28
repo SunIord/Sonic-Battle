@@ -67,6 +67,9 @@ public class Fighter : IDisposable
     /// <summary>Teclas pressionadas agora. Para o Moveset, em golpes que dependem de segurar ou soltar.</summary>
     public bool IsAttackOHeld { get; set; }
     public bool IsCrouchHeld { get; set; }
+    public bool IsJumpHeld { get; set; }
+    /// <summary>O round acabou e o teclado não vale mais. O Moveset deve encerrar golpes que esperariam o jogador.</summary>
+    public bool IsInputReleased { get; set; }
     private Moveset _moveset;
     private bool _comboQueued = false;
     
@@ -330,6 +333,8 @@ public class Fighter : IDisposable
         else
         {
             IsGrounded = false;
+            // Golpe que tirou o próprio fighter do chão também termina ao pousar
+            if (CurrentMove != null) _isAirAttack = true;
         }
     }
     

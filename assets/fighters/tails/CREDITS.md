@@ -1,6 +1,6 @@
 # Tails: origem e créditos dos sprites
 
-O `idle`, o pulo, a queda e o pouso usam sprites **originais de Sonic Battle (Game Boy Advance)**;
+O `idle`, o pulo, a queda, o pouso, os golpes, `hurt` e o KO usam sprites **originais de Sonic Battle (Game Boy Advance)**;
 as outras animações, sprites **originais de Sonic Advance (Game Boy Advance)**. Nenhum frame é fan-made ou redesenhado.
 
 ## Sonic Battle
@@ -42,13 +42,28 @@ https://www.sonicgalaxy.net/wp-content/img/sprites/gba/sb/tails-3.gif
 | `brake` | Sonic Advance | 5 (3 diferentes) | 33, depois 67 cada | Derrapagem ao inverter a direção correndo |
 | `brake_turn` | Sonic Advance, `anim_0106` | 4 | 42 cada | Fim da derrapagem, virando o corpo |
 | `bored`, `bored_loop` | Sonic Advance, `anim_0100` | 25 diferentes | Os do jogo original | Depois de 6 s parado; só `bored_loop` se repete |
+| `attack_iq200` | Sonic Battle, "IQ200 Attack" | 6 | 330 | P |
+| `attack_iq300` | Sonic Battle, "IQ300 Attack" | 8 | 420 | P de novo |
+| `attack_iq400` | Sonic Battle, "IQ400 Attack" | 8 | 570 | P de novo |
+| `attack_hook` | Sonic Battle, "Magic Hook" | 25 | 1045 | O |
+| `attack_cyclone` | Sonic Battle, "Tails Cyclone" | 10 | 500 | P correndo |
+| `attack_upper` | Sonic Battle, "Magic Upper" | 12 | 650 | P agachado |
+| `attack_typhoon` | Sonic Battle, "Typhoon" | 14 | 555 | P no ar |
+| `attack_dunk` | Sonic Battle, "Tails Dunk" | 8 | 420 | O no ar ou durante o voo |
+| `fly` | Sonic Advance, `anim_0155` | 16 (11 diferentes) | 33 cada | Voando |
+| `fly_tired` | Sonic Advance, `anim_0157` | 10 | 950 | Cansado, caindo do voo |
+| `hurt` | Sonic Battle | 3 | 300 | Ao ser atingido |
+| `ko_fall` | Sonic Battle | 6 | 470 | KO: caindo |
+| `defeated` | Sonic Battle | 8 | 670 | KO: no chão; o último frame fica |
+| `victory`, `victory_loop` | Sonic Advance, `anim_0122` | 21 + 7 | Os do jogo original | Vencedor do round; só `victory_loop` se repete |
 
-- A ordem dos frames de `walk`, `run`, `crouch_loop` e `bored`, e os tempos dos dois últimos, vêm da descompilação de
+- A ordem dos frames de `walk`, `run`, `crouch_loop`, `bored`, `fly`, `fly_tired` e `victory`, e os tempos de
+  `crouch_loop`, `bored` e `victory`, vêm da descompilação de
   Sonic Advance, https://github.com/SAT-R/sa1 (`src/data/animations/animations.c`; só os dados foram consultados).
 - As folhas não informam os tempos; os das outras animações foram escolhidos para este projeto.
 - Em `walk`, o pé apoiado recua cerca de 9 px por frame: a 95 px/s ele fica quase parado no chão.
 - Quais animações tocar e em que ritmo: `src/Game/Characters/TailsMoveset.cs` e `RunnerMoveset.cs`.
-- Ainda faltam golpes, `hurt`, KO e vitória; as sequências estão nas mesmas folhas.
+- No jogo original o voo dura 8 s; aqui, 3 s, por equilíbrio.
 
 ## Formato
 

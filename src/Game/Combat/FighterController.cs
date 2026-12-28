@@ -46,6 +46,8 @@ public class FighterController
         _fighter.StandUp();
         _fighter.IsAttackOHeld = false;
         _fighter.IsCrouchHeld = false;
+        _fighter.IsJumpHeld = false;
+        _fighter.IsInputReleased = true;
     }
     
     public void Update(float deltaTime)
@@ -71,6 +73,7 @@ public class FighterController
         
         // Pulo (apenas no press, não hold)
         bool jumpPressed = keyboard.IsKeyDown(_jumpKey);
+        _fighter.IsJumpHeld = jumpPressed;
         if (jumpPressed && !_jumpWasPressed)
         {
             _fighter.Jump();

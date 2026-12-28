@@ -36,6 +36,12 @@ public class Fighter : IDisposable
     public int Health { get; private set; } = MAX_HEALTH;
     public bool IsKnockedOut => State == FighterState.KO || State == FighterState.Defeated;
     
+    // Medidas do corpo, tiradas do idle. São fixas: se mudassem com o frame, a animação moveria o fighter
+    /// <summary>Do pivô até o lado mais distante do desenho. Vale para os dois lados, para virar não deslocar.</summary>
+    public float HalfWidth { get; private set; }
+    /// <summary>Raio do tronco, que os oponentes não atravessam. Braços e espinhos podem se sobrepor.</summary>
+    public float BodyRadius { get; private set; }
+    
     /// <summary>
     /// Posição em pixels inteiros: em posição fracionada a filtragem linear mistura pixels do
     /// frame vizinho no atlas. O sprite e a colisão usam esta; a física, a Position exata.
@@ -126,6 +132,33 @@ public class Fighter : IDisposable
         else
         {
             CreateFallback(graphicsDevice);
+        }
+        
+        MeasureBody();
+    }
+    
+    private void MeasureBody()
+    {
+        if (AnimatedSprite.Animation == null)
+        {
+            HalfWidth = AnimatedSprite.Width / 2f;
+            BodyRadius = Math.Min(AnimatedSprite.Width, AnimatedSprite.Height) / 2f;
+            return;
+        }
+        
+        foreach (TextureRegion frame in AnimatedSprite.Animation.Frames)
+        {
+            HalfWidth = Math.Max(HalfWidth, Math.Max(frame.Origin.X, frame.Width - frame.Origin.X));
+            
+            if (frame.Hurtboxes == null)
+            {
+                // Mesma medida das hurtboxes padrão
+                BodyRadius = Math.Max(BodyRadius, Math.Min(frame.Width, frame.Height) / 2f);
+                continue;
+            }
+            
+            foreach (Circle hurtbox in frame.Hurtboxes)
+                BodyRadius = Math.Max(BodyRadius, hurtbox.Radius);
         }
     }
     
@@ -270,6 +303,15 @@ public class Fighter : IDisposable
         
         Position += Velocity * deltaTime;
         
+        // Parede: só o movimento horizontal acaba, inclusive o que restava do empurrão de um golpe
+        float insideArena = ClampToArena(Position.X);
+        if (insideArena != Position.X)
+        {
+            Position = new Vector2(insideArena, Position.Y);
+            Velocity = new Vector2(0, Velocity.Y);
+            _knockbackSpeed = 0f;
+        }
+        
         if (Position.Y >= Constants.GROUND_Y)
         {
             Position = new Vector2(Position.X, Constants.GROUND_Y);
@@ -280,6 +322,23 @@ public class Fighter : IDisposable
         {
             IsGrounded = false;
         }
+    }
+    
+    private float ClampToArena(float x)
+    {
+        return Math.Clamp(x, Constants.ARENA_LEFT + HalfWidth, Constants.ARENA_RIGHT - HalfWidth);
+    }
+    
+    /// <summary>
+    /// Desloca na horizontal sem mexer na velocidade nem no estado, até onde a arena permite.
+    /// Retorna quanto andou de fato.
+    /// </summary>
+    public float Shift(float distance)
+    {
+        float x = ClampToArena(Position.X + distance);
+        float moved = x - Position.X;
+        Position = new Vector2(x, Position.Y);
+        return moved;
     }
     
     public void Draw(SpriteBatch spriteBatch)

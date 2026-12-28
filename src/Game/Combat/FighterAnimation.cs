@@ -71,10 +71,8 @@ public class FighterAnimations : IDisposable
         
         if (File.Exists(atlasPath) && File.Exists(xmlPath))
         {
-            using var stream = File.OpenRead(atlasPath);
-            Texture2D texture = Texture2D.FromStream(graphicsDevice, stream, DefaultColorProcessors.PremultiplyAlpha);
-            
-            _atlas = new TextureAtlas(texture, xmlPath);
+            _atlas = LoadAtlas(graphicsDevice, atlasPath, xmlPath);
+            if (_atlas == null) return;
             
             FighterDataJson fighterData = null;
             
@@ -116,6 +114,27 @@ public class FighterAnimations : IDisposable
         else
         {
             Logger.Warning($"{_characterName}: sem sprites, PNG ou XML não encontrado em {basePath}");
+        }
+    }
+    
+    /// <summary>
+    /// PNG ou XML inválido não impede a luta: retorna null e o fighter usa o retângulo de fallback.
+    /// </summary>
+    private TextureAtlas LoadAtlas(GraphicsDevice graphicsDevice, string atlasPath, string xmlPath)
+    {
+        Texture2D texture = null;
+        
+        try
+        {
+            using var stream = File.OpenRead(atlasPath);
+            texture = Texture2D.FromStream(graphicsDevice, stream, DefaultColorProcessors.PremultiplyAlpha);
+            return new TextureAtlas(texture, xmlPath);
+        }
+        catch (Exception ex)
+        {
+            texture?.Dispose();
+            Logger.Error($"{_characterName}: falha ao carregar os sprites ({atlasPath}): {ex.Message}");
+            return null;
         }
     }
     
@@ -177,6 +196,7 @@ public class FighterAnimations : IDisposable
                     else
                     {
                         origin = new Vector2(rect.Width / 2, rect.Height / 2);
+                        Logger.Warning($"Frame de '{animName}' sem pivô em frame_offsets, usando o centro: {frameName}");
                     }
                     
                     frames.Add(new TextureRegion(rect, origin, foundName)

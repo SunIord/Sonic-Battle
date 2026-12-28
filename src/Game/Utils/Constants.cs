@@ -40,6 +40,15 @@ public static class Constants
     /// <summary>Y do pivô do fighter quando está no chão (não é a linha dos pés).</summary>
     public const float GROUND_Y = 580f;
     
+    // Arena: o cenário é fixo e ocupa a tela toda. A folga deixa visível o corpo nas poses mais largas que o idle
+    private const float ARENA_MARGIN = 16f;
+    public const float ARENA_LEFT = ARENA_MARGIN;
+    public const float ARENA_RIGHT = WINDOW_WIDTH - ARENA_MARGIN;
+    
+    // Posições iniciais, à mesma distância de cada parede
+    public const float PLAYER1_START_X = 240f;
+    public const float PLAYER2_START_X = WINDOW_WIDTH - PLAYER1_START_X;
+    
     // Debug
     /// <summary>Desenha hurtboxes (azul) e hitboxes (vermelho). A detecção funciona mesmo com false.</summary>
     public static readonly bool SHOW_COLLISION_DEBUG = true;

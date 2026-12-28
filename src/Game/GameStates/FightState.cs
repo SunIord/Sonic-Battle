@@ -17,8 +17,7 @@ public class FightState : IGameState, IDisposable
 {
     private const float KO_PAUSE = 0.5f;       // Segundos entre todos pararem e a vitória
     private const float MIN_VICTORY_TIME = 1f; // Antes do resultado, mesmo sem animação de vitória
-    private const float SCREEN_MARGIN = 50f;
-    private const float SCREEN_RETURN_SPEED = 900f;
+    private const float SEPARATION_SPEED = 600f; // px/s com que dois corpos sobrepostos se afastam
     
     private GraphicsDevice _graphicsDevice;
     private GameStateManager _stateManager;
@@ -26,6 +25,7 @@ public class FightState : IGameState, IDisposable
     
     private Fighter _player1;
     private Fighter _player2;
+    private int _player2Side = 1; // 1 = à direita do P1, -1 = à esquerda
     private FighterController _player1Controller;
     private FighterController _player2Controller;
     
@@ -63,8 +63,8 @@ public class FightState : IGameState, IDisposable
         _p2Character = player2Character;
         
         // Cria fighters
-        Vector2 p1StartPos = new Vector2(200, Constants.GROUND_Y);
-        Vector2 p2StartPos = new Vector2(1000, Constants.GROUND_Y);
+        Vector2 p1StartPos = new Vector2(Constants.PLAYER1_START_X, Constants.GROUND_Y);
+        Vector2 p2StartPos = new Vector2(Constants.PLAYER2_START_X, Constants.GROUND_Y);
         
         _player1 = new Fighter(_p1Character, p1StartPos, true, graphicsDevice);
         _player2 = new Fighter(_p2Character, p2StartPos, false, graphicsDevice);
@@ -138,8 +138,7 @@ public class FightState : IGameState, IDisposable
         _player1Controller.Update();
         _player2Controller.Update();
         
-        _player1.Update(deltaTime);
-        _player2.Update(deltaTime);
+        MoveFighters(deltaTime);
         
         // Só depois dos dois se moverem, para comparar posições do mesmo instante
         bool player1Connected = _player1Hits.Update();
@@ -151,6 +150,43 @@ public class FightState : IGameState, IDisposable
         
         if (_player1.IsKnockedOut || _player2.IsKnockedOut)
             BeginFinishing();
+    }
+    
+    private void MoveFighters(float deltaTime)
+    {
+        // Exatamente na mesma posição, vale o último lado em que estavam
+        float previousGap = _player2.Position.X - _player1.Position.X;
+        if (previousGap != 0f) _player2Side = Math.Sign(previousGap);
+        
+        _player1.Update(deltaTime);
+        _player2.Update(deltaTime);
+        
+        SeparateFighters(previousGap, deltaTime);
+    }
+    
+    /// <summary>
+    /// Impede que um atravesse o outro, só na horizontal: na altura de um pulo, passam livremente.
+    /// Cada um cede metade; quem está na parede não tem para onde ir, e o outro cede o resto.
+    /// </summary>
+    private void SeparateFighters(float previousGap, float deltaTime)
+    {
+        float bodies = _player1.BodyRadius + _player2.BodyRadius;
+        if (Math.Abs(_player2.Position.Y - _player1.Position.Y) >= bodies) return;
+        
+        float gap = _player2.Position.X - _player1.Position.X;
+        float overlap = bodies - gap * _player2Side;
+        if (overlap <= 0f) return;
+        
+        // O avanço deste frame é desfeito por inteiro; o que já havia (um caiu sobre o outro) sai aos poucos
+        float approach = Math.Max(0f, (previousGap - gap) * _player2Side);
+        float push = Math.Min(overlap, approach + SEPARATION_SPEED * deltaTime);
+        
+        Fighter left = _player2Side > 0 ? _player1 : _player2;
+        Fighter right = _player2Side > 0 ? _player2 : _player1;
+        
+        push += left.Shift(-push / 2f);
+        push -= right.Shift(push);
+        left.Shift(-push);
     }
     
     private void BeginFinishing()
@@ -173,11 +209,7 @@ public class FightState : IGameState, IDisposable
         _player1Controller.Release();
         _player2Controller.Release();
         
-        _player1.Update(deltaTime);
-        _player2.Update(deltaTime);
-        
-        BringToScreen(_player1, deltaTime);
-        BringToScreen(_player2, deltaTime);
+        MoveFighters(deltaTime);
         
         _phaseTimer += deltaTime;
         
@@ -224,21 +256,6 @@ public class FightState : IGameState, IDisposable
     {
         _phase = phase;
         _phaseTimer = 0f;
-    }
-    
-    /// <summary>
-    /// O cenário não tem paredes; no fim do round, traz de volta quem saiu ou foi lançado para fora da tela.
-    /// </summary>
-    private void BringToScreen(Fighter fighter, float deltaTime)
-    {
-        float width = _graphicsDevice.Viewport.Width;
-        
-        // Longe da tela, começa logo depois da borda, onde ainda não é visto
-        float x = Math.Clamp(fighter.Position.X, -SCREEN_MARGIN, width + SCREEN_MARGIN);
-        float step = SCREEN_RETURN_SPEED * deltaTime;
-        x += Math.Clamp(Math.Clamp(x, SCREEN_MARGIN, width - SCREEN_MARGIN) - x, -step, step);
-        
-        fighter.Position = new Vector2(x, fighter.Position.Y);
     }
     
     private void UpdateResultInput()

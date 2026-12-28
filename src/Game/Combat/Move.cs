@@ -19,6 +19,20 @@ public class Move
     /// </summary>
     public int MaxHitsPerTarget { get; init; } = 1;
     
+    // Reação de quem é atingido
+    
+    /// <summary>Segundos que o alvo fica sem controle.</summary>
+    public float Hitstun { get; init; } = 0.3f;
+    
+    /// <summary>
+    /// Velocidade inicial (px/s) com que o alvo é empurrado para longe do atacante. Diminui até zero
+    /// durante o hitstun, então a distância é cerca de Knockback * Hitstun / 2.
+    /// </summary>
+    public float Knockback { get; init; }
+    
+    /// <summary>Velocidade inicial (px/s) para cima. 0 = o alvo não sai do chão.</summary>
+    public float Lift { get; init; }
+    
     /// <summary>
     /// Golpe seguinte se a mesma tecla for pressionada durante este (null = fim do combo).
     /// </summary>

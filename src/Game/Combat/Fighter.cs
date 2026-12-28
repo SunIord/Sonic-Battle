@@ -75,6 +75,10 @@ public class Fighter : IDisposable
     private const float POSE_DURATION = 1.0f;
     private const float LANDING_DURATION = 0.3f;
     
+    // Reação a um golpe recebido
+    private float _hitstunDuration = 0f;
+    private float _knockbackSpeed = 0f;
+    
     // Controle de animação de pulo
     private string _currentJumpAnimation = "jump";
     private string _lastJumpPhase = "";
@@ -167,21 +171,23 @@ public class Fighter : IDisposable
                 Move followUp = CurrentMove.Next;
                 FighterState attackState = State;
                 
+                ReturnToNeutral();
+                
                 if (IsGrounded)
                 {
-                    SetState(FighterState.Idle);
-                    
                     // Quem toca a tecla logo após o fim do golpe também continua o combo
                     _followUp = followUp;
                     _followUpState = attackState;
                     _followUpTimer = COMBO_WINDOW;
                 }
-                else
-                {
-                    // Ataque aéreo: retoma o pulo/queda em vez de ficar em idle no ar
-                    _currentJumpAnimation = Velocity.Y < -50 ? "jump" : "fall";
-                    SetState(FighterState.Jump);
-                }
+            }
+        }
+        else if (State == FighterState.Hurt)
+        {
+            if (_stateTimer >= _hitstunDuration)
+            {
+                Velocity = new Vector2(0, Velocity.Y);
+                ReturnToNeutral();
             }
         }
         else if (State == FighterState.Pose)
@@ -238,6 +244,10 @@ public class Fighter : IDisposable
         }
         
         _moveset.Update(this, deltaTime);
+        
+        // No hitstun é o empurrão que move o fighter: perde força até zerar junto com ele
+        if (State == FighterState.Hurt)
+            Velocity = new Vector2(_knockbackSpeed * (1f - _stateTimer / _hitstunDuration), Velocity.Y);
         
         Position += Velocity * deltaTime;
         
@@ -327,6 +337,23 @@ public class Fighter : IDisposable
         Health = Math.Clamp(Health - damage, 0, MAX_HEALTH);
     }
     
+    /// <summary>
+    /// Reage a um golpe aceito: interrompe o que estava fazendo e fica sem controle por
+    /// <paramref name="duration"/> segundos. O empurrão substitui a velocidade anterior.
+    /// </summary>
+    public void EnterHitstun(float duration, Vector2 knockback)
+    {
+        SetState(FighterState.Hurt);
+        
+        _hitstunDuration = duration;
+        _knockbackSpeed = knockback.X;
+        Velocity = knockback;
+        
+        // Como no pulo: fora do chão, a gravidade assume e o traz de volta
+        if (knockback.Y < 0)
+            IsGrounded = false;
+    }
+    
     // Métodos de ação
     public void MoveLeft()
     {
@@ -354,7 +381,10 @@ public class Fighter : IDisposable
     
     public void StopMoving()
     {
-        // ✅ Sempre para o movimento horizontal, independente do estado
+        // Soltar as teclas não segura o empurrão de um golpe
+        if (State == FighterState.Hurt) return;
+        
+        // ✅ Fora isso, sempre para o movimento horizontal, independente do estado
         Velocity = new Vector2(0, Velocity.Y);
         
         // Se estiver correndo no chão, volta para Idle
@@ -450,6 +480,22 @@ public class Fighter : IDisposable
             Velocity = new Vector2(0, Velocity.Y);
     }
     
+    /// <summary>
+    /// Fim de um golpe ou de um hitstun: parado no chão, ou de volta ao pulo/queda se estiver no ar.
+    /// </summary>
+    private void ReturnToNeutral()
+    {
+        if (IsGrounded)
+        {
+            SetState(FighterState.Idle);
+        }
+        else
+        {
+            _currentJumpAnimation = Velocity.Y < -50 ? "jump" : "fall";
+            SetState(FighterState.Jump);
+        }
+    }
+    
     private bool TrySetState(FighterState newState)
     {
         if (State.CanTransitionTo(newState))
@@ -481,7 +527,7 @@ public class Fighter : IDisposable
         if (_hasAnimations && AnimatedSprite != null)
         {
             string animationName = GetAnimationNameForState(newState);
-            // Animações de ataque e crouch são opcionais: sem elas, mantém o idle
+            // Animações de ataque, crouch e hurt são opcionais: sem elas, mantém o idle
             var newAnimation = _animations.GetAnimation(animationName) ?? _animations.GetAnimation("idle");
             if (newAnimation != null)
             {
@@ -516,6 +562,7 @@ public class Fighter : IDisposable
             FighterState.AttackP => CurrentMove.Animation,
             FighterState.AttackO => CurrentMove.Animation,
             FighterState.Crouch => "crouch",
+            FighterState.Hurt => "hurt",
             FighterState.Pose => "idle",
             _ => "idle"
         };
@@ -538,7 +585,8 @@ public class Fighter : IDisposable
         return State != FighterState.AttackP &&
                State != FighterState.AttackO &&
                State != FighterState.Pose &&
-               State != FighterState.Crouch;
+               State != FighterState.Crouch &&
+               State != FighterState.Hurt;
     }
     
     public void ApplyColorShift(bool apply)

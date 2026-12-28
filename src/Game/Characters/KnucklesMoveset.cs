@@ -17,15 +17,24 @@ public class KnucklesMoveset : Moveset
     private const int DOUBLE_PUNCH_HIT_FRAME = 4; // Antes disso ele ainda está saltando para o soco
     
     // Combo da tecla P: Straight -> Chop -> Upper
-    private static readonly Move Upper = new Move("Upper Attack", "attack_upper", 9);
-    private static readonly Move Chop = new Move("Chop Attack", "attack_chop", 6, Upper, 5);
-    private static readonly Move Straight = new Move("Straight Attack", "attack_straight", 5, Chop, 5);
+    // Straight e Chop seguram e empurram pouco para o golpe seguinte alcançar; o Upper encerra e afasta
+    private static readonly Move Upper = new Move("Upper Attack", "attack_upper", 9)
+        { Hitstun = 0.5f, Knockback = 240f, Lift = 320f };
+    private static readonly Move Chop = new Move("Chop Attack", "attack_chop", 6, Upper, 5)
+        { Hitstun = 0.45f, Knockback = 35f };
+    private static readonly Move Straight = new Move("Straight Attack", "attack_straight", 5, Chop, 5)
+        { Hitstun = 0.38f, Knockback = 30f };
     
-    private static readonly Move MegatonHook = new Move("Megaton Hook", "attack_heavy", 18);
-    private static readonly Move DoublePunch = new Move("Double Punch", "attack_dash", 10);
-    private static readonly Move Enrage = new Move("Enrage", "attack_enrage", 12);
-    private static readonly Move AirHook = new Move("Air Hook", "attack_air", 8);
-    private static readonly Move GrinderAttack = new Move("Grinder Attack", "attack_grinder", 8);
+    private static readonly Move MegatonHook = new Move("Megaton Hook", "attack_heavy", 18)
+        { Hitstun = 0.6f, Knockback = 500f };
+    private static readonly Move DoublePunch = new Move("Double Punch", "attack_dash", 10)
+        { Hitstun = 0.4f, Knockback = 350f };
+    private static readonly Move Enrage = new Move("Enrage", "attack_enrage", 12)
+        { Hitstun = 0.5f, Knockback = 280f, Lift = 250f };
+    private static readonly Move AirHook = new Move("Air Hook", "attack_air", 8)
+        { Hitstun = 0.35f, Knockback = 200f, Lift = 150f };
+    private static readonly Move GrinderAttack = new Move("Grinder Attack", "attack_grinder", 8)
+        { Hitstun = 0.45f, Knockback = 520f };
     
     private bool _grinderUsed;
     private float _momentum; // Velocidade trazida da corrida para o golpe atual

@@ -7,9 +7,9 @@ namespace SonicBattleGame.Combat;
 /// </summary>
 public class Moveset
 {
-    private static readonly Move Light = new Move("Light Attack", "attack_light", 5);
-    private static readonly Move Heavy = new Move("Heavy Attack", "attack_heavy", 12);
-    private static readonly Move Air = new Move("Air Attack", "attack_air", 8);
+    private static readonly Move Light = new Move("Light Attack", "attack_light", 5) { Hitstun = 0.3f, Knockback = 60f };
+    private static readonly Move Heavy = new Move("Heavy Attack", "attack_heavy", 12) { Hitstun = 0.5f, Knockback = 300f };
+    private static readonly Move Air = new Move("Air Attack", "attack_air", 8) { Hitstun = 0.35f, Knockback = 200f };
     
     /// <summary>
     /// Escolhe o golpe da tecla P. Chamado antes da troca de estado, então

@@ -119,7 +119,7 @@ public class FightState : IGameState, IDisposable
     }
     
     /// <summary>
-    /// Transforma um contato em dano, se a regra do golpe ainda permitir.
+    /// Transforma um contato em dano e reação, se a regra do golpe ainda permitir.
     /// </summary>
     private static void RegisterHit(HitDetector detector)
     {
@@ -128,9 +128,16 @@ public class FightState : IGameState, IDisposable
         
         if (!attack.TryRegisterHit(target)) return;
         
-        target.TakeDamage(attack.Move.Damage);
-        Console.WriteLine($"[DAMAGE] {detector.AttackerLabel} -> {detector.DefenderLabel} | {attack.Move.Name} | " +
-                          $"{attack.Move.Damage} damage | {target.Health} HP remaining");
+        Move move = attack.Move;
+        target.TakeDamage(move.Damage);
+        
+        // Empurra para longe de quem atacou; exatamente na mesma posição, para onde ele está virado
+        int away = Math.Sign(target.Position.X - attack.Attacker.Position.X);
+        if (away == 0) away = attack.Attacker.FacingRight ? 1 : -1;
+        target.EnterHitstun(move.Hitstun, new Vector2(away * move.Knockback, -move.Lift));
+        
+        Console.WriteLine($"[DAMAGE] {detector.AttackerLabel} -> {detector.DefenderLabel} | {move.Name} | " +
+                          $"{move.Damage} damage | {target.Health} HP remaining");
     }
     
     public void Draw(SpriteBatch spriteBatch)

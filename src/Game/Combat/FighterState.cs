@@ -40,7 +40,13 @@ public enum FighterState
     /// <summary>
     /// AttackO - Ataque O (Prioridade 6)
     /// </summary>
-    AttackO = 6
+    AttackO = 6,
+    
+    /// <summary>
+    /// Hurt - Atingido, sem controle até o hitstun acabar (Prioridade 7). Por ser o mais alto,
+    /// nenhuma ação do jogador o interrompe; só um novo acerto o reinicia.
+    /// </summary>
+    Hurt = 7
 }
 
 /// <summary>

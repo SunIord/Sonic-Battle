@@ -9,9 +9,19 @@ using System;
 
 namespace SonicBattleGame.GameStates;
 
+/// <summary>
+/// Um round, do início ao resultado (ver RoundPhase). A revanche é um FightState novo:
+/// nada do round anterior sobrevive, então não há o que reiniciar.
+/// </summary>
 public class FightState : IGameState, IDisposable
 {
+    private const float KO_PAUSE = 0.5f;       // Segundos entre todos pararem e a vitória
+    private const float MIN_VICTORY_TIME = 1f; // Antes do resultado, mesmo sem animação de vitória
+    private const float SCREEN_MARGIN = 50f;
+    private const float SCREEN_RETURN_SPEED = 900f;
+    
     private GraphicsDevice _graphicsDevice;
+    private GameStateManager _stateManager;
     private BackgroundRenderer _backgroundRenderer;
     
     private Fighter _player1;
@@ -32,11 +42,20 @@ public class FightState : IGameState, IDisposable
     private CharacterData _p1Character;
     private CharacterData _p2Character;
     
+    // Fim do round
+    private RoundPhase _phase = RoundPhase.Fighting;
+    private float _phaseTimer = 0f;
+    private Fighter _winner; // Null até ser decidido, e no empate
+    private ResultPanel _resultPanel;
+    private bool _rematchWasPressed;
+    private bool _menuWasPressed;
+    
     private bool _disposed = false;
     
-    public FightState(GraphicsDevice graphicsDevice, CharacterData player1Character, CharacterData player2Character)
+    public FightState(GraphicsDevice graphicsDevice, GameStateManager stateManager, CharacterData player1Character, CharacterData player2Character)
     {
         _graphicsDevice = graphicsDevice;
+        _stateManager = stateManager;
         
         _backgroundRenderer = new BackgroundRenderer(graphicsDevice, Constants.BG_FIGHT);
         
@@ -71,6 +90,8 @@ public class FightState : IGameState, IDisposable
         
         _player2Controller = new FighterController(_player2,
             Keys.Left, Keys.Right, Keys.Up, Keys.Down, Keys.OemQuestion, Keys.N, Keys.M);
+        
+        if (Logger.GameEnabled) Logger.Game($"Round iniciado: {p1Label} x {p2Label}");
     }
     
     private void CreateHealthBars()
@@ -103,6 +124,17 @@ public class FightState : IGameState, IDisposable
         
         float deltaTime = (float)gameTime.ElapsedGameTime.TotalSeconds;
         
+        if (_phase == RoundPhase.Fighting)
+            UpdateFight(deltaTime);
+        else
+            UpdateEnding(deltaTime);
+        
+        // Por último: pode trocar de estado e liberar este
+        UpdateResultInput();
+    }
+    
+    private void UpdateFight(float deltaTime)
+    {
         _player1Controller.Update();
         _player2Controller.Update();
         
@@ -116,6 +148,123 @@ public class FightState : IGameState, IDisposable
         // Só depois de detectar os dois lados: golpes simultâneos valem para ambos
         if (player1Connected) RegisterHit(_player1Hits);
         if (player2Connected) RegisterHit(_player2Hits);
+        
+        if (_player1.IsKnockedOut || _player2.IsKnockedOut)
+            BeginFinishing();
+    }
+    
+    private void BeginFinishing()
+    {
+        SetPhase(RoundPhase.Finishing);
+        
+        // O golpe em andamento termina, mas não emenda em outro
+        _player1.CancelQueuedCombo();
+        _player2.CancelQueuedCombo();
+        
+        if (_player1.IsKnockedOut) Logger.Game($"KO: {_player1Hits.AttackerLabel}");
+        if (_player2.IsKnockedOut) Logger.Game($"KO: {_player2Hits.AttackerLabel}");
+    }
+    
+    /// <summary>
+    /// Do KO em diante: os fighters só terminam seus movimentos. Os detectores não rodam, então não há dano.
+    /// </summary>
+    private void UpdateEnding(float deltaTime)
+    {
+        _player1Controller.Release();
+        _player2Controller.Release();
+        
+        _player1.Update(deltaTime);
+        _player2.Update(deltaTime);
+        
+        BringToScreen(_player1, deltaTime);
+        BringToScreen(_player2, deltaTime);
+        
+        _phaseTimer += deltaTime;
+        
+        if (_phase == RoundPhase.Finishing)
+        {
+            if (!_player1.IsAtRest || !_player2.IsAtRest)
+                _phaseTimer = 0f;
+            else if (_phaseTimer >= KO_PAUSE)
+                DecideWinner();
+        }
+        else if (_phase == RoundPhase.Victory)
+        {
+            if (_phaseTimer >= MIN_VICTORY_TIME && _winner.IsAnimationOver)
+                SetPhase(RoundPhase.Result);
+        }
+    }
+    
+    private void DecideWinner()
+    {
+        Rectangle panelBounds = new Rectangle(_graphicsDevice.Viewport.Width / 2 - 300, 180, 600, 160);
+        
+        if (_player1.IsKnockedOut && _player2.IsKnockedOut)
+        {
+            Logger.Game("Empate");
+            _resultPanel = new ResultPanel(panelBounds, Color.White, "DRAW!", "DOUBLE K.O.");
+            SetPhase(RoundPhase.Result);
+            return;
+        }
+        
+        bool player1Won = _player2.IsKnockedOut;
+        _winner = player1Won ? _player1 : _player2;
+        
+        Logger.Game($"Vencedor: {(player1Won ? _player1Hits : _player2Hits).AttackerLabel}");
+        _resultPanel = new ResultPanel(panelBounds,
+            player1Won ? SelectionColors.Player1 : SelectionColors.Player2,
+            player1Won ? "PLAYER 1 WINS!" : "PLAYER 2 WINS!",
+            _winner.CharacterData.Name);
+        
+        _winner.Celebrate();
+        SetPhase(RoundPhase.Victory);
+    }
+    
+    private void SetPhase(RoundPhase phase)
+    {
+        _phase = phase;
+        _phaseTimer = 0f;
+    }
+    
+    /// <summary>
+    /// O cenário não tem paredes; no fim do round, traz de volta quem saiu ou foi lançado para fora da tela.
+    /// </summary>
+    private void BringToScreen(Fighter fighter, float deltaTime)
+    {
+        float width = _graphicsDevice.Viewport.Width;
+        
+        // Longe da tela, começa logo depois da borda, onde ainda não é visto
+        float x = Math.Clamp(fighter.Position.X, -SCREEN_MARGIN, width + SCREEN_MARGIN);
+        float step = SCREEN_RETURN_SPEED * deltaTime;
+        x += Math.Clamp(Math.Clamp(x, SCREEN_MARGIN, width - SCREEN_MARGIN) - x, -step, step);
+        
+        fighter.Position = new Vector2(x, fighter.Position.Y);
+    }
+    
+    private void UpdateResultInput()
+    {
+        KeyboardState keyboard = Keyboard.GetState();
+        bool rematch = keyboard.IsKeyDown(Keys.Space) || keyboard.IsKeyDown(Keys.Enter);
+        bool menu = keyboard.IsKeyDown(Keys.Back);
+        
+        // Acompanha as teclas desde o começo: uma já segurada quando o resultado aparece não conta
+        bool rematchPressed = rematch && !_rematchWasPressed;
+        bool menuPressed = menu && !_menuWasPressed;
+        _rematchWasPressed = rematch;
+        _menuWasPressed = menu;
+        
+        if (_phase != RoundPhase.Result) return;
+        
+        if (rematchPressed)
+        {
+            Logger.Game("Revanche");
+            _stateManager.ChangeState(new FightState(_graphicsDevice, _stateManager, _p1Character, _p2Character));
+        }
+        else if (menuPressed)
+        {
+            Logger.Game("Volta ao menu");
+            _stateManager.ChangeState(new MenuState(_graphicsDevice, _font, _stateManager));
+        }
     }
     
     /// <summary>
@@ -134,7 +283,12 @@ public class FightState : IGameState, IDisposable
         // Empurra para longe de quem atacou; exatamente na mesma posição, para onde ele está virado
         int away = Math.Sign(target.Position.X - attack.Attacker.Position.X);
         if (away == 0) away = attack.Attacker.FacingRight ? 1 : -1;
-        target.EnterHitstun(move.Hitstun, new Vector2(away * move.Knockback, -move.Lift));
+        Vector2 knockback = new Vector2(away * move.Knockback, -move.Lift);
+        
+        if (target.Health > 0)
+            target.EnterHitstun(move.Hitstun, knockback);
+        else
+            target.KnockOut(knockback);
         
         if (Logger.CombatEnabled)
         {
@@ -163,6 +317,9 @@ public class FightState : IGameState, IDisposable
         
         _player1HealthBar.Draw(spriteBatch, _pixel, _font, _player1.Health, Fighter.MAX_HEALTH);
         _player2HealthBar.Draw(spriteBatch, _pixel, _font, _player2.Health, Fighter.MAX_HEALTH);
+        
+        if (_phase == RoundPhase.Result)
+            _resultPanel.Draw(spriteBatch, _pixel, _font);
     }
     
     public void Dispose()

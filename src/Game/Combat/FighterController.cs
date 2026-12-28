@@ -37,6 +37,15 @@ public class FighterController
         _attackOKey = attackO;
     }
     
+    /// <summary>
+    /// Fim do round: ignora o teclado, como se o jogador tivesse soltado todas as teclas.
+    /// </summary>
+    public void Release()
+    {
+        _fighter.StopMoving();
+        _fighter.StandUp();
+    }
+    
     public void Update()
     {
         KeyboardState keyboard = Keyboard.GetState();

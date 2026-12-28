@@ -19,7 +19,7 @@ vertices   => points in sprite coordinate system (x0,y0,x1,y1,x2,y2, ...)
 verticesUV => points in sheet coordinate system (x0,y0,x1,y1,x2,y2, ...)
 triangles  => sprite triangulation, 3 vertex indices per triangle
 -->
-<TextureAtlas imagePath="knuckles-frames.png" width="1694" height="382">
+<TextureAtlas imagePath="knuckles-frames.png" width="1694" height="530">
     <sprite n="falling-knuckles1.png" x="0" y="0" w="60" h="70"/>
     <sprite n="falling-knuckles2.png" x="60" y="0" w="72" h="70"/>
     <sprite n="falling-knuckles3.png" x="132" y="0" w="74" h="70"/>
@@ -122,4 +122,29 @@ triangles  => sprite triangulation, 3 vertex indices per triangle
     <sprite n="attack_grinder-knuckles4.png" x="942" y="314" w="84" h="44"/>
     <sprite n="attack_grinder-knuckles5.png" x="1028" y="314" w="74" h="46"/>
     <sprite n="attack_grinder-knuckles6.png" x="1104" y="314" w="66" h="56"/>
+    <sprite n="ko_fall-knuckles1.png" x="0" y="384" w="58" h="70"/>
+    <sprite n="ko_fall-knuckles2.png" x="60" y="384" w="66" h="64"/>
+    <sprite n="ko_fall-knuckles3.png" x="128" y="384" w="66" h="54"/>
+    <sprite n="defeated-knuckles1.png" x="196" y="384" w="62" h="48"/>
+    <sprite n="defeated-knuckles2.png" x="260" y="384" w="66" h="52"/>
+    <sprite n="defeated-knuckles3.png" x="328" y="384" w="72" h="52"/>
+    <sprite n="defeated-knuckles4.png" x="402" y="384" w="72" h="48"/>
+    <sprite n="defeated-knuckles5.png" x="476" y="384" w="70" h="62"/>
+    <sprite n="defeated-knuckles6.png" x="548" y="384" w="70" h="44"/>
+    <sprite n="victory-knuckles1.png" x="0" y="456" w="52" h="68"/>
+    <sprite n="victory-knuckles2.png" x="54" y="456" w="76" h="68"/>
+    <sprite n="victory-knuckles3.png" x="132" y="456" w="50" h="70"/>
+    <sprite n="victory-knuckles4.png" x="184" y="456" w="62" h="72"/>
+    <sprite n="victory-knuckles5.png" x="248" y="456" w="58" h="74"/>
+    <sprite n="victory-knuckles6.png" x="308" y="456" w="44" h="70"/>
+    <sprite n="victory-knuckles7.png" x="354" y="456" w="46" h="72"/>
+    <sprite n="victory-knuckles8.png" x="402" y="456" w="44" h="72"/>
+    <sprite n="victory-knuckles9.png" x="448" y="456" w="46" h="72"/>
+    <sprite n="victory-knuckles10.png" x="496" y="456" w="46" h="72"/>
+    <sprite n="victory-knuckles11.png" x="544" y="456" w="46" h="72"/>
+    <sprite n="victory-knuckles12.png" x="592" y="456" w="48" h="72"/>
+    <sprite n="victory-knuckles13.png" x="642" y="456" w="52" h="72"/>
+    <sprite n="victory-knuckles14.png" x="696" y="456" w="54" h="72"/>
+    <sprite n="victory-knuckles15.png" x="752" y="456" w="46" h="72"/>
+    <sprite n="victory-knuckles16.png" x="800" y="456" w="46" h="72"/>
 </TextureAtlas>

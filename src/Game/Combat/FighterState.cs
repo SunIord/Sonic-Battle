@@ -12,7 +12,7 @@ public enum FighterState
     Idle = 0,
     
     /// <summary>
-    /// Pose - Animação de vitória/taunt (Prioridade 1)
+    /// Pose - Provocação do jogador (Prioridade 1). Não é a comemoração do fim do round: essa é Victory.
     /// </summary>
     Pose = 1,
     
@@ -43,10 +43,27 @@ public enum FighterState
     AttackO = 6,
     
     /// <summary>
-    /// Hurt - Atingido, sem controle até o hitstun acabar (Prioridade 7). Por ser o mais alto,
-    /// nenhuma ação do jogador o interrompe; só um novo acerto o reinicia.
+    /// Hurt - Atingido, sem controle até o hitstun acabar (Prioridade 7). Por estar acima de todas
+    /// as ações do jogador, nenhuma o interrompe; só um novo acerto o reinicia.
     /// </summary>
-    Hurt = 7
+    Hurt = 7,
+    
+    // Fim do round: nenhum destes termina sozinho, o próximo round cria fighters novos
+    
+    /// <summary>
+    /// Victory - Comemoração do vencedor (Prioridade 8)
+    /// </summary>
+    Victory = 8,
+    
+    /// <summary>
+    /// KO - Vida zerada: caindo com o último golpe (Prioridade 9)
+    /// </summary>
+    KO = 9,
+    
+    /// <summary>
+    /// Defeated - No chão depois do KO, até o fim do round (Prioridade 10)
+    /// </summary>
+    Defeated = 10
 }
 
 /// <summary>

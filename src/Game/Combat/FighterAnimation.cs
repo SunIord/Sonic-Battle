@@ -316,6 +316,9 @@ public class FighterAnimations : IDisposable
                     loop = false;
                     break;
                 case "hurt":
+                case "ko_fall":
+                case "defeated":
+                case "victory":
                     frameDuration = 100f;
                     loop = false;
                     break;

@@ -19,6 +19,11 @@ public class Fighter : IDisposable
     private const float JUMP_FORCE = -600f;
     private const float MOVE_SPEED = 300f;
     
+    // KO: o último golpe derruba com pelo menos esta força, mesmo que seja um golpe leve
+    private const float KO_MIN_PUSH = 180f;
+    private const float KO_MIN_LIFT = 350f;
+    private const float KO_FRICTION = 1500f; // Desaceleração (px/s²) deslizando no chão
+    
     // Estado
     public Vector2 Position { get; set; }
     public Vector2 Velocity { get; set; }
@@ -29,6 +34,7 @@ public class Fighter : IDisposable
     // Vida
     public const int MAX_HEALTH = 100;
     public int Health { get; private set; } = MAX_HEALTH;
+    public bool IsKnockedOut => State == FighterState.KO || State == FighterState.Defeated;
     
     /// <summary>
     /// Posição em pixels inteiros: em posição fracionada a filtragem linear mistura pixels do
@@ -39,6 +45,13 @@ public class Fighter : IDisposable
     // Visual
     public AnimatedSprite AnimatedSprite { get; private set; }
     public CharacterData CharacterData { get; private set; }
+    
+    /// <summary>A animação atual não tem mais o que mostrar: já chegou ao último frame, ou é um loop.</summary>
+    public bool IsAnimationOver => AnimatedSprite.Animation == null || AnimatedSprite.Animation.Loop || AnimatedSprite.IsFinished;
+    
+    /// <summary>Terminou o que estava fazendo: parado em pé, ou caído e imóvel depois do KO.</summary>
+    public bool IsAtRest => State == FighterState.Idle ||
+                            (State == FighterState.Defeated && Velocity.X == 0f && IsAnimationOver);
     
     // Golpes
     /// <summary>Execução do ataque em andamento, ou null fora de um ataque. Cada golpe iniciado cria outra.</summary>
@@ -190,6 +203,10 @@ public class Fighter : IDisposable
                 ReturnToNeutral();
             }
         }
+        else if (State == FighterState.KO)
+        {
+            if (IsGrounded) SetState(FighterState.Defeated);
+        }
         else if (State == FighterState.Pose)
         {
             if (_stateTimer >= POSE_DURATION)
@@ -248,6 +265,8 @@ public class Fighter : IDisposable
         // No hitstun é o empurrão que move o fighter: perde força até zerar junto com ele
         if (State == FighterState.Hurt)
             Velocity = new Vector2(_knockbackSpeed * (1f - _stateTimer / _hitstunDuration), Velocity.Y);
+        else if (State == FighterState.Defeated)
+            Velocity = new Vector2(Math.Sign(Velocity.X) * Math.Max(0f, Math.Abs(Velocity.X) - KO_FRICTION * deltaTime), Velocity.Y);
         
         Position += Velocity * deltaTime;
         
@@ -276,10 +295,12 @@ public class Fighter : IDisposable
     // Colisão: sempre calculada a partir do frame atual, então nunca sobra de outra animação
     
     /// <summary>
-    /// Áreas do corpo que podem ser atingidas, em coordenadas da tela.
+    /// Áreas do corpo que podem ser atingidas, em coordenadas da tela. Vazio depois do KO.
     /// </summary>
     public IReadOnlyList<Circle> GetHurtboxes()
     {
+        if (IsKnockedOut) return Array.Empty<Circle>();
+        
         return ToScreen(AnimatedSprite.CurrentFrame?.Hurtboxes) ?? GetDefaultHurtboxes();
     }
     
@@ -343,6 +364,8 @@ public class Fighter : IDisposable
     /// </summary>
     public void EnterHitstun(float duration, Vector2 knockback)
     {
+        if (IsKnockedOut) return;
+        
         SetState(FighterState.Hurt);
         
         _hitstunDuration = duration;
@@ -352,6 +375,40 @@ public class Fighter : IDisposable
         // Como no pulo: fora do chão, a gravidade assume e o traz de volta
         if (knockback.Y < 0)
             IsGrounded = false;
+    }
+    
+    /// <summary>
+    /// Golpe que zerou a vida: interrompe tudo e derruba o fighter, que fica no chão até o fim do round.
+    /// </summary>
+    public void KnockOut(Vector2 knockback)
+    {
+        if (IsKnockedOut) return;
+        
+        // Cai sempre de costas, de frente para o golpe que o derrubou
+        if (knockback.X != 0f) FacingRight = knockback.X < 0f;
+        
+        float push = Math.Max(Math.Abs(knockback.X), KO_MIN_PUSH);
+        Velocity = new Vector2(FacingRight ? -push : push, Math.Min(knockback.Y, -KO_MIN_LIFT));
+        IsGrounded = false;
+        SetState(FighterState.KO);
+    }
+    
+    /// <summary>
+    /// Comemora a vitória e fica na pose final. Sem animação própria, permanece no idle.
+    /// </summary>
+    public void Celebrate()
+    {
+        Velocity = new Vector2(0, Velocity.Y);
+        SetState(FighterState.Victory);
+    }
+    
+    /// <summary>
+    /// Esquece o golpe que o jogador já tinha pedido como continuação do combo.
+    /// </summary>
+    public void CancelQueuedCombo()
+    {
+        _comboQueued = false;
+        _followUp = null;
     }
     
     // Métodos de ação
@@ -382,7 +439,7 @@ public class Fighter : IDisposable
     public void StopMoving()
     {
         // Soltar as teclas não segura o empurrão de um golpe
-        if (State == FighterState.Hurt) return;
+        if (State == FighterState.Hurt || IsKnockedOut) return;
         
         // ✅ Fora isso, sempre para o movimento horizontal, independente do estado
         Velocity = new Vector2(0, Velocity.Y);
@@ -513,8 +570,7 @@ public class Fighter : IDisposable
         
         bool isAttack = newState == FighterState.AttackP || newState == FighterState.AttackO;
         _isAirAttack = isAttack && !IsGrounded;
-        _comboQueued = false;
-        _followUp = null;
+        CancelQueuedCombo();
         if (!isAttack) CurrentAttack = null;
         
         if (newState != FighterState.Jump)
@@ -527,14 +583,23 @@ public class Fighter : IDisposable
         if (_hasAnimations && AnimatedSprite != null)
         {
             string animationName = GetAnimationNameForState(newState);
-            // Animações de ataque, crouch e hurt são opcionais: sem elas, mantém o idle
-            var newAnimation = _animations.GetAnimation(animationName) ?? _animations.GetAnimation("idle");
+            var newAnimation = _animations.GetAnimation(animationName);
+            
+            // Só o idle é obrigatório: sem a animação própria, o KO usa a de golpe recebido e o resto, o idle
+            if (newAnimation == null && IsKnockedOut)
+                newAnimation = _animations.GetAnimation("hurt");
+            newAnimation ??= _animations.GetAnimation("idle");
+            
             if (newAnimation != null)
             {
                 AnimatedSprite.Animation = newAnimation;
                 AnimatedSprite.ResetAnimation();
             }
         }
+        
+        // Derrota genérica, para quem não tem a animação: deita o próprio sprite, de costas
+        if (newState == FighterState.Defeated && AnimatedSprite.Animation?.Name != "defeated")
+            AnimatedSprite.Rotation = FacingRight ? -MathHelper.PiOver2 : MathHelper.PiOver2;
     }
     
     private void SetJumpAnimation(string jumpPhase)
@@ -563,6 +628,9 @@ public class Fighter : IDisposable
             FighterState.AttackO => CurrentMove.Animation,
             FighterState.Crouch => "crouch",
             FighterState.Hurt => "hurt",
+            FighterState.KO => "ko_fall",
+            FighterState.Defeated => "defeated",
+            FighterState.Victory => "victory",
             FighterState.Pose => "idle",
             _ => "idle"
         };
@@ -582,11 +650,7 @@ public class Fighter : IDisposable
     
     private bool CanMove()
     {
-        return State != FighterState.AttackP &&
-               State != FighterState.AttackO &&
-               State != FighterState.Pose &&
-               State != FighterState.Crouch &&
-               State != FighterState.Hurt;
+        return State == FighterState.Idle || State == FighterState.Run || State == FighterState.Jump;
     }
     
     public void ApplyColorShift(bool apply)

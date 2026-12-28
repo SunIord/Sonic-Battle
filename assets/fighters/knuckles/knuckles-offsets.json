@@ -253,6 +253,60 @@
         "attack_grinder-knuckles4": [{ "x": 70, "y": 36, "radius": 8 }, { "x": 62, "y": 36, "radius": 6 }, { "x": 74, "y": 16, "radius": 8 }],
         "attack_grinder-knuckles5": [{ "x": 59, "y": 33, "radius": 8 }, { "x": 50, "y": 33, "radius": 6 }, { "x": 66, "y": 16, "radius": 7 }]
       }
+    },
+    
+    "ko_fall": {
+      "frame_names": [
+        "hurt-knuckles1",
+        "hurt-knuckles2",
+        "ko_fall-knuckles1",
+        "ko_fall-knuckles2",
+        "ko_fall-knuckles3"
+      ],
+      "frame_durations_ms": [50, 60, 80, 90, 90],
+      "loop": false
+    },
+    
+    "defeated": {
+      "frame_names": [
+        "defeated-knuckles1",
+        "defeated-knuckles2",
+        "defeated-knuckles3",
+        "defeated-knuckles4",
+        "defeated-knuckles5",
+        "defeated-knuckles6"
+      ],
+      "frame_durations_ms": [60, 60, 70, 80, 100, 200],
+      "loop": false
+    },
+    
+    "victory": {
+      "frame_names": [
+        "victory-knuckles1",
+        "victory-knuckles2",
+        "victory-knuckles3",
+        "victory-knuckles4",
+        "victory-knuckles5",
+        "victory-knuckles6",
+        "victory-knuckles7",
+        "victory-knuckles8",
+        "victory-knuckles9",
+        "victory-knuckles10",
+        "victory-knuckles11",
+        "victory-knuckles12",
+        "victory-knuckles13",
+        "victory-knuckles14",
+        "victory-knuckles10",
+        "victory-knuckles11",
+        "victory-knuckles12",
+        "victory-knuckles13",
+        "victory-knuckles14",
+        "victory-knuckles10",
+        "victory-knuckles15",
+        "victory-knuckles16"
+      ],
+      "frame_durations_ms": [60, 80, 60, 50, 90, 70, 70, 70, 70, 70, 60, 60, 60, 60, 60, 60, 60, 60, 60, 60, 100, 400],
+      "loop": false
     }
   },
   
@@ -370,7 +424,35 @@
     "attack_grinder-knuckles3": { "x": 43, "y": 18 },
     "attack_grinder-knuckles4": { "x": 43, "y": 18 },
     "attack_grinder-knuckles5": { "x": 37, "y": 18 },
-    "attack_grinder-knuckles6": { "x": 33, "y": 22 }
+    "attack_grinder-knuckles6": { "x": 33, "y": 22 },
+    
+    "ko_fall-knuckles1": { "x": 39, "y": 32 },
+    "ko_fall-knuckles2": { "x": 41, "y": 28 },
+    "ko_fall-knuckles3": { "x": 41, "y": 24 },
+    
+    "defeated-knuckles1": { "x": 37, "y": 6 },
+    "defeated-knuckles2": { "x": 37, "y": 4 },
+    "defeated-knuckles3": { "x": 35, "y": 4 },
+    "defeated-knuckles4": { "x": 35, "y": 0 },
+    "defeated-knuckles5": { "x": 37, "y": 14 },
+    "defeated-knuckles6": { "x": 37, "y": -4 },
+    
+    "victory-knuckles1": { "x": 29, "y": 34 },
+    "victory-knuckles2": { "x": 49, "y": 34 },
+    "victory-knuckles3": { "x": 31, "y": 36 },
+    "victory-knuckles4": { "x": 29, "y": 38 },
+    "victory-knuckles5": { "x": 31, "y": 40 },
+    "victory-knuckles6": { "x": 23, "y": 36 },
+    "victory-knuckles7": { "x": 25, "y": 38 },
+    "victory-knuckles8": { "x": 23, "y": 38 },
+    "victory-knuckles9": { "x": 25, "y": 38 },
+    "victory-knuckles10": { "x": 25, "y": 38 },
+    "victory-knuckles11": { "x": 25, "y": 38 },
+    "victory-knuckles12": { "x": 25, "y": 38 },
+    "victory-knuckles13": { "x": 25, "y": 38 },
+    "victory-knuckles14": { "x": 25, "y": 38 },
+    "victory-knuckles15": { "x": 25, "y": 38 },
+    "victory-knuckles16": { "x": 25, "y": 38 }
   },
   
   "hurtboxes": {

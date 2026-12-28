@@ -24,7 +24,8 @@ https://www.sonicgalaxy.net/wp-content/img/sprites/gba/sb/sonic-2.gif
 - **Arquivo usado:** https://www.sonicgalaxy.net/wp-content/img/sprites/gba/sa/sonic-5.png, baixado em 2026-12-28
 - **Identificação:** a folha não dá nome às sequências; foram reconhecidas pelos desenhos.
 - **Cores:** as 14 cores foram trocadas, uma a uma, pelas equivalentes da paleta de Sonic Battle (diferença de até
-  13 em 255 por canal). Nenhum pixel foi redesenhado.
+  13 em 255 por canal). O reflexo azul-claro da bola do Spin Dash não tem equivalente e manteve a cor original.
+  Nenhum pixel foi redesenhado.
 
 ## Animações
 
@@ -40,6 +41,9 @@ https://www.sonicgalaxy.net/wp-content/img/sprites/gba/sb/sonic-2.gif
 | `brake` | Sonic Advance | 3 | 33, depois 67 cada | Derrapagem ao inverter a direção correndo |
 | `brake_turn` | Sonic Advance | 4 | 45 cada | Fim da derrapagem, virando o corpo |
 | `bored`, `bored_loop` | Sonic Advance | 18 | Os do jogo original | Depois de 6 s parado; só `bored_loop` se repete |
+| `spin_charge` | Sonic Advance, bola achatada | 4 | 36 cada | Spin Dash carregando; acelera com a carga |
+| `spin_charge_full` | Sonic Advance, bola esticada | 4 | 36 cada | Spin Dash com a carga completa |
+| `spin_dash` | Sonic Advance, frames de `jump` | 4 | 36 cada | Rolando no chão; o ritmo segue o impulso |
 
 - Conferido na descompilação de Sonic Advance, https://github.com/SAT-R/sa1 (`src/data/animations/animations.c` e
   `src/game/stage/player.c`; só os dados foram consultados):
@@ -52,6 +56,8 @@ https://www.sonicgalaxy.net/wp-content/img/sprites/gba/sb/sonic-2.gif
 - Em `walk`, o pé apoiado recua cerca de 14 px por frame: a 140 px/s ele fica parado no chão.
 - `fall` repete os frames de `jump`. Com 36 ms por frame, um giro completo termina quando a queda começa,
   então a troca de animação não aparece.
+- No jogo original, a bola esticada aparece a cada aperto do botão; aqui, ela indica a carga completa.
+- `roll-sonic` usa no atlas as mesmas regiões de `jump-sonic`; só o pivô muda, para a bola encostar no chão.
 - Quais animações tocar e em que ritmo: `src/Game/Characters/SonicMoveset.cs`.
 
 ## Formato
@@ -61,3 +67,4 @@ https://www.sonicgalaxy.net/wp-content/img/sprites/gba/sb/sonic-2.gif
   `x` é o centro dos sapatos no `idle` e no `crouch`. Em `walk`, `run`, `jump`, `brake` e `brake-turn`, os pivôs seguem
   o alinhamento das células da folha, o mesmo para todos os frames da sequência.
 - `hurtboxes`: cabeça e corpo. Luvas e pontas dos espinhos ficam de fora.
+- `hitboxes` de `spin_dash`: passam dos lados da bola, porque os corpos se separam antes de ela encostar no oponente.

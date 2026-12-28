@@ -44,6 +44,7 @@ public class FighterController
     {
         _fighter.StopMoving(deltaTime);
         _fighter.StandUp();
+        _fighter.IsAttackOHeld = false;
     }
     
     public void Update(float deltaTime)
@@ -103,6 +104,7 @@ public class FighterController
         
         // Attack O
         bool attackOPressed = keyboard.IsKeyDown(_attackOKey);
+        _fighter.IsAttackOHeld = attackOPressed;
         if (attackOPressed && !_attackOWasPressed)
         {
             _fighter.AttackO();

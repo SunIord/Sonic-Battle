@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- n = nome do sprite; x, y, w, h = região na textura, em pixels -->
-<TextureAtlas imagePath="sonic-frames.png" width="462" height="566">
+<TextureAtlas imagePath="sonic-frames.png" width="462" height="618">
     <sprite n="idle_sonic1.png" x="0" y="0" w="44" h="64"/>
     <sprite n="idle_sonic2.png" x="46" y="0" w="44" h="68"/>
     <sprite n="idle_sonic3.png" x="92" y="0" w="48" h="70"/>
@@ -52,4 +52,16 @@
     <sprite n="bored-sonic16.png" x="276" y="496" w="44" h="70"/>
     <sprite n="bored-sonic17.png" x="322" y="496" w="50" h="70"/>
     <sprite n="bored-sonic18.png" x="374" y="496" w="50" h="70"/>
+    <sprite n="spin-sonic1.png" x="0" y="568" w="44" h="46"/>
+    <sprite n="spin-sonic2.png" x="46" y="568" w="44" h="44"/>
+    <sprite n="spin-sonic3.png" x="92" y="568" w="40" h="42"/>
+    <sprite n="spin-sonic4.png" x="134" y="568" w="48" h="46"/>
+    <sprite n="spin-full-sonic1.png" x="184" y="568" w="46" h="50"/>
+    <sprite n="spin-full-sonic2.png" x="232" y="568" w="40" h="46"/>
+    <sprite n="spin-full-sonic3.png" x="274" y="568" w="40" h="46"/>
+    <sprite n="spin-full-sonic4.png" x="316" y="568" w="46" h="50"/>
+    <sprite n="roll-sonic1.png" x="0" y="276" w="48" h="48"/>
+    <sprite n="roll-sonic2.png" x="50" y="276" w="44" h="44"/>
+    <sprite n="roll-sonic3.png" x="96" y="276" w="48" h="48"/>
+    <sprite n="roll-sonic4.png" x="146" y="276" w="52" h="52"/>
 </TextureAtlas>

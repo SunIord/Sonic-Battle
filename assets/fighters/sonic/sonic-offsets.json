@@ -168,6 +168,45 @@
       ],
       "frame_durations_ms": [333, 133, 200, 133, 133, 133, 333, 100, 1333, 133, 200, 133, 133, 133, 333, 100],
       "loop": true
+    },
+    
+    "spin_charge": {
+      "frame_names": [
+        "spin-sonic1",
+        "spin-sonic2",
+        "spin-sonic3",
+        "spin-sonic4"
+      ],
+      "frame_duration_ms": 36,
+      "loop": true
+    },
+    
+    "spin_charge_full": {
+      "frame_names": [
+        "spin-full-sonic1",
+        "spin-full-sonic2",
+        "spin-full-sonic3",
+        "spin-full-sonic4"
+      ],
+      "frame_duration_ms": 36,
+      "loop": true
+    },
+    
+    "spin_dash": {
+      "frame_names": [
+        "roll-sonic1",
+        "roll-sonic2",
+        "roll-sonic3",
+        "roll-sonic4"
+      ],
+      "frame_duration_ms": 36,
+      "loop": true,
+      "hitboxes": {
+        "roll-sonic1": [{ "x": 10, "y": 22, "radius": 24 }, { "x": 38, "y": 22, "radius": 24 }],
+        "roll-sonic2": [{ "x": 8, "y": 20, "radius": 24 }, { "x": 36, "y": 20, "radius": 24 }],
+        "roll-sonic3": [{ "x": 10, "y": 22, "radius": 24 }, { "x": 38, "y": 22, "radius": 24 }],
+        "roll-sonic4": [{ "x": 12, "y": 24, "radius": 24 }, { "x": 40, "y": 24, "radius": 24 }]
+      }
     }
   },
   
@@ -229,7 +268,22 @@
     "bored-sonic15": { "x": 34, "y": 36 },
     "bored-sonic16": { "x": 20, "y": 36 },
     "bored-sonic17": { "x": 20, "y": 36 },
-    "bored-sonic18": { "x": 20, "y": 36 }
+    "bored-sonic18": { "x": 20, "y": 36 },
+    
+    "spin-sonic1": { "x": 22, "y": 12 },
+    "spin-sonic2": { "x": 22, "y": 10 },
+    "spin-sonic3": { "x": 20, "y": 8 },
+    "spin-sonic4": { "x": 24, "y": 12 },
+    
+    "spin-full-sonic1": { "x": 20, "y": 16 },
+    "spin-full-sonic2": { "x": 18, "y": 12 },
+    "spin-full-sonic3": { "x": 18, "y": 12 },
+    "spin-full-sonic4": { "x": 20, "y": 16 },
+    
+    "roll-sonic1": { "x": 24, "y": 12 },
+    "roll-sonic2": { "x": 22, "y": 10 },
+    "roll-sonic3": { "x": 24, "y": 12 },
+    "roll-sonic4": { "x": 26, "y": 14 }
   },
   
   "hurtboxes": {
@@ -290,6 +344,21 @@
     "bored-sonic15": [{ "x": 36, "y": 24, "radius": 18 }, { "x": 34, "y": 53, "radius": 17 }],
     "bored-sonic16": [{ "x": 22, "y": 24, "radius": 18 }, { "x": 20, "y": 53, "radius": 17 }],
     "bored-sonic17": [{ "x": 22, "y": 24, "radius": 18 }, { "x": 20, "y": 53, "radius": 17 }],
-    "bored-sonic18": [{ "x": 22, "y": 24, "radius": 18 }, { "x": 20, "y": 53, "radius": 17 }]
+    "bored-sonic18": [{ "x": 22, "y": 24, "radius": 18 }, { "x": 20, "y": 53, "radius": 17 }],
+    
+    "spin-sonic1": [{ "x": 22, "y": 24, "radius": 21 }],
+    "spin-sonic2": [{ "x": 22, "y": 22, "radius": 21 }],
+    "spin-sonic3": [{ "x": 20, "y": 20, "radius": 21 }],
+    "spin-sonic4": [{ "x": 24, "y": 24, "radius": 21 }],
+    
+    "spin-full-sonic1": [{ "x": 20, "y": 28, "radius": 21 }],
+    "spin-full-sonic2": [{ "x": 18, "y": 24, "radius": 21 }],
+    "spin-full-sonic3": [{ "x": 18, "y": 24, "radius": 21 }],
+    "spin-full-sonic4": [{ "x": 20, "y": 28, "radius": 21 }],
+    
+    "roll-sonic1": [{ "x": 24, "y": 22, "radius": 22 }],
+    "roll-sonic2": [{ "x": 22, "y": 20, "radius": 22 }],
+    "roll-sonic3": [{ "x": 24, "y": 22, "radius": 22 }],
+    "roll-sonic4": [{ "x": 26, "y": 24, "radius": 22 }]
   }
 }

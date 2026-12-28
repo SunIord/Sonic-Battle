@@ -44,6 +44,12 @@ public class Move
     /// </summary>
     public int ChainFrame { get; }
     
+    /// <summary>
+    /// O golpe não termina com a animação: dura até o Moveset chamar Fighter.EndMove ou Fighter.ChangeMove.
+    /// Enquanto isso, o jogador escolhe a direção, e Moveset.GetMoveVelocity decide como ele se move.
+    /// </summary>
+    public bool IsControlled { get; init; }
+    
     public Move(string name, string animation, int damage, Move next = null, int chainFrame = int.MaxValue)
     {
         Name = name;

@@ -64,6 +64,8 @@ public class Fighter : IDisposable
     public AttackExecution CurrentAttack { get; private set; }
     /// <summary>Golpe em andamento, ou null fora de um ataque.</summary>
     public Move CurrentMove => CurrentAttack?.Move;
+    /// <summary>A tecla O está pressionada agora. Para o Moveset, em golpes que dependem de segurar ou soltar.</summary>
+    public bool IsAttackOHeld { get; set; }
     private Moveset _moveset;
     private bool _comboQueued = false;
     
@@ -212,7 +214,7 @@ public class Fighter : IDisposable
             {
                 StartMove(State, CurrentMove.Next);
             }
-            else if (_stateTimer >= GetAttackDuration())
+            else if (!CurrentMove.IsControlled && _stateTimer >= GetAttackDuration())
             {
                 Move followUp = CurrentMove.Next;
                 FighterState attackState = State;
@@ -478,7 +480,7 @@ public class Fighter : IDisposable
     
     // Métodos de ação
     /// <summary>
-    /// Anda, ou controla o pulo no ar: -1 = esquerda, 1 = direita.
+    /// Anda, ou controla o pulo no ar ou um golpe com Move.IsControlled: -1 = esquerda, 1 = direita.
     /// </summary>
     public void Move(int direction, float deltaTime)
     {
@@ -490,8 +492,8 @@ public class Fighter : IDisposable
         if (Velocity.X * direction >= 0f)
             FacingRight = direction > 0;
         
-        // Só muda o estado se estiver no chão E não estiver correndo
-        if (IsGrounded && State != FighterState.Run)
+        // Só muda o estado se estiver no chão E não estiver correndo (nem em um golpe)
+        if (IsGrounded && State != FighterState.Run && CurrentMove == null)
             SetState(FighterState.Run);
     }
     
@@ -627,6 +629,22 @@ public class Fighter : IDisposable
     }
     
     /// <summary>
+    /// Para o Moveset: emenda outro golpe no atual, sem depender da tecla. É uma nova execução, que pode acertar de novo.
+    /// </summary>
+    public void ChangeMove(Move next)
+    {
+        if (CurrentMove != null) StartMove(State, next);
+    }
+    
+    /// <summary>
+    /// Para o Moveset: encerra o golpe atual (ver Move.IsControlled).
+    /// </summary>
+    public void EndMove()
+    {
+        if (CurrentMove != null) ReturnToNeutral();
+    }
+    
+    /// <summary>
     /// Fim de um golpe ou de um hitstun: parado no chão, ou de volta ao pulo/queda se estiver no ar.
     /// </summary>
     private void ReturnToNeutral()
@@ -740,7 +758,8 @@ public class Fighter : IDisposable
     
     private bool CanMove()
     {
-        return State == FighterState.Idle || State == FighterState.Run || State == FighterState.Jump;
+        return State == FighterState.Idle || State == FighterState.Run || State == FighterState.Jump
+               || CurrentMove?.IsControlled == true;
     }
     
     public void ApplyColorShift(bool apply)

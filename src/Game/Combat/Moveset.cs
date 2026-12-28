@@ -14,7 +14,7 @@ public class Moveset
     private static readonly Move Air = new Move("Air Attack", "attack_air", 8) { Hitstun = 0.35f, Knockback = 200f };
     
     /// <summary>
-    /// Velocidade horizontal ao andar ou controlar o pulo, a partir da atual (fighter.Velocity.X).
+    /// Velocidade horizontal ao andar, controlar o pulo ou um golpe com Move.IsControlled, a partir da atual (fighter.Velocity.X).
     /// Direction: -1 = esquerda, 1 = direita, 0 = nenhuma tecla. Aqui, parte e para na hora.
     /// </summary>
     public virtual float GetMoveVelocity(Fighter fighter, int direction, float deltaTime)

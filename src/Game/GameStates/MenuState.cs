@@ -16,7 +16,7 @@ public class MenuState : IGameState, IDisposable
     
     private float _blinkTimer = 0f;
     private bool _showPressStart = true;
-    private bool _spaceWasPressed = false;
+    private bool _spaceWasPressed = Keyboard.GetState().IsKeyDown(Keys.Space); // Quem vem da pausa pode ainda segurá-la
     private bool _disposed = false;
     
     public MenuState(GraphicsDevice graphicsDevice, SpriteFont menuFont, GameStateManager stateManager)

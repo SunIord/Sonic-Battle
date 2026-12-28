@@ -50,6 +50,8 @@ public class FightState : IGameState, IDisposable
     private bool _rematchWasPressed;
     private bool _menuWasPressed;
     
+    private PauseMenu _pauseMenu;
+    
     private bool _disposed = false;
     
     public FightState(GraphicsDevice graphicsDevice, GameStateManager stateManager, CharacterData player1Character, CharacterData player2Character)
@@ -85,6 +87,7 @@ public class FightState : IGameState, IDisposable
             _collisionDebug = new CollisionDebugRenderer(graphicsDevice);
         
         CreateHealthBars();
+        _pauseMenu = new PauseMenu(graphicsDevice.Viewport.Bounds);
         
         // Configura controles
         _player1Controller = new FighterController(_player1, 
@@ -126,13 +129,43 @@ public class FightState : IGameState, IDisposable
         
         float deltaTime = (float)gameTime.ElapsedGameTime.TotalSeconds;
         
-        if (_phase == RoundPhase.Fighting)
-            UpdateFight(deltaTime);
-        else
-            UpdateEnding(deltaTime);
+        if (!UpdatePause())
+        {
+            if (_phase == RoundPhase.Fighting)
+                UpdateFight(deltaTime);
+            else
+                UpdateEnding(deltaTime);
+        }
         
         // Por último: pode trocar de estado e liberar este
         UpdateResultInput();
+    }
+    
+    /// <summary>
+    /// Devolve true se a luta não deve avançar neste frame. O resultado já tem as próprias opções, então não pausa.
+    /// </summary>
+    private bool UpdatePause()
+    {
+        bool wasOpen = _pauseMenu.IsOpen;
+        PauseChoice choice = _pauseMenu.Update(_phase != RoundPhase.Result);
+        
+        if (choice == PauseChoice.Continue)
+        {
+            _player1Controller.IgnoreHeldKeys();
+            _player2Controller.IgnoreHeldKeys();
+        }
+        else if (choice == PauseChoice.MainMenu)
+        {
+            ReturnToMenu();
+        }
+        
+        return wasOpen || _pauseMenu.IsOpen;
+    }
+    
+    private void ReturnToMenu()
+    {
+        Logger.Game("Volta ao menu");
+        _stateManager.ChangeState(new MenuState(_graphicsDevice, _font, _stateManager));
     }
     
     private void UpdateFight(float deltaTime)
@@ -283,8 +316,7 @@ public class FightState : IGameState, IDisposable
         }
         else if (menuPressed)
         {
-            Logger.Game("Volta ao menu");
-            _stateManager.ChangeState(new MenuState(_graphicsDevice, _font, _stateManager));
+            ReturnToMenu();
         }
     }
     
@@ -341,6 +373,9 @@ public class FightState : IGameState, IDisposable
         
         if (_phase == RoundPhase.Result)
             _resultPanel.Draw(spriteBatch, _pixel, _font);
+        
+        if (_pauseMenu.IsOpen)
+            _pauseMenu.Draw(spriteBatch, _pixel, _font);
     }
     
     public void Dispose()

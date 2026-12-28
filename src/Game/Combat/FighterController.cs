@@ -50,6 +50,18 @@ public class FighterController
         _fighter.IsInputReleased = true;
     }
     
+    /// <summary>
+    /// Volta da pausa: uma tecla pressionada durante ela não vira pulo nem golpe.
+    /// </summary>
+    public void IgnoreHeldKeys()
+    {
+        KeyboardState keyboard = Keyboard.GetState();
+        _jumpWasPressed = keyboard.IsKeyDown(_jumpKey);
+        _poseWasPressed = keyboard.IsKeyDown(_poseKey);
+        _attackPWasPressed = keyboard.IsKeyDown(_attackPKey);
+        _attackOWasPressed = keyboard.IsKeyDown(_attackOKey);
+    }
+    
     public void Update(float deltaTime)
     {
         KeyboardState keyboard = Keyboard.GetState();

@@ -7,6 +7,8 @@ public class GameStateManager
 {
     private IGameState _currentState;
     
+    public IGameState CurrentState => _currentState;
+    
     /// <summary>
     /// Troca o estado atual e libera o anterior. O manager é o dono dos estados:
     /// eles não devem chamar Dispose em si mesmos. Passe null para encerrar.

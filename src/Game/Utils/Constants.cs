@@ -21,6 +21,10 @@ public static class Constants
     // Textos
     public const string PRESS_START_TEXT = "PRESS SPACE TO START";
     public const string RESULT_OPTIONS_TEXT = "SPACE / ENTER: REMATCH          BACKSPACE: MAIN MENU";
+    public const string PAUSE_TITLE_TEXT = "PAUSED";
+    public const string PAUSE_CONTINUE_TEXT = "CONTINUE";
+    public const string PAUSE_MENU_TEXT = "MAIN MENU";
+    public const string PAUSE_KEYS_TEXT = "UP / DOWN: SELECT          SPACE / ENTER: CONFIRM";
     
     // Timing
     public const float BLINK_INTERVAL = 0.5f;

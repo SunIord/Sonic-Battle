@@ -14,6 +14,7 @@ public class Main : Game
     private SpriteBatch _spriteBatch;
     
     private GameStateManager _stateManager;
+    private bool _exitWasPressed;
 
     public Main()
     {
@@ -52,8 +53,11 @@ public class Main : Game
 
     protected override void Update(GameTime gameTime)
     {
-        if (Keyboard.GetState().IsKeyDown(Keys.Escape))
+        // Na luta, Esc é a pausa. Só no press: o Esc que ainda vem segurado de lá não fecha o jogo
+        bool exitPressed = Keyboard.GetState().IsKeyDown(Keys.Escape);
+        if (exitPressed && !_exitWasPressed && _stateManager.CurrentState is not FightState)
             Exit();
+        _exitWasPressed = exitPressed;
         
         _stateManager.Update(gameTime);
 

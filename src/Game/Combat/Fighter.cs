@@ -70,6 +70,13 @@ public class Fighter : IDisposable
     public bool IsJumpHeld { get; set; }
     /// <summary>O round acabou e o teclado não vale mais. O Moveset deve encerrar golpes que esperariam o jogador.</summary>
     public bool IsInputReleased { get; set; }
+    /// <summary>
+    /// Para o Moveset: nada o atinge e os corpos não se empurram, então ele pode passar pelo oponente.
+    /// Termina a cada troca de estado ou de golpe.
+    /// </summary>
+    public bool IsIntangible { get; set; }
+    /// <summary>Com quem ele luta. Para o Moveset, em golpes que dependem de onde o oponente está.</summary>
+    public Fighter Opponent { get; set; }
     private Moveset _moveset;
     private bool _comboQueued = false;
     
@@ -368,11 +375,11 @@ public class Fighter : IDisposable
     // Colisão: sempre calculada a partir do frame atual, então nunca sobra de outra animação
     
     /// <summary>
-    /// Áreas do corpo que podem ser atingidas, em coordenadas da tela. Vazio depois do KO.
+    /// Áreas do corpo que podem ser atingidas, em coordenadas da tela. Vazio se intangível ou depois do KO.
     /// </summary>
     public IReadOnlyList<Circle> GetHurtboxes()
     {
-        if (IsKnockedOut) return Array.Empty<Circle>();
+        if (IsKnockedOut || IsIntangible) return Array.Empty<Circle>();
         
         return ToScreen(AnimatedSprite.CurrentFrame?.Hurtboxes) ?? GetDefaultHurtboxes();
     }
@@ -685,6 +692,7 @@ public class Fighter : IDisposable
         _isAirAttack = isAttack && !IsGrounded;
         CancelQueuedCombo();
         if (!isAttack) CurrentAttack = null;
+        IsIntangible = false;
         AnimatedSprite.PlaybackSpeed = 1f;
         
         if (newState != FighterState.Jump)

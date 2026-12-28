@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- n = nome do sprite; x, y, w, h = região na textura, em pixels -->
-<TextureAtlas imagePath="shadow-frames.png" width="700" height="590">
+<TextureAtlas imagePath="shadow-frames.png" width="700" height="1594">
     <sprite n="idle_shadow1.png" x="0" y="0" w="62" h="70"/>
     <sprite n="idle_shadow2.png" x="64" y="0" w="60" h="70"/>
     <sprite n="idle_shadow3.png" x="126" y="0" w="56" h="68"/>
@@ -71,4 +71,115 @@
     <sprite n="land-shadow1.png" x="316" y="512" w="52" h="64"/>
     <sprite n="land-shadow2.png" x="370" y="512" w="54" h="60"/>
     <sprite n="land-shadow3.png" x="426" y="512" w="48" h="68"/>
+    <sprite n="attack_chop-shadow1.png" x="0" y="592" w="56" h="72"/>
+    <sprite n="attack_chop-shadow2.png" x="58" y="592" w="60" h="72"/>
+    <sprite n="attack_chop-shadow3.png" x="120" y="592" w="76" h="70"/>
+    <sprite n="attack_chop-shadow4.png" x="198" y="592" w="84" h="64"/>
+    <sprite n="attack_chop-shadow5.png" x="284" y="592" w="82" h="64"/>
+    <sprite n="attack_chop-shadow6.png" x="368" y="592" w="78" h="68"/>
+    <sprite n="attack_kick-shadow1.png" x="448" y="592" w="56" h="66"/>
+    <sprite n="attack_kick-shadow2.png" x="506" y="592" w="60" h="68"/>
+    <sprite n="attack_kick-shadow3.png" x="568" y="592" w="70" h="78"/>
+    <sprite n="attack_kick-shadow4.png" x="0" y="672" w="68" h="72"/>
+    <sprite n="attack_kick-shadow5.png" x="70" y="672" w="50" h="70"/>
+    <sprite n="attack_kick-shadow6.png" x="122" y="672" w="60" h="68"/>
+    <sprite n="attack_kick-shadow7.png" x="184" y="672" w="72" h="62"/>
+    <sprite n="attack_kick-shadow8.png" x="258" y="672" w="72" h="68"/>
+    <sprite n="attack_back_kick-shadow1.png" x="332" y="672" w="50" h="70"/>
+    <sprite n="attack_back_kick-shadow2.png" x="384" y="672" w="54" h="70"/>
+    <sprite n="attack_back_kick-shadow3.png" x="440" y="672" w="78" h="70"/>
+    <sprite n="attack_back_kick-shadow4.png" x="520" y="672" w="74" h="52"/>
+    <sprite n="attack_back_kick-shadow5.png" x="596" y="672" w="80" h="56"/>
+    <sprite n="attack_back_kick-shadow6.png" x="0" y="746" w="70" h="64"/>
+    <sprite n="attack_back_kick-shadow7.png" x="72" y="746" w="76" h="64"/>
+    <sprite n="attack_back_kick-shadow8.png" x="150" y="746" w="72" h="64"/>
+    <sprite n="attack_back_kick-shadow9.png" x="224" y="746" w="72" h="68"/>
+    <sprite n="attack_nightmare-shadow1.png" x="298" y="746" w="54" h="64"/>
+    <sprite n="attack_nightmare-shadow2.png" x="354" y="746" w="60" h="70"/>
+    <sprite n="attack_nightmare-shadow3.png" x="416" y="746" w="56" h="76"/>
+    <sprite n="attack_nightmare-shadow4.png" x="474" y="746" w="52" h="80"/>
+    <sprite n="attack_nightmare-shadow5.png" x="528" y="746" w="100" h="76"/>
+    <sprite n="attack_nightmare-shadow6.png" x="0" y="828" w="108" h="74"/>
+    <sprite n="attack_nightmare-shadow7.png" x="110" y="828" w="112" h="76"/>
+    <sprite n="attack_nightmare-shadow8.png" x="224" y="828" w="100" h="74"/>
+    <sprite n="attack_nightmare-shadow9.png" x="326" y="828" w="108" h="76"/>
+    <sprite n="attack_nightmare-shadow10.png" x="436" y="828" w="112" h="74"/>
+    <sprite n="attack_nightmare-shadow11.png" x="550" y="828" w="100" h="76"/>
+    <sprite n="attack_nightmare-shadow12.png" x="0" y="906" w="104" h="74"/>
+    <sprite n="attack_nightmare-shadow13.png" x="106" y="906" w="108" h="74"/>
+    <sprite n="attack_nightmare-shadow14.png" x="216" y="906" w="68" h="78"/>
+    <sprite n="attack_nightmare-shadow15.png" x="286" y="906" w="72" h="64"/>
+    <sprite n="attack_nightmare-shadow16.png" x="360" y="906" w="72" h="68"/>
+    <sprite n="attack_upper-shadow1.png" x="434" y="906" w="54" h="68"/>
+    <sprite n="attack_upper-shadow2.png" x="490" y="906" w="54" h="68"/>
+    <sprite n="attack_upper-shadow3.png" x="546" y="906" w="52" h="66"/>
+    <sprite n="attack_upper-shadow4.png" x="600" y="906" w="66" h="64"/>
+    <sprite n="attack_upper-shadow5.png" x="0" y="986" w="80" h="66"/>
+    <sprite n="attack_upper-shadow6.png" x="82" y="986" w="84" h="70"/>
+    <sprite n="attack_upper-shadow7.png" x="168" y="986" w="86" h="72"/>
+    <sprite n="attack_upper-shadow8.png" x="256" y="986" w="80" h="66"/>
+    <sprite n="attack_upper-shadow9.png" x="338" y="986" w="84" h="70"/>
+    <sprite n="attack_upper-shadow10.png" x="424" y="986" w="86" h="72"/>
+    <sprite n="attack_upper-shadow11.png" x="512" y="986" w="80" h="66"/>
+    <sprite n="attack_upper-shadow12.png" x="594" y="986" w="82" h="68"/>
+    <sprite n="attack_upper-shadow13.png" x="0" y="1060" w="84" h="70"/>
+    <sprite n="attack_upper-shadow14.png" x="86" y="1060" w="62" h="64"/>
+    <sprite n="attack_upper-shadow15.png" x="150" y="1060" w="60" h="68"/>
+    <sprite n="attack_slider-shadow1.png" x="212" y="1060" w="64" h="66"/>
+    <sprite n="attack_slider-shadow2.png" x="278" y="1060" w="66" h="68"/>
+    <sprite n="attack_slider-shadow3.png" x="346" y="1060" w="76" h="68"/>
+    <sprite n="attack_slider-shadow4.png" x="424" y="1060" w="66" h="66"/>
+    <sprite n="attack_slider-shadow5.png" x="492" y="1060" w="80" h="66"/>
+    <sprite n="attack_slider-shadow6.png" x="574" y="1060" w="76" h="66"/>
+    <sprite n="attack_slider-shadow7.png" x="0" y="1132" w="84" h="68"/>
+    <sprite n="attack_slider-shadow8.png" x="86" y="1132" w="90" h="68"/>
+    <sprite n="attack_slider-shadow9.png" x="178" y="1132" w="90" h="70"/>
+    <sprite n="attack_slider-shadow10.png" x="270" y="1132" w="82" h="68"/>
+    <sprite n="attack_slider-shadow11.png" x="354" y="1132" w="92" h="68"/>
+    <sprite n="attack_slider-shadow12.png" x="448" y="1132" w="86" h="68"/>
+    <sprite n="attack_slider-shadow13.png" x="536" y="1132" w="84" h="68"/>
+    <sprite n="attack_slider-shadow14.png" x="0" y="1204" w="82" h="68"/>
+    <sprite n="attack_slider-shadow15.png" x="84" y="1204" w="62" h="68"/>
+    <sprite n="attack_rocket-shadow1.png" x="148" y="1204" w="70" h="70"/>
+    <sprite n="attack_rocket-shadow2.png" x="220" y="1204" w="56" h="66"/>
+    <sprite n="attack_rocket-shadow3.png" x="278" y="1204" w="70" h="66"/>
+    <sprite n="attack_rocket-shadow4.png" x="350" y="1204" w="60" h="66"/>
+    <sprite n="attack_rocket-shadow5.png" x="412" y="1204" w="62" h="62"/>
+    <sprite n="attack_rocket-shadow6.png" x="476" y="1204" w="60" h="72"/>
+    <sprite n="attack_rocket-shadow7.png" x="538" y="1204" w="58" h="70"/>
+    <sprite n="attack_eagle-shadow1.png" x="598" y="1204" w="60" h="68"/>
+    <sprite n="attack_eagle-shadow2.png" x="0" y="1278" w="72" h="80"/>
+    <sprite n="attack_eagle-shadow3.png" x="74" y="1278" w="80" h="90"/>
+    <sprite n="teleport-shadow1.png" x="156" y="1278" w="56" h="70"/>
+    <sprite n="teleport-shadow2.png" x="214" y="1278" w="68" h="64"/>
+    <sprite n="teleport-shadow3.png" x="284" y="1278" w="68" h="68"/>
+    <sprite n="teleport-shadow4.png" x="354" y="1278" w="68" h="64"/>
+    <sprite n="teleport-shadow5.png" x="424" y="1278" w="70" h="64"/>
+    <sprite n="teleport_gone-shadow1.png" x="496" y="1278" w="2" h="2"/>
+    <sprite n="teleport_air-shadow1.png" x="500" y="1278" w="58" h="66"/>
+    <sprite n="teleport_air-shadow2.png" x="560" y="1278" w="68" h="62"/>
+    <sprite n="teleport_air-shadow3.png" x="630" y="1278" w="68" h="62"/>
+    <sprite n="teleport_air-shadow4.png" x="0" y="1370" w="68" h="62"/>
+    <sprite n="teleport_air-shadow5.png" x="70" y="1370" w="68" h="62"/>
+    <sprite n="hurt-shadow1.png" x="140" y="1370" w="60" h="70"/>
+    <sprite n="hurt-shadow2.png" x="202" y="1370" w="58" h="68"/>
+    <sprite n="hurt-shadow3.png" x="262" y="1370" w="60" h="72"/>
+    <sprite n="ko_fall-shadow1.png" x="324" y="1370" w="54" h="60"/>
+    <sprite n="ko_fall-shadow2.png" x="380" y="1370" w="68" h="56"/>
+    <sprite n="ko_fall-shadow3.png" x="450" y="1370" w="74" h="68"/>
+    <sprite n="ko_fall-shadow4.png" x="526" y="1370" w="74" h="72"/>
+    <sprite n="ko_fall-shadow5.png" x="602" y="1370" w="64" h="74"/>
+    <sprite n="ko_fall-shadow6.png" x="0" y="1446" w="74" h="68"/>
+    <sprite n="ko_fall-shadow7.png" x="76" y="1446" w="74" h="72"/>
+    <sprite n="ko_fall-shadow8.png" x="152" y="1446" w="64" h="74"/>
+    <sprite n="defeated-shadow1.png" x="218" y="1446" w="58" h="48"/>
+    <sprite n="defeated-shadow2.png" x="278" y="1446" w="66" h="46"/>
+    <sprite n="defeated-shadow3.png" x="346" y="1446" w="70" h="46"/>
+    <sprite n="defeated-shadow4.png" x="418" y="1446" w="68" h="56"/>
+    <sprite n="defeated-shadow5.png" x="488" y="1446" w="64" h="66"/>
+    <sprite n="defeated-shadow6.png" x="554" y="1446" w="70" h="44"/>
+    <sprite n="victory-shadow1.png" x="626" y="1446" w="60" h="72"/>
+    <sprite n="victory-shadow2.png" x="0" y="1522" w="60" h="72"/>
+    <sprite n="victory-shadow3.png" x="62" y="1522" w="58" h="72"/>
+    <sprite n="victory-shadow4.png" x="122" y="1522" w="60" h="72"/>
 </TextureAtlas>

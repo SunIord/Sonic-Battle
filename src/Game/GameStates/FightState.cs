@@ -68,6 +68,8 @@ public class FightState : IGameState, IDisposable
         
         _player1 = new Fighter(_p1Character, p1StartPos, true, graphicsDevice);
         _player2 = new Fighter(_p2Character, p2StartPos, false, graphicsDevice);
+        _player1.Opponent = _player2;
+        _player2.Opponent = _player1;
         
         // Aplica mudança de cor se mesmos personagens
         bool sameCharacter = _p1Character.Index == _p2Character.Index;
@@ -170,6 +172,8 @@ public class FightState : IGameState, IDisposable
     /// </summary>
     private void SeparateFighters(float previousGap, float deltaTime)
     {
+        if (_player1.IsIntangible || _player2.IsIntangible) return;
+        
         float bodies = _player1.BodyRadius + _player2.BodyRadius;
         if (Math.Abs(_player2.Position.Y - _player1.Position.Y) >= bodies) return;
         

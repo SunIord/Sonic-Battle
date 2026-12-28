@@ -31,6 +31,11 @@ namespace SonicBattleGame.Graphics
         }
         
         /// <summary>
+        /// Multiplica o ritmo da animação: 1 = os tempos do JSON, 2 = duas vezes mais rápido.
+        /// </summary>
+        public float PlaybackSpeed { get; set; } = 1f;
+        
+        /// <summary>
         /// Obtém se a animação está em execução.
         /// </summary>
         public bool IsPlaying => _isPlaying;
@@ -101,7 +106,7 @@ namespace SonicBattleGame.Graphics
             if (_animation == null || !_isPlaying || _animation.Frames.Count == 0)
                 return;
             
-            _elapsedTime += gameTime.ElapsedGameTime;
+            _elapsedTime += gameTime.ElapsedGameTime * PlaybackSpeed;
             
             // CORREÇÃO: Usa um loop com limite para evitar travamentos
             int maxAdvances = 10; // Segurança contra loops infinitos

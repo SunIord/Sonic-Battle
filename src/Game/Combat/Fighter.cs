@@ -5,6 +5,7 @@ using SonicBattleGame.Characters;
 using SonicBattleGame.Utils;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace SonicBattleGame.Combat;
 
@@ -15,9 +16,8 @@ namespace SonicBattleGame.Combat;
 /// </summary>
 public class Fighter : IDisposable
 {
-    // Constantes de movimento (gravidade e chão ficam em Constants)
+    // Constantes de movimento (gravidade e chão ficam em Constants; a velocidade ao andar, no Moveset)
     private const float JUMP_FORCE = -600f;
-    private const float MOVE_SPEED = 300f;
     
     // KO: o último golpe derruba com pelo menos esta força, mesmo que seja um golpe leve
     private const float KO_MIN_PUSH = 180f;
@@ -239,6 +239,12 @@ public class Fighter : IDisposable
         else if (State == FighterState.KO)
         {
             if (IsGrounded) SetState(FighterState.Defeated);
+        }
+        else if (State == FighterState.Idle)
+        {
+            // Terminou de se levantar
+            if (AnimatedSprite.Animation?.Name == "stand_up" && AnimatedSprite.IsFinished)
+                AnimatedSprite.Animation = _animations.GetAnimation("idle");
         }
         else if (State == FighterState.Pose)
         {
@@ -471,43 +477,62 @@ public class Fighter : IDisposable
     }
     
     // Métodos de ação
-    public void MoveLeft()
+    /// <summary>
+    /// Anda, ou controla o pulo no ar: -1 = esquerda, 1 = direita.
+    /// </summary>
+    public void Move(int direction, float deltaTime)
     {
         if (!CanMove()) return;
         
-        Velocity = new Vector2(-MOVE_SPEED, Velocity.Y);
-        FacingRight = false;
+        Velocity = new Vector2(_moveset.GetMoveVelocity(this, direction, deltaTime), Velocity.Y);
+        
+        // Quem ainda desliza para o outro lado só vira depois de frear
+        if (Velocity.X * direction >= 0f)
+            FacingRight = direction > 0;
         
         // Só muda o estado se estiver no chão E não estiver correndo
         if (IsGrounded && State != FighterState.Run)
             SetState(FighterState.Run);
     }
     
-    public void MoveRight()
-    {
-        if (!CanMove()) return;
-        
-        Velocity = new Vector2(MOVE_SPEED, Velocity.Y);
-        FacingRight = true;
-        
-        // Só muda o estado se estiver no chão E não estiver correndo
-        if (IsGrounded && State != FighterState.Run)
-            SetState(FighterState.Run);
-    }
-    
-    public void StopMoving()
+    public void StopMoving(float deltaTime)
     {
         // Soltar as teclas não segura o empurrão de um golpe
         if (State == FighterState.Hurt || IsKnockedOut) return;
         
         // ✅ Fora isso, sempre para o movimento horizontal, independente do estado
-        Velocity = new Vector2(0, Velocity.Y);
+        Velocity = new Vector2(_moveset.GetMoveVelocity(this, 0, deltaTime), Velocity.Y);
         
-        // Se estiver correndo no chão, volta para Idle
-        if (State == FighterState.Run)
+        // Se estava correndo no chão, volta para Idle quando parar de fato
+        if (State == FighterState.Run && Velocity.X == 0f)
         {
             SetState(FighterState.Idle);
         }
+    }
+    
+    /// <summary>
+    /// Para o Moveset: troca a animação do estado atual e o seu ritmo (ver AnimatedSprite.PlaybackSpeed).
+    /// Vale até a próxima troca de estado. Entre dois ciclos (loop), continua do mesmo ponto, sem recomeçar.
+    /// Sem a animação, nada muda.
+    /// </summary>
+    public void SetAnimation(string name, float playbackSpeed = 1f)
+    {
+        if (!_hasAnimations) return;
+        
+        Animation current = AnimatedSprite.Animation;
+        Animation next = _animations.GetAnimation(name);
+        if (next == null) return;
+        
+        if (next != current)
+        {
+            int frame = current.Loop && next.Loop
+                ? AnimatedSprite.CurrentFrameIndex * next.Frames.Count / current.Frames.Count
+                : 0;
+            AnimatedSprite.Animation = next;
+            AnimatedSprite.GoToFrame(frame);
+        }
+        
+        AnimatedSprite.PlaybackSpeed = playbackSpeed;
     }
     
     public void Jump()
@@ -534,8 +559,13 @@ public class Fighter : IDisposable
     
     public void StandUp()
     {
-        if (State == FighterState.Crouch)
-            SetState(FighterState.Idle);
+        if (State != FighterState.Crouch) return;
+        
+        SetState(FighterState.Idle);
+        
+        // Opcional, só visual: já é Idle, então qualquer tecla interrompe
+        if (_hasAnimations && _animations.GetAnimationNames().Contains("stand_up"))
+            AnimatedSprite.Animation = _animations.GetAnimation("stand_up");
     }
     
     public void Pose()
@@ -631,6 +661,7 @@ public class Fighter : IDisposable
         _isAirAttack = isAttack && !IsGrounded;
         CancelQueuedCombo();
         if (!isAttack) CurrentAttack = null;
+        AnimatedSprite.PlaybackSpeed = 1f;
         
         if (newState != FighterState.Jump)
         {

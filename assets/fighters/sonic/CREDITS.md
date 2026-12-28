@@ -1,6 +1,9 @@
 # Sonic: origem e créditos dos sprites
 
-Todos os frames são sprites **originais de Sonic Battle (Game Boy Advance)**. Nenhum é fan-made ou redesenhado.
+O `idle` usa sprites **originais de Sonic Battle (Game Boy Advance)**; as outras animações, sprites
+**originais de Sonic Advance (Game Boy Advance)**. Nenhum frame é fan-made ou redesenhado.
+
+## Sonic Battle
 
 - **Sprites originais:** SEGA / Sonic Team
 - **Rip:** QuadFactor, com agradecimento a Phase (Sonic Battle Hack Suite) na própria folha
@@ -11,21 +14,50 @@ Todos os frames são sprites **originais de Sonic Battle (Game Boy Advance)**. N
 Essa condição é de quem fez o rip. Personagem e sprites continuam sendo propriedade da SEGA;
 este arquivo não representa uma licença da SEGA para distribuição.
 
-Para conferência, todos os frames também foram encontrados, pixel a pixel (cores em 5 bits, como no GBA), em outro rip:
+Para conferência, todos os frames do `idle` também foram encontrados, pixel a pixel (cores em 5 bits, como no GBA), em outro rip:
 https://www.sonicgalaxy.net/wp-content/img/sprites/gba/sb/sonic-2.gif
+
+## Sonic Advance
+
+- **Sprites originais:** SEGA / Sonic Team / Dimps
+- **Rip:** AsuharaMoon
+- **Arquivo usado:** https://www.sonicgalaxy.net/wp-content/img/sprites/gba/sa/sonic-5.png, baixado em 2026-12-28
+- **Identificação:** a folha não dá nome às sequências; foram reconhecidas pelos desenhos.
+- **Cores:** as 14 cores foram trocadas, uma a uma, pelas equivalentes da paleta de Sonic Battle (diferença de até
+  13 em 255 por canal). Nenhum pixel foi redesenhado.
 
 ## Animações
 
-| Animação (JSON) | Sequência na folha | Frames | Duração total (ms) |
-|---|---|---|---|
-| `idle` | Idle | 6 | 600 |
+| Animação (JSON) | Origem | Frames | Duração (ms) | Uso |
+|---|---|---|---|---|
+| `idle` | Sonic Battle, "Idle" | 6 | 100 cada | Parado |
+| `walk` | Sonic Advance | 8 | 100 cada, a 140 px/s | Andando; o ritmo segue a velocidade |
+| `run` | Sonic Advance, pernas em roda | 4 | 40 cada, a 440 px/s | Correndo; o ritmo segue a velocidade |
+| `jump`, `fall` | Sonic Advance, bola | 4 | 36 cada | No ar |
+| `land` | Sonic Advance, frames 2 e 1 de `crouch` | 2 | 300 | Ao tocar o chão parado |
+| `crouch` | Sonic Advance | 4 | 35 cada | Agachado; o último frame fica |
+| `stand_up` | Sonic Advance, frames 2 e 1 de `crouch` | 2 | 52 cada | Ao soltar a tecla de agachar |
+| `brake` | Sonic Advance | 3 | 33, depois 67 cada | Derrapagem ao inverter a direção correndo |
+| `brake_turn` | Sonic Advance | 4 | 45 cada | Fim da derrapagem, virando o corpo |
+| `bored`, `bored_loop` | Sonic Advance | 18 | Os do jogo original | Depois de 6 s parado; só `bored_loop` se repete |
 
-É a única por enquanto; as demais sequências do jogo estão na mesma folha. A folha não informa os tempos:
-100 ms por frame é a mesma escolha feita para o Knuckles.
+- Conferido na descompilação de Sonic Advance, https://github.com/SAT-R/sa1 (`src/data/animations/animations.c` e
+  `src/game/stage/player.c`; só os dados foram consultados):
+  - `crouch` e `stand_up` (`anim_0003`): a ordem é a original. Lá é 1/60 s por frame; aqui é mais lento, por escolha.
+  - `bored` (`anim_0001`): ordem, tempos e espera de 6 s originais.
+  - `brake` e `brake_turn` (`anim_0009` e `anim_0007`): frames, ordem e limites de velocidade originais; os tempos da
+    virada foram ajustados à duração da derrapagem daqui. A tabela que liga o estado de freada à primeira animação não está
+    legível na descompilação: `anim_0009` foi reconhecida pelos desenhos e pela sequência da folha.
+- As folhas não informam os tempos originais; os das outras animações foram escolhidos para este projeto.
+- Em `walk`, o pé apoiado recua cerca de 14 px por frame: a 140 px/s ele fica parado no chão.
+- `fall` repete os frames de `jump`. Com 36 ms por frame, um giro completo termina quando a queda começa,
+  então a troca de animação não aparece.
+- Quais animações tocar e em que ritmo: `src/Game/Characters/SonicMoveset.cs`.
 
 ## Formato
 
-- Escala 2x nearest-neighbor; só a cor de fundo (0,112,112) virou transparência.
+- Escala 2x nearest-neighbor; só a cor de fundo de cada folha virou transparência.
 - Pivôs (`frame_offsets`), em pixels do atlas: `y = altura - 34` mantém os sapatos na linha do chão;
-  `x` é o centro dos sapatos, que não se movem durante a sequência.
+  `x` é o centro dos sapatos no `idle` e no `crouch`. Em `walk`, `run`, `jump`, `brake` e `brake-turn`, os pivôs seguem
+  o alinhamento das células da folha, o mesmo para todos os frames da sequência.
 - `hurtboxes`: cabeça e corpo. Luvas e pontas dos espinhos ficam de fora.

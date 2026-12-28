@@ -135,8 +135,8 @@ public class FightState : IGameState, IDisposable
     
     private void UpdateFight(float deltaTime)
     {
-        _player1Controller.Update();
-        _player2Controller.Update();
+        _player1Controller.Update(deltaTime);
+        _player2Controller.Update(deltaTime);
         
         MoveFighters(deltaTime);
         
@@ -206,8 +206,8 @@ public class FightState : IGameState, IDisposable
     /// </summary>
     private void UpdateEnding(float deltaTime)
     {
-        _player1Controller.Release();
-        _player2Controller.Release();
+        _player1Controller.Release(deltaTime);
+        _player2Controller.Release(deltaTime);
         
         MoveFighters(deltaTime);
         

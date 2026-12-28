@@ -40,13 +40,13 @@ public class FighterController
     /// <summary>
     /// Fim do round: ignora o teclado, como se o jogador tivesse soltado todas as teclas.
     /// </summary>
-    public void Release()
+    public void Release(float deltaTime)
     {
-        _fighter.StopMoving();
+        _fighter.StopMoving(deltaTime);
         _fighter.StandUp();
     }
     
-    public void Update()
+    public void Update(float deltaTime)
     {
         KeyboardState keyboard = Keyboard.GetState();
         
@@ -56,15 +56,15 @@ public class FighterController
         
         if (leftPressed && !rightPressed)
         {
-            _fighter.MoveLeft();
+            _fighter.Move(-1, deltaTime);
         }
         else if (rightPressed && !leftPressed)
         {
-            _fighter.MoveRight();
+            _fighter.Move(1, deltaTime);
         }
         else
         {
-            _fighter.StopMoving();
+            _fighter.StopMoving(deltaTime);
         }
         
         // Pulo (apenas no press, não hold)

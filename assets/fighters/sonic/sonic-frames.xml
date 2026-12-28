@@ -1,10 +1,55 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- n = nome do sprite; x, y, w, h = região na textura, em pixels -->
-<TextureAtlas imagePath="sonic-frames.png" width="294" height="70">
+<TextureAtlas imagePath="sonic-frames.png" width="462" height="566">
     <sprite n="idle_sonic1.png" x="0" y="0" w="44" h="64"/>
     <sprite n="idle_sonic2.png" x="46" y="0" w="44" h="68"/>
     <sprite n="idle_sonic3.png" x="92" y="0" w="48" h="70"/>
     <sprite n="idle_sonic4.png" x="142" y="0" w="48" h="70"/>
     <sprite n="idle_sonic5.png" x="192" y="0" w="52" h="64"/>
     <sprite n="idle_sonic6.png" x="246" y="0" w="48" h="62"/>
+    <sprite n="walk-sonic1.png" x="0" y="72" w="48" h="68"/>
+    <sprite n="walk-sonic2.png" x="50" y="72" w="54" h="66"/>
+    <sprite n="walk-sonic3.png" x="106" y="72" w="62" h="66"/>
+    <sprite n="walk-sonic4.png" x="170" y="72" w="54" h="66"/>
+    <sprite n="walk-sonic5.png" x="226" y="72" w="48" h="68"/>
+    <sprite n="walk-sonic6.png" x="276" y="72" w="58" h="66"/>
+    <sprite n="walk-sonic7.png" x="336" y="72" w="66" h="66"/>
+    <sprite n="walk-sonic8.png" x="404" y="72" w="58" h="68"/>
+    <sprite n="run-sonic1.png" x="0" y="142" w="66" h="68"/>
+    <sprite n="run-sonic2.png" x="68" y="142" w="66" h="66"/>
+    <sprite n="run-sonic3.png" x="136" y="142" w="64" h="68"/>
+    <sprite n="run-sonic4.png" x="202" y="142" w="68" h="66"/>
+    <sprite n="crouch-sonic1.png" x="0" y="212" w="44" h="62"/>
+    <sprite n="crouch-sonic2.png" x="46" y="212" w="50" h="58"/>
+    <sprite n="crouch-sonic3.png" x="98" y="212" w="56" h="52"/>
+    <sprite n="crouch-sonic4.png" x="156" y="212" w="56" h="52"/>
+    <sprite n="jump-sonic1.png" x="0" y="276" w="48" h="48"/>
+    <sprite n="jump-sonic2.png" x="50" y="276" w="44" h="44"/>
+    <sprite n="jump-sonic3.png" x="96" y="276" w="48" h="48"/>
+    <sprite n="jump-sonic4.png" x="146" y="276" w="52" h="52"/>
+    <sprite n="brake-sonic1.png" x="0" y="330" w="54" h="68"/>
+    <sprite n="brake-sonic2.png" x="56" y="330" w="64" h="68"/>
+    <sprite n="brake-sonic3.png" x="122" y="330" w="62" h="72"/>
+    <sprite n="brake-turn-sonic1.png" x="186" y="330" w="46" h="70"/>
+    <sprite n="brake-turn-sonic2.png" x="234" y="330" w="62" h="70"/>
+    <sprite n="brake-turn-sonic3.png" x="298" y="330" w="66" h="70"/>
+    <sprite n="brake-turn-sonic4.png" x="366" y="330" w="50" h="70"/>
+    <sprite n="bored-sonic1.png" x="0" y="404" w="42" h="68"/>
+    <sprite n="bored-sonic2.png" x="44" y="404" w="42" h="70"/>
+    <sprite n="bored-sonic3.png" x="88" y="404" w="52" h="90"/>
+    <sprite n="bored-sonic4.png" x="142" y="404" w="42" h="70"/>
+    <sprite n="bored-sonic5.png" x="186" y="404" w="44" h="70"/>
+    <sprite n="bored-sonic6.png" x="232" y="404" w="58" h="74"/>
+    <sprite n="bored-sonic7.png" x="292" y="404" w="56" h="76"/>
+    <sprite n="bored-sonic8.png" x="350" y="404" w="42" h="70"/>
+    <sprite n="bored-sonic9.png" x="394" y="404" w="42" h="70"/>
+    <sprite n="bored-sonic10.png" x="0" y="496" w="42" h="70"/>
+    <sprite n="bored-sonic11.png" x="44" y="496" w="42" h="70"/>
+    <sprite n="bored-sonic12.png" x="88" y="496" w="42" h="70"/>
+    <sprite n="bored-sonic13.png" x="132" y="496" w="42" h="70"/>
+    <sprite n="bored-sonic14.png" x="176" y="496" w="46" h="70"/>
+    <sprite n="bored-sonic15.png" x="224" y="496" w="50" h="70"/>
+    <sprite n="bored-sonic16.png" x="276" y="496" w="44" h="70"/>
+    <sprite n="bored-sonic17.png" x="322" y="496" w="50" h="70"/>
+    <sprite n="bored-sonic18.png" x="374" y="496" w="50" h="70"/>
 </TextureAtlas>

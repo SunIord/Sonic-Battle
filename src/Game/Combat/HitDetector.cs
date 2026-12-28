@@ -1,11 +1,10 @@
 using SonicBattleGame.Utils;
-using System;
 
 namespace SonicBattleGame.Combat;
 
 /// <summary>
 /// Detecta quando os golpes de um fighter (hitboxes) alcançam o corpo do outro (hurtboxes).
-/// Só detecta contatos e os registra no terminal: não altera nenhum dos dois nem decide dano.
+/// Só detecta contatos e os registra no log: não altera nenhum dos dois nem decide dano.
 /// Cobre um sentido; a luta usa um detector para cada atacante.
 /// </summary>
 public class HitDetector
@@ -43,7 +42,9 @@ public class HitDetector
         Contact = contact;
         if (contact == null) return false;
         
-        Console.WriteLine($"[CONTACT] {AttackerLabel} -> {DefenderLabel} | {contact.Move.Name}");
+        if (Logger.CollisionEnabled)
+            Logger.Collision($"{AttackerLabel} -> {DefenderLabel} | {contact.Move.Name} | contact");
+        
         return true;
     }
 }

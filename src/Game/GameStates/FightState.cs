@@ -136,8 +136,11 @@ public class FightState : IGameState, IDisposable
         if (away == 0) away = attack.Attacker.FacingRight ? 1 : -1;
         target.EnterHitstun(move.Hitstun, new Vector2(away * move.Knockback, -move.Lift));
         
-        Console.WriteLine($"[DAMAGE] {detector.AttackerLabel} -> {detector.DefenderLabel} | {move.Name} | " +
+        if (Logger.CombatEnabled)
+        {
+            Logger.Combat($"{detector.AttackerLabel} -> {detector.DefenderLabel} | {move.Name} | " +
                           $"{move.Damage} damage | {target.Health} HP remaining");
+        }
     }
     
     public void Draw(SpriteBatch spriteBatch)

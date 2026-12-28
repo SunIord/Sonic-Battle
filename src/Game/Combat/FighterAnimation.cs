@@ -19,6 +19,7 @@ public class FighterAnimations : IDisposable
     private Dictionary<string, Animation> _animations;
     private TextureAtlas _atlas;
     private string _characterName;
+    private readonly HashSet<string> _reportedMissing = new HashSet<string>();
     
     // Classes para desserializar os offsets do JSON
     private class FrameOffset
@@ -68,11 +69,6 @@ public class FighterAnimations : IDisposable
         string xmlPath = Path.Combine(basePath, $"{_characterName.ToLower()}-frames.xml");
         string jsonPath = Path.Combine(basePath, $"{_characterName.ToLower()}-offsets.json");
         
-        Console.WriteLine($"Procurando arquivos em:");
-        Console.WriteLine($"  Atlas: {atlasPath} - Existe: {File.Exists(atlasPath)}");
-        Console.WriteLine($"  XML: {xmlPath} - Existe: {File.Exists(xmlPath)}");
-        Console.WriteLine($"  JSON: {jsonPath} - Existe: {File.Exists(jsonPath)}");
-        
         if (File.Exists(atlasPath) && File.Exists(xmlPath))
         {
             using var stream = File.OpenRead(atlasPath);
@@ -93,21 +89,10 @@ public class FighterAnimations : IDisposable
                         PropertyNameCaseInsensitive = true 
                     };
                     fighterData = JsonSerializer.Deserialize<FighterDataJson>(jsonContent, options);
-                    
-                    Console.WriteLine($"JSON carregado com {fighterData?.animations?.Count ?? 0} animações");
-                    
-                    if (fighterData?.animations != null)
-                    {
-                        Console.WriteLine("Animações encontradas no JSON:");
-                        foreach (var animName in fighterData.animations.Keys)
-                        {
-                            Console.WriteLine($"  - {animName}");
-                        }
-                    }
                 }
                 catch (Exception ex)
                 {
-                    Console.WriteLine($"ERRO ao carregar JSON: {ex.Message}");
+                    Logger.Error($"Falha ao carregar {jsonPath}: {ex.Message}");
                     fighterData = null;
                 }
             }
@@ -120,12 +105,17 @@ public class FighterAnimations : IDisposable
             // Sem JSON, JSON inválido ou sem nenhuma animação utilizável
             if (_animations.Count == 0)
             {
+                Logger.Warning($"{_characterName}: JSON ausente ou sem animações utilizáveis ({jsonPath}); " +
+                               "usando só o XML, sem pivôs nem hitboxes");
                 LoadAnimationsFromXml(basePath);
             }
+            
+            if (Logger.GameEnabled)
+                Logger.Game($"{_characterName}: {_animations.Count} animações carregadas");
         }
         else
         {
-            Console.WriteLine($"AVISO: Arquivos não encontrados para {_characterName}");
+            Logger.Warning($"{_characterName}: sem sprites, PNG ou XML não encontrado em {basePath}");
         }
     }
     
@@ -142,7 +132,7 @@ public class FighterAnimations : IDisposable
             
             if (animInfo?.frame_names == null || (!hasFrameDurations && animInfo.frame_duration_ms <= 0))
             {
-                Console.WriteLine($"AVISO: Animação '{animName}' ignorada: frame_names ausente ou durações inválidas");
+                Logger.Warning($"Animação '{animName}' ignorada: frame_names ausente ou durações inválidas");
                 continue;
             }
             
@@ -151,7 +141,7 @@ public class FighterAnimations : IDisposable
                 foreach (string frameName in animInfo.hitboxes.Keys)
                 {
                     if (!animInfo.frame_names.Contains(frameName))
-                        Console.WriteLine($"AVISO: Hitboxes de '{animName}' citam um frame que não está na animação: {frameName}");
+                        Logger.Warning($"Hitboxes de '{animName}' citam um frame que não está na animação: {frameName}");
                 }
             }
             
@@ -200,8 +190,8 @@ public class FighterAnimations : IDisposable
                 }
                 else
                 {
-                    Console.WriteLine($"Frame não encontrado: {frameName}");
-                    Console.WriteLine($"Tentou: {string.Join(", ", possibleNames)}");
+                    Logger.Warning($"Frame de '{animName}' não encontrado no atlas: {frameName} " +
+                                   $"(tentou: {string.Join(", ", possibleNames)})");
                 }
             }
             
@@ -211,8 +201,6 @@ public class FighterAnimations : IDisposable
                 
                 if (hasFrameDurations)
                     _animations[animName].FrameDurations = frameDurations;
-                
-                Console.WriteLine($"Animação '{animName}' carregada com {frames.Count} frames (usando JSON)");
             }
         }
     }
@@ -229,7 +217,7 @@ public class FighterAnimations : IDisposable
             if (entry != null && entry.radius > 0)
                 circles.Add(new Circle(new Vector2(entry.x, entry.y), entry.radius));
             else
-                Console.WriteLine($"AVISO: Círculo de colisão ignorado em '{frameName}': raio inválido");
+                Logger.Warning($"Círculo de colisão ignorado em '{frameName}': raio inválido");
         }
         
         return circles.Count > 0 ? circles : null;
@@ -237,13 +225,11 @@ public class FighterAnimations : IDisposable
     
     private void LoadAnimationsFromXml(string basePath)
     {
-        Console.WriteLine("Carregando animações automaticamente do XML...");
-        
         string xmlPath = Path.Combine(basePath, $"{_characterName.ToLower()}-frames.xml");
         
         if (!File.Exists(xmlPath))
         {
-            Console.WriteLine($"XML não encontrado: {xmlPath}");
+            Logger.Warning($"XML não encontrado: {xmlPath}");
             LoadIdleOnly();
             return;
         }
@@ -344,7 +330,6 @@ public class FighterAnimations : IDisposable
             }
             
             _animations[animName] = new Animation(animName, frames, frameDuration, loop);
-            Console.WriteLine($"Animação '{animName}' criada com {frames.Count} frames (auto-detectada do XML)");
         }
         
         if (_animations.Count == 0)
@@ -427,13 +412,9 @@ public class FighterAnimations : IDisposable
             }
         }
         
-        if (_animations.ContainsKey("idle") && _animations["idle"].Frames.Count > 0)
+        if (!_animations.ContainsKey("idle"))
         {
-            Console.WriteLine($"Carregada animação idle com {_animations["idle"].Frames.Count} frames (fallback)");
-        }
-        else
-        {
-            Console.WriteLine($"AVISO: Nenhum frame idle encontrado para {_characterName}");
+            Logger.Warning($"Nenhum frame idle encontrado para {_characterName}");
         }
     }
     
@@ -442,10 +423,11 @@ public class FighterAnimations : IDisposable
         if (_animations.TryGetValue(name, out Animation animation))
             return animation;
         
-        Console.WriteLine($"Animação '{name}' não encontrada. Animações disponíveis:");
-        foreach (var key in _animations.Keys)
+        // Uma vez por animação: as opcionais são procuradas a cada troca de estado
+        if (Logger.Enabled && _reportedMissing.Add(name))
         {
-            Console.WriteLine($"  - {key}");
+            Logger.Warning($"{_characterName}: animação '{name}' não encontrada " +
+                           $"(disponíveis: {string.Join(", ", _animations.Keys)})");
         }
         
         return null;

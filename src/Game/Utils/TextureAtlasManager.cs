@@ -33,13 +33,13 @@ public class TextureAtlasManager
             
             if (!File.Exists(texturePath))
             {
-                System.Console.WriteLine($"⚠️ Atlas '{atlasName}' não encontrado: {texturePath}");
+                Logger.Warning($"Atlas '{atlasName}' não encontrado: {texturePath}");
                 return;
             }
             
             if (!File.Exists(xmlPath))
             {
-                System.Console.WriteLine($"⚠️ XML do atlas '{atlasName}' não encontrado: {xmlPath}");
+                Logger.Warning($"XML do atlas '{atlasName}' não encontrado: {xmlPath}");
                 return;
             }
             
@@ -48,12 +48,10 @@ public class TextureAtlasManager
             Texture2D texture = Texture2D.FromStream(graphics, stream, DefaultColorProcessors.PremultiplyAlpha);
             
             _atlases[atlasName] = new TextureAtlas(texture, xmlPath);
-            
-            System.Console.WriteLine($"✅ Atlas '{atlasName}' carregado com sucesso!");
         }
         catch (System.Exception ex)
         {
-            System.Console.WriteLine($"❌ Erro ao carregar atlas '{atlasName}': {ex.Message}");
+            Logger.Error($"Falha ao carregar atlas '{atlasName}': {ex.Message}");
         }
     }
 

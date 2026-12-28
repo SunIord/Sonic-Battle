@@ -30,7 +30,7 @@ https://www.sonicgalaxy.net/wp-content/img/sprites/gba/sb/knuckles.png (autor n�
 | `attack_enrage` | Enrage (Upper attack) | 10 | 816 | O agachado (S segurado) |
 | `attack_air` | Knuckles Air Hook (Air attack) | 7 | 484 | P no ar, ou O após já usar a investida |
 | `attack_grinder` | Grinder Attack (Air action) | 6 | 468 | O no ar, uma vez por pulo |
-| `hurt` | Hit | 3 | 300 | Ainda sem uso no código |
+| `hurt` | Hit | 3 | 300 | Ao ser atingido, durante o hitstun |
 
 A folha não tem uma sequência de agachar. A animação `crouch` alterna os dois primeiros frames de
 `attack_enrage`, em que ele já está encolhido com os pés no chão; nenhum desenho novo foi criado.

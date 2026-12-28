@@ -17,6 +17,144 @@
       ],
       "frame_duration_ms": 100,
       "loop": true
+    },
+    
+    "walk": {
+      "frame_names": [
+        "start-shadow1",
+        "start-shadow2"
+      ],
+      "frame_duration_ms": 60,
+      "loop": false
+    },
+    
+    "run": {
+      "frame_names": [
+        "run-shadow1",
+        "run-shadow2",
+        "run-shadow3",
+        "run-shadow4",
+        "run-shadow5",
+        "run-shadow6",
+        "run-shadow7",
+        "run-shadow8",
+        "run-shadow9",
+        "run-shadow10",
+        "run-shadow11",
+        "run-shadow12",
+        "run-shadow13",
+        "run-shadow14",
+        "run-shadow15",
+        "run-shadow16",
+        "run-shadow17",
+        "run-shadow18",
+        "run-shadow19",
+        "run-shadow20",
+        "run-shadow21",
+        "run-shadow22",
+        "run-shadow23",
+        "run-shadow24",
+        "run-shadow25",
+        "run-shadow26",
+        "run-shadow27",
+        "run-shadow28"
+      ],
+      "frame_duration_ms": 35,
+      "loop": true
+    },
+    
+    "stop": {
+      "frame_names": [
+        "stop-shadow1",
+        "stop-shadow2",
+        "stop-shadow3",
+        "stop-shadow4",
+        "stop-shadow5",
+        "stop-shadow6",
+        "stop-shadow7",
+        "stop-shadow8",
+        "stop-shadow9",
+        "stop-shadow10",
+        "stop-shadow11"
+      ],
+      "frame_duration_ms": 29,
+      "loop": false
+    },
+    
+    "brake": {
+      "frame_names": [
+        "turn-shadow1",
+        "turn-shadow2",
+        "turn-shadow3",
+        "turn-shadow4"
+      ],
+      "frame_duration_ms": 60,
+      "loop": false
+    },
+    
+    "brake_turn": {
+      "frame_names": [
+        "turn-shadow5",
+        "turn-shadow6",
+        "turn-shadow7",
+        "turn-shadow8",
+        "turn-shadow9"
+      ],
+      "frame_duration_ms": 34,
+      "loop": false
+    },
+    
+    "jump": {
+      "frame_names": [
+        "jump-shadow1",
+        "jump-shadow2",
+        "jump-shadow3",
+        "jump-shadow4",
+        "jump-shadow5",
+        "jump-shadow6"
+      ],
+      "frame_durations_ms": [60, 60, 70, 75, 75, 90],
+      "loop": false
+    },
+    
+    "fall": {
+      "frame_names": [
+        "fall-shadow1",
+        "fall-shadow2",
+        "fall-shadow3",
+        "fall-shadow4",
+        "fall-shadow5"
+      ],
+      "frame_durations_ms": [60, 70, 80, 80, 80],
+      "loop": false
+    },
+    
+    "land": {
+      "frame_names": [
+        "land-shadow1",
+        "land-shadow2",
+        "land-shadow3"
+      ],
+      "frame_durations_ms": [70, 110, 120],
+      "loop": false
+    },
+    
+    "crouch": {
+      "frame_names": [
+        "land-shadow1",
+        "land-shadow2"
+      ],
+      "frame_duration_ms": 50,
+      "loop": false
+    },
+    
+    "stand_up": {
+      "frame_names": [
+        "land-shadow1",
+        "land-shadow3"
+      ],
+      "frame_duration_ms": 52,
+      "loop": false
     }
   },
   
@@ -26,7 +164,78 @@
     "idle_shadow3": { "x": 29, "y": 34 },
     "idle_shadow4": { "x": 27, "y": 34 },
     "idle_shadow5": { "x": 29, "y": 38 },
-    "idle_shadow6": { "x": 31, "y": 38 }
+    "idle_shadow6": { "x": 31, "y": 38 },
+    
+    "start-shadow1": { "x": 31, "y": 30 },
+    "start-shadow2": { "x": 25, "y": 34 },
+    
+    "run-shadow1": { "x": 33, "y": 36 },
+    "run-shadow2": { "x": 25, "y": 36 },
+    "run-shadow3": { "x": 46, "y": 34 },
+    "run-shadow4": { "x": 38, "y": 34 },
+    "run-shadow5": { "x": 48, "y": 34 },
+    "run-shadow6": { "x": 46, "y": 34 },
+    "run-shadow7": { "x": 50, "y": 30 },
+    "run-shadow8": { "x": 44, "y": 30 },
+    "run-shadow9": { "x": 50, "y": 30 },
+    "run-shadow10": { "x": 52, "y": 28 },
+    "run-shadow11": { "x": 48, "y": 28 },
+    "run-shadow12": { "x": 50, "y": 28 },
+    "run-shadow13": { "x": 37, "y": 32 },
+    "run-shadow14": { "x": 25, "y": 32 },
+    "run-shadow15": { "x": 25, "y": 36 },
+    "run-shadow16": { "x": 17, "y": 36 },
+    "run-shadow17": { "x": 43, "y": 36 },
+    "run-shadow18": { "x": 35, "y": 36 },
+    "run-shadow19": { "x": 45, "y": 36 },
+    "run-shadow20": { "x": 43, "y": 36 },
+    "run-shadow21": { "x": 44, "y": 32 },
+    "run-shadow22": { "x": 38, "y": 32 },
+    "run-shadow23": { "x": 44, "y": 32 },
+    "run-shadow24": { "x": 47, "y": 30 },
+    "run-shadow25": { "x": 43, "y": 30 },
+    "run-shadow26": { "x": 45, "y": 30 },
+    "run-shadow27": { "x": 39, "y": 34 },
+    "run-shadow28": { "x": 27, "y": 34 },
+    
+    "stop-shadow1": { "x": 25, "y": 24 },
+    "stop-shadow2": { "x": 25, "y": 24 },
+    "stop-shadow3": { "x": 24, "y": 26 },
+    "stop-shadow4": { "x": 24, "y": 26 },
+    "stop-shadow5": { "x": 25, "y": 24 },
+    "stop-shadow6": { "x": 25, "y": 24 },
+    "stop-shadow7": { "x": 24, "y": 26 },
+    "stop-shadow8": { "x": 24, "y": 26 },
+    "stop-shadow9": { "x": 31, "y": 28 },
+    "stop-shadow10": { "x": 27, "y": 28 },
+    "stop-shadow11": { "x": 28, "y": 30 },
+    
+    "turn-shadow1": { "x": 25, "y": 24 },
+    "turn-shadow2": { "x": 25, "y": 24 },
+    "turn-shadow3": { "x": 24, "y": 26 },
+    "turn-shadow4": { "x": 24, "y": 26 },
+    "turn-shadow5": { "x": 28, "y": 26 },
+    "turn-shadow6": { "x": 28, "y": 26 },
+    "turn-shadow7": { "x": 36, "y": 30 },
+    "turn-shadow8": { "x": 24, "y": 30 },
+    "turn-shadow9": { "x": 25, "y": 32 },
+    
+    "jump-shadow1": { "x": 32, "y": 40 },
+    "jump-shadow2": { "x": 30, "y": 38 },
+    "jump-shadow3": { "x": 31, "y": 24 },
+    "jump-shadow4": { "x": 30, "y": 38 },
+    "jump-shadow5": { "x": 30, "y": 32 },
+    "jump-shadow6": { "x": 32, "y": 28 },
+    
+    "fall-shadow1": { "x": 26, "y": 34 },
+    "fall-shadow2": { "x": 25, "y": 34 },
+    "fall-shadow3": { "x": 26, "y": 36 },
+    "fall-shadow4": { "x": 38, "y": 42 },
+    "fall-shadow5": { "x": 38, "y": 42 },
+    
+    "land-shadow1": { "x": 26, "y": 30 },
+    "land-shadow2": { "x": 24, "y": 26 },
+    "land-shadow3": { "x": 27, "y": 34 }
   },
   
   "hurtboxes": {
@@ -35,6 +244,77 @@
     "idle_shadow3": [{ "x": 23, "y": 19, "radius": 19 }, { "x": 27, "y": 51, "radius": 17 }],
     "idle_shadow4": [{ "x": 21, "y": 19, "radius": 19 }, { "x": 25, "y": 51, "radius": 17 }],
     "idle_shadow5": [{ "x": 23, "y": 19, "radius": 19 }, { "x": 27, "y": 55, "radius": 17 }],
-    "idle_shadow6": [{ "x": 25, "y": 19, "radius": 19 }, { "x": 29, "y": 55, "radius": 17 }]
+    "idle_shadow6": [{ "x": 25, "y": 19, "radius": 19 }, { "x": 29, "y": 55, "radius": 17 }],
+    
+    "start-shadow1": [{ "x": 32, "y": 13, "radius": 19 }, { "x": 30, "y": 47, "radius": 17 }],
+    "start-shadow2": [{ "x": 26, "y": 17, "radius": 19 }, { "x": 24, "y": 51, "radius": 17 }],
+    
+    "run-shadow1": [{ "x": 36, "y": 23, "radius": 19 }, { "x": 32, "y": 53, "radius": 17 }],
+    "run-shadow2": [{ "x": 28, "y": 23, "radius": 19 }, { "x": 24, "y": 53, "radius": 17 }],
+    "run-shadow3": [{ "x": 49, "y": 21, "radius": 19 }, { "x": 45, "y": 51, "radius": 17 }],
+    "run-shadow4": [{ "x": 41, "y": 21, "radius": 19 }, { "x": 37, "y": 51, "radius": 17 }],
+    "run-shadow5": [{ "x": 51, "y": 21, "radius": 19 }, { "x": 47, "y": 51, "radius": 17 }],
+    "run-shadow6": [{ "x": 49, "y": 21, "radius": 19 }, { "x": 45, "y": 51, "radius": 17 }],
+    "run-shadow7": [{ "x": 53, "y": 17, "radius": 19 }, { "x": 49, "y": 47, "radius": 17 }],
+    "run-shadow8": [{ "x": 47, "y": 17, "radius": 19 }, { "x": 43, "y": 47, "radius": 17 }],
+    "run-shadow9": [{ "x": 53, "y": 17, "radius": 19 }, { "x": 49, "y": 47, "radius": 17 }],
+    "run-shadow10": [{ "x": 55, "y": 15, "radius": 19 }, { "x": 51, "y": 45, "radius": 17 }],
+    "run-shadow11": [{ "x": 51, "y": 15, "radius": 19 }, { "x": 47, "y": 45, "radius": 17 }],
+    "run-shadow12": [{ "x": 53, "y": 15, "radius": 19 }, { "x": 49, "y": 45, "radius": 17 }],
+    "run-shadow13": [{ "x": 40, "y": 19, "radius": 19 }, { "x": 36, "y": 49, "radius": 17 }],
+    "run-shadow14": [{ "x": 28, "y": 19, "radius": 19 }, { "x": 24, "y": 49, "radius": 17 }],
+    "run-shadow15": [{ "x": 28, "y": 23, "radius": 19 }, { "x": 24, "y": 53, "radius": 17 }],
+    "run-shadow16": [{ "x": 20, "y": 23, "radius": 19 }, { "x": 16, "y": 53, "radius": 17 }],
+    "run-shadow17": [{ "x": 46, "y": 23, "radius": 19 }, { "x": 42, "y": 53, "radius": 17 }],
+    "run-shadow18": [{ "x": 38, "y": 23, "radius": 19 }, { "x": 34, "y": 53, "radius": 17 }],
+    "run-shadow19": [{ "x": 48, "y": 23, "radius": 19 }, { "x": 44, "y": 53, "radius": 17 }],
+    "run-shadow20": [{ "x": 46, "y": 23, "radius": 19 }, { "x": 42, "y": 53, "radius": 17 }],
+    "run-shadow21": [{ "x": 47, "y": 19, "radius": 19 }, { "x": 43, "y": 49, "radius": 17 }],
+    "run-shadow22": [{ "x": 41, "y": 19, "radius": 19 }, { "x": 37, "y": 49, "radius": 17 }],
+    "run-shadow23": [{ "x": 47, "y": 19, "radius": 19 }, { "x": 43, "y": 49, "radius": 17 }],
+    "run-shadow24": [{ "x": 50, "y": 17, "radius": 19 }, { "x": 46, "y": 47, "radius": 17 }],
+    "run-shadow25": [{ "x": 46, "y": 17, "radius": 19 }, { "x": 42, "y": 47, "radius": 17 }],
+    "run-shadow26": [{ "x": 48, "y": 17, "radius": 19 }, { "x": 44, "y": 47, "radius": 17 }],
+    "run-shadow27": [{ "x": 42, "y": 21, "radius": 19 }, { "x": 38, "y": 51, "radius": 17 }],
+    "run-shadow28": [{ "x": 30, "y": 21, "radius": 19 }, { "x": 26, "y": 51, "radius": 17 }],
+    
+    "stop-shadow1": [{ "x": 24, "y": 15, "radius": 19 }, { "x": 25, "y": 41, "radius": 17 }],
+    "stop-shadow2": [{ "x": 24, "y": 15, "radius": 19 }, { "x": 25, "y": 41, "radius": 17 }],
+    "stop-shadow3": [{ "x": 23, "y": 17, "radius": 19 }, { "x": 24, "y": 43, "radius": 17 }],
+    "stop-shadow4": [{ "x": 23, "y": 17, "radius": 19 }, { "x": 24, "y": 43, "radius": 17 }],
+    "stop-shadow5": [{ "x": 24, "y": 15, "radius": 19 }, { "x": 25, "y": 41, "radius": 17 }],
+    "stop-shadow6": [{ "x": 24, "y": 15, "radius": 19 }, { "x": 25, "y": 41, "radius": 17 }],
+    "stop-shadow7": [{ "x": 23, "y": 17, "radius": 19 }, { "x": 24, "y": 43, "radius": 17 }],
+    "stop-shadow8": [{ "x": 23, "y": 17, "radius": 19 }, { "x": 24, "y": 43, "radius": 17 }],
+    "stop-shadow9": [{ "x": 31, "y": 15, "radius": 19 }, { "x": 31, "y": 45, "radius": 17 }],
+    "stop-shadow10": [{ "x": 27, "y": 15, "radius": 19 }, { "x": 27, "y": 45, "radius": 17 }],
+    "stop-shadow11": [{ "x": 28, "y": 17, "radius": 19 }, { "x": 28, "y": 47, "radius": 17 }],
+    
+    "turn-shadow1": [{ "x": 24, "y": 15, "radius": 19 }, { "x": 25, "y": 41, "radius": 17 }],
+    "turn-shadow2": [{ "x": 24, "y": 15, "radius": 19 }, { "x": 25, "y": 41, "radius": 17 }],
+    "turn-shadow3": [{ "x": 23, "y": 17, "radius": 19 }, { "x": 24, "y": 43, "radius": 17 }],
+    "turn-shadow4": [{ "x": 23, "y": 17, "radius": 19 }, { "x": 24, "y": 43, "radius": 17 }],
+    "turn-shadow5": [{ "x": 28, "y": 16, "radius": 19 }, { "x": 28, "y": 43, "radius": 17 }],
+    "turn-shadow6": [{ "x": 28, "y": 16, "radius": 19 }, { "x": 28, "y": 43, "radius": 17 }],
+    "turn-shadow7": [{ "x": 36, "y": 15, "radius": 19 }, { "x": 36, "y": 47, "radius": 17 }],
+    "turn-shadow8": [{ "x": 24, "y": 15, "radius": 19 }, { "x": 24, "y": 47, "radius": 17 }],
+    "turn-shadow9": [{ "x": 25, "y": 17, "radius": 19 }, { "x": 25, "y": 49, "radius": 17 }],
+    
+    "jump-shadow1": [{ "x": 34, "y": 22, "radius": 19 }, { "x": 32, "y": 54, "radius": 16 }],
+    "jump-shadow2": [{ "x": 32, "y": 20, "radius": 19 }, { "x": 30, "y": 52, "radius": 16 }],
+    "jump-shadow3": [{ "x": 27, "y": 22, "radius": 19 }, { "x": 41, "y": 30, "radius": 16 }],
+    "jump-shadow4": [{ "x": 28, "y": 50, "radius": 19 }, { "x": 34, "y": 24, "radius": 16 }],
+    "jump-shadow5": [{ "x": 38, "y": 44, "radius": 19 }, { "x": 28, "y": 24, "radius": 16 }],
+    "jump-shadow6": [{ "x": 38, "y": 26, "radius": 19 }, { "x": 32, "y": 30, "radius": 16 }],
+    
+    "fall-shadow1": [{ "x": 27, "y": 20, "radius": 19 }, { "x": 26, "y": 48, "radius": 16 }],
+    "fall-shadow2": [{ "x": 26, "y": 20, "radius": 19 }, { "x": 25, "y": 48, "radius": 16 }],
+    "fall-shadow3": [{ "x": 27, "y": 22, "radius": 19 }, { "x": 26, "y": 50, "radius": 16 }],
+    "fall-shadow4": [{ "x": 39, "y": 28, "radius": 19 }, { "x": 38, "y": 56, "radius": 16 }],
+    "fall-shadow5": [{ "x": 39, "y": 28, "radius": 19 }, { "x": 38, "y": 56, "radius": 16 }],
+    
+    "land-shadow1": [{ "x": 26, "y": 19, "radius": 19 }, { "x": 26, "y": 47, "radius": 17 }],
+    "land-shadow2": [{ "x": 25, "y": 19, "radius": 19 }, { "x": 24, "y": 43, "radius": 17 }],
+    "land-shadow3": [{ "x": 28, "y": 19, "radius": 19 }, { "x": 27, "y": 51, "radius": 17 }]
   }
 }

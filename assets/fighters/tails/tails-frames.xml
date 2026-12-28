@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- n = nome do sprite; x, y, w, h = região na textura, em pixels -->
-<TextureAtlas imagePath="tails-frames.png" width="610" height="68">
+<TextureAtlas imagePath="tails-frames.png" width="700" height="760">
     <sprite n="idle_tails1.png" x="0" y="0" w="76" h="64"/>
     <sprite n="idle_tails2.png" x="78" y="0" w="76" h="62"/>
     <sprite n="idle_tails3.png" x="156" y="0" w="72" h="66"/>
@@ -9,4 +9,83 @@
     <sprite n="idle_tails6.png" x="384" y="0" w="74" h="62"/>
     <sprite n="idle_tails7.png" x="460" y="0" w="70" h="66"/>
     <sprite n="idle_tails8.png" x="532" y="0" w="78" h="68"/>
+    <sprite n="walk-tails1.png" x="0" y="70" w="80" h="60"/>
+    <sprite n="walk-tails2.png" x="82" y="70" w="78" h="60"/>
+    <sprite n="walk-tails3.png" x="162" y="70" w="82" h="58"/>
+    <sprite n="walk-tails4.png" x="246" y="70" w="80" h="60"/>
+    <sprite n="walk-tails5.png" x="328" y="70" w="84" h="60"/>
+    <sprite n="walk-tails6.png" x="414" y="70" w="82" h="60"/>
+    <sprite n="walk-tails7.png" x="498" y="70" w="82" h="58"/>
+    <sprite n="walk-tails8.png" x="582" y="70" w="76" h="60"/>
+    <sprite n="walk-tails9.png" x="0" y="132" w="78" h="60"/>
+    <sprite n="walk-tails10.png" x="80" y="132" w="82" h="58"/>
+    <sprite n="walk-tails11.png" x="164" y="132" w="80" h="60"/>
+    <sprite n="run-tails1.png" x="246" y="132" w="76" h="58"/>
+    <sprite n="run-tails2.png" x="324" y="132" w="76" h="62"/>
+    <sprite n="run-tails3.png" x="402" y="132" w="82" h="58"/>
+    <sprite n="run-tails4.png" x="486" y="132" w="80" h="58"/>
+    <sprite n="run-tails5.png" x="568" y="132" w="84" h="58"/>
+    <sprite n="run-tails6.png" x="0" y="196" w="84" h="58"/>
+    <sprite n="run-tails7.png" x="86" y="196" w="82" h="58"/>
+    <sprite n="run-tails8.png" x="170" y="196" w="82" h="58"/>
+    <sprite n="run-tails9.png" x="254" y="196" w="76" h="62"/>
+    <sprite n="run-tails10.png" x="332" y="196" w="82" h="58"/>
+    <sprite n="run-tails11.png" x="416" y="196" w="80" h="58"/>
+    <sprite n="jump-tails1.png" x="498" y="196" w="34" h="90"/>
+    <sprite n="jump-tails2.png" x="534" y="196" w="40" h="90"/>
+    <sprite n="jump-tails3.png" x="576" y="196" w="48" h="80"/>
+    <sprite n="jump-tails4.png" x="626" y="196" w="60" h="72"/>
+    <sprite n="jump-tails5.png" x="0" y="288" w="68" h="60"/>
+    <sprite n="fall-tails1.png" x="70" y="288" w="72" h="66"/>
+    <sprite n="fall-tails2.png" x="144" y="288" w="62" h="66"/>
+    <sprite n="fall-tails3.png" x="208" y="288" w="56" h="76"/>
+    <sprite n="fall-tails4.png" x="266" y="288" w="62" h="74"/>
+    <sprite n="land-tails1.png" x="330" y="288" w="62" h="64"/>
+    <sprite n="land-tails2.png" x="394" y="288" w="74" h="48"/>
+    <sprite n="land-tails3.png" x="470" y="288" w="68" h="56"/>
+    <sprite n="crouch-tails1.png" x="540" y="288" w="66" h="58"/>
+    <sprite n="crouch-tails2.png" x="608" y="288" w="74" h="50"/>
+    <sprite n="crouch-tails3.png" x="0" y="366" w="86" h="46"/>
+    <sprite n="crouch-tails4.png" x="88" y="366" w="88" h="46"/>
+    <sprite n="crouch-tails5.png" x="178" y="366" w="88" h="46"/>
+    <sprite n="crouch-tails6.png" x="268" y="366" w="88" h="46"/>
+    <sprite n="crouch-tails7.png" x="358" y="366" w="86" h="46"/>
+    <sprite n="crouch-tails8.png" x="446" y="366" w="88" h="46"/>
+    <sprite n="crouch-tails9.png" x="536" y="366" w="88" h="46"/>
+    <sprite n="crouch-tails10.png" x="0" y="414" w="88" h="46"/>
+    <sprite n="crouch-tails11.png" x="90" y="414" w="88" h="46"/>
+    <sprite n="crouch-tails12.png" x="180" y="414" w="88" h="46"/>
+    <sprite n="crouch-tails13.png" x="270" y="414" w="88" h="46"/>
+    <sprite n="brake-tails1.png" x="360" y="414" w="68" h="54"/>
+    <sprite n="brake-tails2.png" x="430" y="414" w="68" h="54"/>
+    <sprite n="brake-tails3.png" x="500" y="414" w="68" h="54"/>
+    <sprite n="brake-turn-tails1.png" x="570" y="414" w="66" h="58"/>
+    <sprite n="brake-turn-tails2.png" x="0" y="474" w="66" h="58"/>
+    <sprite n="brake-turn-tails3.png" x="68" y="474" w="54" h="54"/>
+    <sprite n="brake-turn-tails4.png" x="124" y="474" w="68" h="58"/>
+    <sprite n="bored-tails1.png" x="194" y="474" w="64" h="64"/>
+    <sprite n="bored-tails2.png" x="260" y="474" w="78" h="88"/>
+    <sprite n="bored-tails3.png" x="340" y="474" w="58" h="62"/>
+    <sprite n="bored-tails4.png" x="400" y="474" w="58" h="62"/>
+    <sprite n="bored-tails5.png" x="460" y="474" w="58" h="62"/>
+    <sprite n="bored-tails6.png" x="520" y="474" w="52" h="64"/>
+    <sprite n="bored-tails7.png" x="574" y="474" w="48" h="62"/>
+    <sprite n="bored-tails8.png" x="624" y="474" w="58" h="62"/>
+    <sprite n="bored-tails9.png" x="0" y="564" w="58" h="64"/>
+    <sprite n="bored-tails10.png" x="60" y="564" w="60" h="62"/>
+    <sprite n="bored-tails11.png" x="122" y="564" w="62" h="62"/>
+    <sprite n="bored-tails12.png" x="186" y="564" w="64" h="62"/>
+    <sprite n="bored-tails13.png" x="252" y="564" w="78" h="62"/>
+    <sprite n="bored-tails14.png" x="332" y="564" w="94" h="64"/>
+    <sprite n="bored-tails15.png" x="428" y="564" w="92" h="64"/>
+    <sprite n="bored-tails16.png" x="522" y="564" w="94" h="64"/>
+    <sprite n="bored-tails17.png" x="0" y="630" w="94" h="64"/>
+    <sprite n="bored-tails18.png" x="96" y="630" w="94" h="64"/>
+    <sprite n="bored-tails19.png" x="192" y="630" w="92" h="64"/>
+    <sprite n="bored-tails20.png" x="286" y="630" w="94" h="64"/>
+    <sprite n="bored-tails21.png" x="382" y="630" w="94" h="64"/>
+    <sprite n="bored-tails22.png" x="478" y="630" w="92" h="64"/>
+    <sprite n="bored-tails23.png" x="572" y="630" w="94" h="64"/>
+    <sprite n="bored-tails24.png" x="0" y="696" w="92" h="64"/>
+    <sprite n="bored-tails25.png" x="94" y="696" w="92" h="64"/>
 </TextureAtlas>

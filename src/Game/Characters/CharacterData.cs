@@ -42,9 +42,9 @@ public static class CharacterDatabase
         return new List<CharacterData>
         {
             new CharacterData("Sonic", "Sonic the Hedgehog", Color.Blue, true, 0, () => new SonicMoveset()),
-            new CharacterData("Tails", "Miles \"Tails\" Prower", Color.Orange, true, 1),
+            new CharacterData("Tails", "Miles \"Tails\" Prower", Color.Orange, true, 1, () => new TailsMoveset()),
             new CharacterData("Knuckles", "Knuckles the Echidna", Color.Red, true, 2, () => new KnucklesMoveset()),
-            new CharacterData("Shadow", "Shadow the Hedgehog", Color.Black, true, 3),
+            new CharacterData("Shadow", "Shadow the Hedgehog", Color.Black, true, 3, () => new ShadowMoveset()),
             new CharacterData("Locked1", "", Color.Gray, false, 4),
             new CharacterData("Locked2", "", Color.Gray, false, 5),
             new CharacterData("Locked3", "", Color.Gray, false, 6)

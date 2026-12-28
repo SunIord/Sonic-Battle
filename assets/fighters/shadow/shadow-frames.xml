@@ -1,10 +1,74 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- n = nome do sprite; x, y, w, h = região na textura, em pixels -->
-<TextureAtlas imagePath="shadow-frames.png" width="356" height="72">
+<TextureAtlas imagePath="shadow-frames.png" width="700" height="590">
     <sprite n="idle_shadow1.png" x="0" y="0" w="62" h="70"/>
     <sprite n="idle_shadow2.png" x="64" y="0" w="60" h="70"/>
     <sprite n="idle_shadow3.png" x="126" y="0" w="56" h="68"/>
     <sprite n="idle_shadow4.png" x="184" y="0" w="52" h="68"/>
     <sprite n="idle_shadow5.png" x="238" y="0" w="56" h="72"/>
     <sprite n="idle_shadow6.png" x="296" y="0" w="60" h="72"/>
+    <sprite n="start-shadow1.png" x="0" y="74" w="56" h="64"/>
+    <sprite n="start-shadow2.png" x="58" y="74" w="50" h="68"/>
+    <sprite n="run-shadow1.png" x="110" y="74" w="62" h="72"/>
+    <sprite n="run-shadow2.png" x="174" y="74" w="54" h="70"/>
+    <sprite n="run-shadow3.png" x="230" y="74" w="84" h="70"/>
+    <sprite n="run-shadow4.png" x="316" y="74" w="76" h="72"/>
+    <sprite n="run-shadow5.png" x="394" y="74" w="84" h="70"/>
+    <sprite n="run-shadow6.png" x="480" y="74" w="82" h="72"/>
+    <sprite n="run-shadow7.png" x="564" y="74" w="86" h="68"/>
+    <sprite n="run-shadow8.png" x="0" y="148" w="80" h="70"/>
+    <sprite n="run-shadow9.png" x="82" y="148" w="86" h="66"/>
+    <sprite n="run-shadow10.png" x="170" y="148" w="86" h="68"/>
+    <sprite n="run-shadow11.png" x="258" y="148" w="82" h="64"/>
+    <sprite n="run-shadow12.png" x="342" y="148" w="104" h="68"/>
+    <sprite n="run-shadow13.png" x="448" y="148" w="74" h="68"/>
+    <sprite n="run-shadow14.png" x="524" y="148" w="64" h="68"/>
+    <sprite n="run-shadow15.png" x="590" y="148" w="54" h="70"/>
+    <sprite n="run-shadow16.png" x="646" y="148" w="46" h="70"/>
+    <sprite n="run-shadow17.png" x="0" y="220" w="76" h="70"/>
+    <sprite n="run-shadow18.png" x="78" y="220" w="68" h="74"/>
+    <sprite n="run-shadow19.png" x="148" y="220" w="80" h="70"/>
+    <sprite n="run-shadow20.png" x="230" y="220" w="78" h="74"/>
+    <sprite n="run-shadow21.png" x="310" y="220" w="76" h="68"/>
+    <sprite n="run-shadow22.png" x="388" y="220" w="68" h="72"/>
+    <sprite n="run-shadow23.png" x="458" y="220" w="76" h="68"/>
+    <sprite n="run-shadow24.png" x="536" y="220" w="78" h="70"/>
+    <sprite n="run-shadow25.png" x="616" y="220" w="76" h="66"/>
+    <sprite n="run-shadow26.png" x="0" y="296" w="98" h="70"/>
+    <sprite n="run-shadow27.png" x="100" y="296" w="74" h="70"/>
+    <sprite n="run-shadow28.png" x="176" y="296" w="64" h="70"/>
+    <sprite n="stop-shadow1.png" x="242" y="296" w="62" h="62"/>
+    <sprite n="stop-shadow2.png" x="306" y="296" w="72" h="62"/>
+    <sprite n="stop-shadow3.png" x="380" y="296" w="64" h="64"/>
+    <sprite n="stop-shadow4.png" x="446" y="296" w="68" h="62"/>
+    <sprite n="stop-shadow5.png" x="516" y="296" w="60" h="62"/>
+    <sprite n="stop-shadow6.png" x="578" y="296" w="64" h="62"/>
+    <sprite n="stop-shadow7.png" x="0" y="368" w="62" h="64"/>
+    <sprite n="stop-shadow8.png" x="64" y="368" w="68" h="62"/>
+    <sprite n="stop-shadow9.png" x="134" y="368" w="66" h="64"/>
+    <sprite n="stop-shadow10.png" x="202" y="368" w="56" h="64"/>
+    <sprite n="stop-shadow11.png" x="260" y="368" w="52" h="64"/>
+    <sprite n="turn-shadow1.png" x="314" y="368" w="62" h="62"/>
+    <sprite n="turn-shadow2.png" x="378" y="368" w="72" h="62"/>
+    <sprite n="turn-shadow3.png" x="452" y="368" w="64" h="64"/>
+    <sprite n="turn-shadow4.png" x="518" y="368" w="68" h="62"/>
+    <sprite n="turn-shadow5.png" x="588" y="368" w="64" h="64"/>
+    <sprite n="turn-shadow6.png" x="0" y="434" w="72" h="62"/>
+    <sprite n="turn-shadow7.png" x="74" y="434" w="70" h="66"/>
+    <sprite n="turn-shadow8.png" x="146" y="434" w="54" h="66"/>
+    <sprite n="turn-shadow9.png" x="202" y="434" w="58" h="66"/>
+    <sprite n="jump-shadow1.png" x="262" y="434" w="66" h="76"/>
+    <sprite n="jump-shadow2.png" x="330" y="434" w="62" h="74"/>
+    <sprite n="jump-shadow3.png" x="394" y="434" w="62" h="52"/>
+    <sprite n="jump-shadow4.png" x="458" y="434" w="60" h="68"/>
+    <sprite n="jump-shadow5.png" x="520" y="434" w="60" h="60"/>
+    <sprite n="jump-shadow6.png" x="582" y="434" w="64" h="56"/>
+    <sprite n="fall-shadow1.png" x="0" y="512" w="54" h="66"/>
+    <sprite n="fall-shadow2.png" x="56" y="512" w="54" h="70"/>
+    <sprite n="fall-shadow3.png" x="112" y="512" w="64" h="72"/>
+    <sprite n="fall-shadow4.png" x="178" y="512" w="68" h="78"/>
+    <sprite n="fall-shadow5.png" x="248" y="512" w="66" h="78"/>
+    <sprite n="land-shadow1.png" x="316" y="512" w="52" h="64"/>
+    <sprite n="land-shadow2.png" x="370" y="512" w="54" h="60"/>
+    <sprite n="land-shadow3.png" x="426" y="512" w="48" h="68"/>
 </TextureAtlas>

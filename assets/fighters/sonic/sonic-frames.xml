@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- n = nome do sprite; x, y, w, h = região na textura, em pixels -->
+<TextureAtlas imagePath="sonic-frames.png" width="294" height="70">
+    <sprite n="idle_sonic1.png" x="0" y="0" w="44" h="64"/>
+    <sprite n="idle_sonic2.png" x="46" y="0" w="44" h="68"/>
+    <sprite n="idle_sonic3.png" x="92" y="0" w="48" h="70"/>
+    <sprite n="idle_sonic4.png" x="142" y="0" w="48" h="70"/>
+    <sprite n="idle_sonic5.png" x="192" y="0" w="52" h="64"/>
+    <sprite n="idle_sonic6.png" x="246" y="0" w="48" h="62"/>
+</TextureAtlas>

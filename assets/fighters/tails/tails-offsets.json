@@ -1,0 +1,46 @@
+{
+  "metadata": {
+    "character": "Tails",
+    "version": "1.0",
+    "description": "Dados de animação e offsets para Tails"
+  },
+  
+  "animations": {
+    "idle": {
+      "frame_names": [
+        "idle_tails1",
+        "idle_tails2",
+        "idle_tails3",
+        "idle_tails4",
+        "idle_tails5",
+        "idle_tails6",
+        "idle_tails7",
+        "idle_tails8"
+      ],
+      "frame_duration_ms": 100,
+      "loop": true
+    }
+  },
+  
+  "frame_offsets": {
+    "idle_tails1": { "x": 56, "y": 30 },
+    "idle_tails2": { "x": 56, "y": 28 },
+    "idle_tails3": { "x": 54, "y": 32 },
+    "idle_tails4": { "x": 56, "y": 34 },
+    "idle_tails5": { "x": 56, "y": 30 },
+    "idle_tails6": { "x": 56, "y": 28 },
+    "idle_tails7": { "x": 54, "y": 32 },
+    "idle_tails8": { "x": 56, "y": 34 }
+  },
+  
+  "hurtboxes": {
+    "idle_tails1": [{ "x": 56, "y": 17, "radius": 17 }, { "x": 56, "y": 49, "radius": 15 }],
+    "idle_tails2": [{ "x": 56, "y": 17, "radius": 17 }, { "x": 56, "y": 47, "radius": 15 }],
+    "idle_tails3": [{ "x": 54, "y": 17, "radius": 17 }, { "x": 54, "y": 51, "radius": 15 }],
+    "idle_tails4": [{ "x": 56, "y": 17, "radius": 17 }, { "x": 56, "y": 53, "radius": 15 }],
+    "idle_tails5": [{ "x": 56, "y": 17, "radius": 17 }, { "x": 56, "y": 49, "radius": 15 }],
+    "idle_tails6": [{ "x": 56, "y": 17, "radius": 17 }, { "x": 56, "y": 47, "radius": 15 }],
+    "idle_tails7": [{ "x": 54, "y": 17, "radius": 17 }, { "x": 54, "y": 51, "radius": 15 }],
+    "idle_tails8": [{ "x": 56, "y": 17, "radius": 17 }, { "x": 56, "y": 53, "radius": 15 }]
+  }
+}

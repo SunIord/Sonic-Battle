@@ -1,0 +1,40 @@
+{
+  "metadata": {
+    "character": "Sonic",
+    "version": "1.0",
+    "description": "Dados de animação e offsets para Sonic"
+  },
+  
+  "animations": {
+    "idle": {
+      "frame_names": [
+        "idle_sonic1",
+        "idle_sonic2",
+        "idle_sonic3",
+        "idle_sonic4",
+        "idle_sonic5",
+        "idle_sonic6"
+      ],
+      "frame_duration_ms": 100,
+      "loop": true
+    }
+  },
+  
+  "frame_offsets": {
+    "idle_sonic1": { "x": 21, "y": 30 },
+    "idle_sonic2": { "x": 21, "y": 34 },
+    "idle_sonic3": { "x": 23, "y": 36 },
+    "idle_sonic4": { "x": 23, "y": 36 },
+    "idle_sonic5": { "x": 23, "y": 30 },
+    "idle_sonic6": { "x": 23, "y": 28 }
+  },
+  
+  "hurtboxes": {
+    "idle_sonic1": [{ "x": 23, "y": 18, "radius": 18 }, { "x": 21, "y": 47, "radius": 17 }],
+    "idle_sonic2": [{ "x": 23, "y": 18, "radius": 18 }, { "x": 21, "y": 51, "radius": 17 }],
+    "idle_sonic3": [{ "x": 25, "y": 18, "radius": 18 }, { "x": 23, "y": 53, "radius": 17 }],
+    "idle_sonic4": [{ "x": 25, "y": 18, "radius": 18 }, { "x": 23, "y": 53, "radius": 17 }],
+    "idle_sonic5": [{ "x": 25, "y": 18, "radius": 18 }, { "x": 23, "y": 47, "radius": 17 }],
+    "idle_sonic6": [{ "x": 25, "y": 18, "radius": 18 }, { "x": 23, "y": 45, "radius": 17 }]
+  }
+}

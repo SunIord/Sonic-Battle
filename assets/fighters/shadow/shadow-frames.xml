@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- n = nome do sprite; x, y, w, h = região na textura, em pixels -->
+<TextureAtlas imagePath="shadow-frames.png" width="356" height="72">
+    <sprite n="idle_shadow1.png" x="0" y="0" w="62" h="70"/>
+    <sprite n="idle_shadow2.png" x="64" y="0" w="60" h="70"/>
+    <sprite n="idle_shadow3.png" x="126" y="0" w="56" h="68"/>
+    <sprite n="idle_shadow4.png" x="184" y="0" w="52" h="68"/>
+    <sprite n="idle_shadow5.png" x="238" y="0" w="56" h="72"/>
+    <sprite n="idle_shadow6.png" x="296" y="0" w="60" h="72"/>
+</TextureAtlas>

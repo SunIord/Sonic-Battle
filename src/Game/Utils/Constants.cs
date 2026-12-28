@@ -51,5 +51,5 @@ public static class Constants
     
     // Debug
     /// <summary>Desenha hurtboxes (azul) e hitboxes (vermelho). A detecção funciona mesmo com false.</summary>
-    public static readonly bool SHOW_COLLISION_DEBUG = true;
+    public static readonly bool SHOW_COLLISION_DEBUG = false;
 }

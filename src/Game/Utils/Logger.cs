@@ -13,9 +13,9 @@ public static class Logger
     /// <summary>Desliga tudo quando false, inclusive avisos e erros, qualquer que seja a categoria.</summary>
     public static bool Enabled { get; set; } = true;
     
-    private static bool _combat = true;
-    private static bool _collision = true;
-    private static bool _game = true;
+    private static bool _combat = false;
+    private static bool _collision = false;
+    private static bool _game = false;
     
     // Já consideram Enabled. Em código que roda durante a luta, conferir antes de montar o texto:
     //     if (Logger.CombatEnabled) Logger.Combat($"...");

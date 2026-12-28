@@ -17,15 +17,15 @@ public class KnucklesMoveset : Moveset
     private const int DOUBLE_PUNCH_HIT_FRAME = 4; // Antes disso ele ainda está saltando para o soco
     
     // Combo da tecla P: Straight -> Chop -> Upper
-    private static readonly Move Upper = new Move("Upper Attack", "attack_upper");
-    private static readonly Move Chop = new Move("Chop Attack", "attack_chop", Upper, 5);
-    private static readonly Move Straight = new Move("Straight Attack", "attack_straight", Chop, 5);
+    private static readonly Move Upper = new Move("Upper Attack", "attack_upper", 9);
+    private static readonly Move Chop = new Move("Chop Attack", "attack_chop", 6, Upper, 5);
+    private static readonly Move Straight = new Move("Straight Attack", "attack_straight", 5, Chop, 5);
     
-    private static readonly Move MegatonHook = new Move("Megaton Hook", "attack_heavy");
-    private static readonly Move DoublePunch = new Move("Double Punch", "attack_dash");
-    private static readonly Move Enrage = new Move("Enrage", "attack_enrage");
-    private static readonly Move AirHook = new Move("Air Hook", "attack_air");
-    private static readonly Move GrinderAttack = new Move("Grinder Attack", "attack_grinder");
+    private static readonly Move MegatonHook = new Move("Megaton Hook", "attack_heavy", 18);
+    private static readonly Move DoublePunch = new Move("Double Punch", "attack_dash", 10);
+    private static readonly Move Enrage = new Move("Enrage", "attack_enrage", 12);
+    private static readonly Move AirHook = new Move("Air Hook", "attack_air", 8);
+    private static readonly Move GrinderAttack = new Move("Grinder Attack", "attack_grinder", 8);
     
     private bool _grinderUsed;
     private float _momentum; // Velocidade trazida da corrida para o golpe atual

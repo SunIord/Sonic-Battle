@@ -9,7 +9,7 @@ using System.Collections.Generic;
 namespace SonicBattleGame.Combat;
 
 /// <summary>
-/// Representa um fighter (personagem jogável) na luta: movimento, estados e animação comuns a todos.
+/// Representa um fighter (personagem jogável) na luta: movimento, estados, vida e animação comuns a todos.
 /// O que é exclusivo de um personagem fica no seu Moveset, nunca aqui.
 /// É dono de suas texturas (atlas, versão recolorida e fallback).
 /// </summary>
@@ -26,6 +26,10 @@ public class Fighter : IDisposable
     public bool FacingRight { get; set; } = true;
     public bool IsGrounded { get; private set; }
     
+    // Vida
+    public const int MAX_HEALTH = 100;
+    public int Health { get; private set; } = MAX_HEALTH;
+    
     /// <summary>
     /// Posição em pixels inteiros: em posição fracionada a filtragem linear mistura pixels do
     /// frame vizinho no atlas. O sprite e a colisão usam esta; a física, a Position exata.
@@ -37,8 +41,10 @@ public class Fighter : IDisposable
     public CharacterData CharacterData { get; private set; }
     
     // Golpes
+    /// <summary>Execução do ataque em andamento, ou null fora de um ataque. Cada golpe iniciado cria outra.</summary>
+    public AttackExecution CurrentAttack { get; private set; }
     /// <summary>Golpe em andamento, ou null fora de um ataque.</summary>
-    public Move CurrentMove { get; private set; }
+    public Move CurrentMove => CurrentAttack?.Move;
     private Moveset _moveset;
     private bool _comboQueued = false;
     
@@ -313,6 +319,14 @@ public class Fighter : IDisposable
         return new Circle(PixelPosition + fromPivot, radius);
     }
     
+    /// <summary>
+    /// Reduz a vida, sem passar de zero. Quem decide se um contato causa dano é a luta.
+    /// </summary>
+    public void TakeDamage(int damage)
+    {
+        Health = Math.Clamp(Health - damage, 0, MAX_HEALTH);
+    }
+    
     // Métodos de ação
     public void MoveLeft()
     {
@@ -429,7 +443,7 @@ public class Fighter : IDisposable
     {
         if (move == null) return;
         
-        CurrentMove = move;
+        CurrentAttack = new AttackExecution(this, move);
         SetState(attackState);
         
         if (IsGrounded)
@@ -455,7 +469,7 @@ public class Fighter : IDisposable
         _isAirAttack = isAttack && !IsGrounded;
         _comboQueued = false;
         _followUp = null;
-        if (!isAttack) CurrentMove = null;
+        if (!isAttack) CurrentAttack = null;
         
         if (newState != FighterState.Jump)
         {

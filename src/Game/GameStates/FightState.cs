@@ -24,6 +24,11 @@ public class FightState : IGameState, IDisposable
     private HitDetector _player2Hits;
     private CollisionDebugRenderer _collisionDebug;
     
+    private Texture2D _pixel;
+    private SpriteFont _font;
+    private HealthBar _player1HealthBar;
+    private HealthBar _player2HealthBar;
+    
     private CharacterData _p1Character;
     private CharacterData _p2Character;
     
@@ -58,12 +63,37 @@ public class FightState : IGameState, IDisposable
         if (Constants.SHOW_COLLISION_DEBUG)
             _collisionDebug = new CollisionDebugRenderer(graphicsDevice);
         
+        CreateHealthBars();
+        
         // Configura controles
         _player1Controller = new FighterController(_player1, 
             Keys.A, Keys.D, Keys.W, Keys.S, Keys.Q, Keys.P, Keys.O);
         
         _player2Controller = new FighterController(_player2,
             Keys.Left, Keys.Right, Keys.Up, Keys.Down, Keys.OemQuestion, Keys.N, Keys.M);
+    }
+    
+    private void CreateHealthBars()
+    {
+        _pixel = new Texture2D(_graphicsDevice, 1, 1);
+        _pixel.SetData(new[] { Color.White });
+        
+        try
+        {
+            _font = Main.Instance.Content.Load<SpriteFont>(Constants.MENU_FONT_NAME);
+        }
+        catch
+        {
+            _font = null;
+        }
+        
+        const int margin = 40, top = 24, width = 480, height = 30;
+        int screenWidth = _graphicsDevice.Viewport.Width;
+        
+        _player1HealthBar = new HealthBar(new Rectangle(margin, top, width, height),
+            SelectionColors.Player1, $"P1  {_p1Character.Name}", true);
+        _player2HealthBar = new HealthBar(new Rectangle(screenWidth - margin - width, top, width, height),
+            SelectionColors.Player2, $"P2  {_p2Character.Name}", false);
     }
     
     public void Update(GameTime gameTime)
@@ -80,8 +110,27 @@ public class FightState : IGameState, IDisposable
         _player2.Update(deltaTime);
         
         // Só depois dos dois se moverem, para comparar posições do mesmo instante
-        _player1Hits.Update();
-        _player2Hits.Update();
+        bool player1Connected = _player1Hits.Update();
+        bool player2Connected = _player2Hits.Update();
+        
+        // Só depois de detectar os dois lados: golpes simultâneos valem para ambos
+        if (player1Connected) RegisterHit(_player1Hits);
+        if (player2Connected) RegisterHit(_player2Hits);
+    }
+    
+    /// <summary>
+    /// Transforma um contato em dano, se a regra do golpe ainda permitir.
+    /// </summary>
+    private static void RegisterHit(HitDetector detector)
+    {
+        AttackExecution attack = detector.Contact;
+        Fighter target = detector.Defender;
+        
+        if (!attack.TryRegisterHit(target)) return;
+        
+        target.TakeDamage(attack.Move.Damage);
+        Console.WriteLine($"[DAMAGE] {detector.AttackerLabel} -> {detector.DefenderLabel} | {attack.Move.Name} | " +
+                          $"{attack.Move.Damage} damage | {target.Health} HP remaining");
     }
     
     public void Draw(SpriteBatch spriteBatch)
@@ -101,6 +150,9 @@ public class FightState : IGameState, IDisposable
             _collisionDebug.DrawHitboxes(spriteBatch, _player1.GetHitboxes());
             _collisionDebug.DrawHitboxes(spriteBatch, _player2.GetHitboxes());
         }
+        
+        _player1HealthBar.Draw(spriteBatch, _pixel, _font, _player1.Health, Fighter.MAX_HEALTH);
+        _player2HealthBar.Draw(spriteBatch, _pixel, _font, _player2.Health, Fighter.MAX_HEALTH);
     }
     
     public void Dispose()
@@ -119,6 +171,7 @@ public class FightState : IGameState, IDisposable
             _player1?.Dispose();
             _player2?.Dispose();
             _collisionDebug?.Dispose();
+            _pixel?.Dispose();
         }
         
         _disposed = true;
